@@ -15,7 +15,7 @@ Tablica komunikacyjna AAC i ćwiczenia mowy, czytania i liczenia dla dzieci z au
 
 > Program uzupełnia terapię i komunikację między gabinetem a domem. Nie zastępuje diagnozy ani terapii logopedycznej.
 
-**Gotowy program:** [instalator Windows i aplikacja Android na Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids)
+**Gotowy program:** [pobierz z GitHuba](https://github.com/Jogi87playground/Voxa-Kids/releases/latest) albo z [Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids)
 
 **Uruchomienie z kodu (Windows, Python 3.12):** pobierz repozytorium i kliknij dwukrotnie `voxa_kids\start_voxa.bat`. Za pierwszym razem skrypt sam zainstaluje biblioteki i pobierze polski głos. PIN opiekuna na początku to `1234`, zmień go w Ustawieniach.
 
@@ -37,7 +37,7 @@ AAC communication board with speech, reading and maths practice for children wit
 
 > The app supports therapy and communication between the clinic and home. It does not replace diagnosis or speech and language therapy.
 
-**Ready-made app:** [Windows installer and Android app on Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids)
+**Ready-made app:** [download from GitHub](https://github.com/Jogi87playground/Voxa-Kids/releases/latest) or from [Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids)
 
 **Run from source (Windows, Python 3.12):** download the repository and double-click `voxa_kids\start_voxa.bat`. The first run installs the libraries and downloads the Polish voice. The caregiver PIN starts as `1234`; change it in Settings.
 
@@ -51,7 +51,7 @@ AAC communication board with speech, reading and maths practice for children wit
 
 Коммуникативная доска АДК и упражнения на речь, чтение и счёт для детей с аутизмом, афазией развития и задержкой речи. Работает без интернета, данные ребёнка остаются на устройстве. Программа не заменяет диагностику и занятия с логопедом.
 
-**Готовая программа:** [Windows и Android на Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids). **Из исходников:** `voxa_kids\start_voxa.bat` (Windows, Python 3.12).
+**Готовая программа:** [скачать с GitHub](https://github.com/Jogi87playground/Voxa-Kids/releases/latest) или с [Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids). **Из исходников:** `voxa_kids\start_voxa.bat` (Windows, Python 3.12).
 
 **Лицензия:** бесплатно для семей, дома. Специалистам и учреждениям нужно письменное разрешение автора. [Полный текст](voxa_kids/LICENSE_ru.txt).
 
@@ -63,6 +63,6 @@ AAC communication board with speech, reading and maths practice for children wit
 
 为自闭症、发育性失语症及语言迟缓儿童设计的 AAC 沟通板，含语言、阅读和算术练习。可离线使用，孩子的数据保存在设备上。本程序不能替代诊断或言语治疗。
 
-**现成程序：** [Chomikuj.pl 上的 Windows 与 Android 版](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids)。**从源码运行：** `voxa_kids\start_voxa.bat`（Windows，Python 3.12）。
+**现成程序：** [GitHub 下载](https://github.com/Jogi87playground/Voxa-Kids/releases/latest) 或 [Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids)。**从源码运行：** `voxa_kids\start_voxa.bat`（Windows，Python 3.12）。
 
 **许可：** 家庭在家中免费使用；专业人士和机构需作者书面许可。[完整条款](voxa_kids/LICENSE_zh.txt)。
