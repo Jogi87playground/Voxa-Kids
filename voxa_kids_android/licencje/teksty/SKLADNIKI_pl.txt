@@ -1,0 +1,21 @@
+Aquarius Codex | Voxa Kids (Android) — Licencje składników innych autorów
+=========================================================================
+
+Voxa Kids korzysta z wymienionych niżej składników. Każdy z nich ma własną licencję.
+Pełne teksty licencji są po angielsku, bo wiążą tylko teksty oryginalne.
+
+1. Obrazki emoji: Noto Color Emoji
+   Copyright 2022 Google Inc.
+   Licencja: SIL Open Font License 1.1
+   Źródło: https://github.com/googlefonts/noto-emoji
+   Wycinek czcionki z obrazkami użytymi w aplikacji, wbudowany w aplikację.
+   Pełny tekst: OFL.txt.
+
+2. Wbudowane symbole AAC i logo
+   Licencja: taka jak Voxa Kids (zob. licencję programu). Autorskie prace Aquarius Codex /
+   Michał Chałupczak (@jogin87). Program nie zawiera zbiorów symboli z licencją niekomercyjną.
+
+Kod aplikacji powstał dla Voxa Kids. Nie korzysta z bibliotek innych autorów.
+
+Ekran (Android System WebView) i mowa (Text-to-Speech) są częścią systemu Android na Twoim
+urządzeniu. Voxa Kids z nich korzysta, ale ich nie rozpowszechnia.

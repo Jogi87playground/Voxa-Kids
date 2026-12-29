@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poradnik użytkownika i terapeuty · Aquarius Codex Voxa Kids v1.0.1</title>
+  <style>
+:root {
+  --bg: #FFF9F0;
+  --card: #FFFFFF;
+  --text: #2C241B;
+  --muted: #6B5E4F;
+  --accent: #E87D24;
+  --accent-soft: #FDE8CF;
+  --border: #E8D8C3;
+  --ok-bg: #EAF7EE;
+  --ok-border: #63B37A;
+  --warn-bg: #FFF4DC;
+  --warn-border: #E3A93B;
+  --calm-bg: #EEF2F0;
+  --calm-border: #7E9487;
+  --code-bg: #F4ECE1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181A1B;
+    --card: #222527;
+    --text: #ECE7E0;
+    --muted: #B5ADA2;
+    --accent: #F29544;
+    --accent-soft: #3A2A1B;
+    --border: #383D40;
+    --ok-bg: #1D2E22;
+    --ok-border: #4C9460;
+    --warn-bg: #312817;
+    --warn-border: #C4902F;
+    --calm-bg: #202724;
+    --calm-border: #6A8073;
+    --code-bg: #2C3033;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+}
+.topbar {
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 18px; }
+.brand small { color: var(--muted); font-weight: 500; font-size: 13px; margin-right: 6px; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang-nav a {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lang-nav a.active, .lang-nav a:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 22px 56px;
+}
+.hero {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+.hero p.lead { margin: 0; font-size: 18px; color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badge {
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.toc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 26px;
+}
+.toc h2 { margin-top: 0; font-size: 19px; }
+.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+@media (max-width: 720px) { .toc ol { columns: 1; } }
+.toc a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.toc a:hover { text-decoration: underline; }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+section.card h2 {
+  margin-top: 0;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent-soft);
+  padding-bottom: 8px;
+  font-size: 23px;
+}
+section.card h3 { margin-top: 20px; margin-bottom: 8px; font-size: 18px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 15px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); font-weight: 700; }
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.scenario {
+  border: 2px solid var(--border);
+  border-left: 7px solid var(--accent);
+  border-radius: 14px;
+  padding: 18px 22px;
+  background: var(--bg);
+}
+.scenario.calm { border-left-color: var(--calm-border); background: var(--calm-bg); }
+.scenario h3 { margin-top: 0; font-size: 19px; }
+.callout {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border-left: 5px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout.ok { background: var(--ok-bg); border-left-color: var(--ok-border); }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+code, pre {
+  font-family: Consolas, "Courier New", monospace;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+code { padding: 2px 6px; font-size: 14px; }
+pre { padding: 12px 16px; overflow-x: auto; font-size: 14px; }
+.lang-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.lang-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: border-color 0.15s ease;
+}
+.lang-card:hover { border-color: var(--accent); }
+.lang-card .flag { font-size: 38px; display: block; margin-bottom: 8px; }
+.lang-card .title { font-size: 21px; font-weight: 700; display: block; }
+.lang-card .sub { color: var(--muted); font-size: 14px; margin-top: 6px; display: block; }
+footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a { color: var(--accent); }
+@media print {
+  .topbar { position: static; }
+  body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+  section.card, .hero, .scenario { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><small>Aquarius Codex</small>Voxa Kids <small>v1.0.1</small></div>
+    <nav class="lang-nav" aria-label="Language selection"><a href='index.html' class=''>🌐 Start</a><a href='poradnik_pl.html' class='active'>🇵🇱 Polski</a><a href='guide_en.html' class=''>🇬🇧 English</a><a href='rukovodstvo_ru.html' class=''>🇷🇺 Русский</a><a href='zhinan_zh.html' class=''>🇨🇳 中文</a></nav>
+  </header>
+  <main class="wrap">
+
+    <div class="hero">
+      <h1>Poradnik użytkownika, rodzica i terapeuty · Voxa Kids</h1>
+      <p class="lead">Praktyczny przewodnik krok po kroku oraz 8 gotowych scenariuszy pracy z dzieckiem w domu, przedszkolu, szkole i gabinecie terapeutycznym.</p>
+      <div class="badges">
+        <span class="badge">100% Offline i prywatność RODO</span>
+        <span class="badge">Uczenie bezbłędne (zero dźwięków błędu)</span>
+        <span class="badge">5 profili terapeutycznych</span>
+        <span class="badge">Od małych kroczków do dużych (Poziomy 1–5)</span>
+        <span class="badge">Bezpieczeństwo WCAG 2.3.1</span>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Ważna informacja kliniczna:</strong> Voxa Kids uzupełnia terapię i codzienną komunikację między gabinetem a domem. Nie zastępuje diagnozy lekarskiej ani terapii logopedycznej, pedagogicznej czy neurologicznej.
+    </div>
+
+    <nav class="toc">
+      <h2>Spis treści</h2>
+      <ol>
+        <li><a href="#start">Pierwsze uruchomienie, języki i PIN opiekuna</a></li>
+        <li><a href="#tryby">Tryb Instalacji, Portable (pendrive) i Tryb Demo</a></li>
+        <li><a href="#profile">5 profili terapeutycznych i wywiad „Poznajmy dziecko”</a></li>
+        <li><a href="#moduly">Przegląd wszystkich 13 modułów programu</a></li>
+        <li><a href="#scenariusze">8 praktycznych scenariuszy użycia (krok po kroku)</a></li>
+        <li><a href="#skroty">Skróty klawiszowe, parametry startowe i FAQ</a></li>
+        <li><a href="#community">Społeczność, wsparcie i licencja</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="start">
+      <h2>1. Pierwsze uruchomienie, wybór języka i PIN opiekuna</h2>
+      <ol>
+        <li><strong>Wybór języka przy pierwszym starcie:</strong> Przy pierwszym uruchomieniu <code>VoxaKids.exe</code> zobaczysz okno powitalne z wyborem języka: <strong>Polski (PL)</strong>, <strong>English (EN)</strong>, <strong>Русский (RU)</strong> lub <strong>中文 (ZH)</strong>.
+          <ul>
+            <li>Język <strong>polski</strong> wraz z naturalnym głosem offline Piper (<code>pl_PL-gosia-medium</code>) jest od razu wbudowany w program.</li>
+            <li>Języki <strong>EN, RU, ZH</strong> przełączają interfejs, ćwiczenia i wszystkie wbudowane karty AAC natychmiast. Aby instalator był lekki, neuronowy głos lektora (ok. 63 MB) możesz pobrać jednym kliknięciem przy wyborze języka, pominąć (wtedy zadziała głos systemowy Windows SAPI) albo zainstalować później offline z pliku <code>.zip</code> w zakładce <em>Ustawienia</em>.</li>
+          </ul>
+        </li>
+        <li><strong>Domyślny PIN opiekuna to <code>1234</code>:</strong> Chroni on Panel Opiekuna oraz wyjście z pełnoekranowego Trybu Dziecka. Zaraz po pierwszym wejściu przejdź do zakładki <strong>Ustawienia → Bezpieczeństwo</strong>, zmień PIN na własny i wygeneruj <strong>Jednorazowy Kod Odzyskiwania PIN</strong> (<code>VOXA-XXXX-XXXX</code>) – zapisz go w bezpiecznym miejscu.</li>
+        <li><strong>Dodanie profilu dziecka:</strong> Kliknij <strong>+ Dodaj dziecko</strong> w górnym pasku i wypełnij krótki wywiad <em>„Poznajmy dziecko”</em> (17 pytań). Program sam zaproponuje najbezpieczniejszy profil, tempo, liczbę kart na ekranie i wyjaśni dlaczego.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="tryby">
+      <h2>2. Tryb Instalacji, Portable (pendrive) i Tryb Demo</h2>
+      <table>
+        <thead>
+          <tr><th>Tryb pracy</th><th>Jak uruchomić?</th><th>Gdzie zapisywane są dane dziecka?</th><th>Dla kogo?</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Instalacja (domyślny)</strong></td>
+            <td>Instalator <code>Aquarius_Codex_Voxa_Kids_v.…_Setup.exe</code> lub zwykłe uruchomienie <code>VoxaKids.exe</code></td>
+            <td><code>%LOCALAPPDATA%\VoxaKids</code> (aktualizacja programu nigdy nie kasuje zdjęć, nagrań ani postępów)</td>
+            <td>Rodzice w domu, stały komputer lub tablet z Windows</td>
+          </tr>
+          <tr>
+            <td><strong>Portable (pendrive)</strong></td>
+            <td>Rozpakuj paczkę <code>portable.zip</code> (zawiera plik <code>portable.txt</code> obok <code>VoxaKids.exe</code>) lub uruchom z flagą <code>--portable</code></td>
+            <td>Folder <code>data\</code> bezpośrednio na pendrive obok programu</td>
+            <td>Przenoszenie tablicy dziecka między domem, dziadkami a przedszkolem</td>
+          </tr>
+          <tr>
+            <td><strong>Tryb DEMO</strong></td>
+            <td>Kliknij <code>VoxaKids_Demo.bat</code> lub uruchom <code>VoxaKids.exe --demo</code></td>
+            <td>Odizolowana baza <code>demo\</code> z 3 gotowymi profilami (Maja, Leoś, Zosia) i 14-dniową historią</td>
+            <td>Konsultanci, szkolenia, prezentacje w poradni (nigdy nie narusza danych prawdziwych dzieci)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="profile">
+      <h2>3. Pięć profili terapeutycznych – jeden silnik, różne potrzeby</h2>
+      <table>
+        <thead>
+          <tr><th>Profil</th><th>Domyślne otoczenie sensoryczne</th><th>Tempo i bodźce</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Spektrum autyzmu (ASD)</strong></td><td>Stonowane barwy Low-Stim, 6 kart, stały pasek słów rdzeniowych, stały rytuał sesji</td><td>Brak animacji i głośnych pochwał – pełna przewidywalność</td></tr>
+          <tr><td><strong>Afazja rozwojowa</strong></td><td>Wyraźny kontrast, 6 kart, Klucz Fitzgeralda (kolory części mowy)</td><td>Wolniejszy lektor (85%), wyraźne pauzy między słowami</td></tr>
+          <tr><td><strong>Opóźnienie środowiskowe</strong></td><td>Ciepłe, przyjazne kolory, 8 kart, preferowany nagrany głos mamy/taty</td><td>Radosne pochwały głosowe i delikatne nagrody</td></tr>
+          <tr><td><strong>Spokojny / neuro</strong></td><td>Paleta szara (czarno-biała), przyciemnienie, tylko <strong>1 duża karta</strong> na ekranie</td><td>Gry głosowe wyłączone do decyzji neurologa, zero migania i zero animacji</td></tr>
+          <tr><td><strong>Wspomagający (bez trudności)</strong></td><td>Pełna paleta kolorów, 12 kart, wszystkie moduły edukacyjne aktywne</td><td>Zwykłe tempo, pełny zestaw ćwiczeń szkolnych i językowych</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="moduly">
+      <h2>4. Przegląd wszystkich 13 modułów programu</h2>
+      <table>
+        <thead>
+          <tr><th>Zakładka / Moduł</th><th>Co rozwija i jak działa „od małych kroczków do dużych”?</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>💬 Tablica AAC (Tryb Dziecka)</strong></td><td>ok. 420 słów w 14 kategoriach i 5 poziomach + 38 autorskich symboli SVG offline, własne zdjęcia z domu i nagrania głosu rodzica. Stały pasek 6 słów rdzeniowych (<em>tak, nie, chcę, jeszcze, pomóż, koniec</em>) zawsze w tym samym miejscu (Motor Planning) oraz pasek budowania zdań.</td></tr>
+          <tr><td><strong>🔤 Ścieżka sylabowa</strong></td><td>26 lekcji w 5 etapach (samogłoski z rysunkiem ułożenia ust → onomatopeje → sylaby otwarte → słowa → proste zdania) + kreator własnych lekcji z generatorem sylab i nagrywaniem głosu opiekuna.</td></tr>
+          <tr><td><strong>📖 Litery i czytanie (12 gier)</strong></td><td>Poznaj literę, Znajdź literę, Wielka i mała litera, Pierwsza litera, Co zaczyna się na literę…?, Ostatnia litera, Brakująca litera, Kolejność w alfabecie (pociąg liter), Samogłoska czy spółgłoska?, Złóż słowo z sylab, Czytanie globalne oraz Układanie zdań. Zestawy: samogłoski, elementarz, polskie znaki, podobne litery (b/d/p/g).</td></tr>
+          <tr><td><strong>🧮 Matematyka i 9 metod świata</strong></td><td>5 poziomów i 10 trybów (liczenie, porównywanie <code>&gt; = &lt;</code>, dopełnianie, <code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>, interaktywna <strong>Pracownia Sorobanu</strong>, historyjki i Wyprawa po metodach świata). Wizualne metody z 9 kultur: <strong>Singapur</strong> (ramka 10 i model paskowy CPA), <strong>Japonia</strong> (Soroban 1×5 + 4×1), <strong>Korea</strong> (Chisanbop 0–99 na dłoniach), <strong>Majowie</strong> (kropki i kreski), <strong>Austria</strong> (odejmowanie w górę „jak reszta w sklepie”), <strong>linie japońskie</strong>, <strong>kratka Gelosia</strong>, <strong>Egipt/Ruś</strong> (podwajanie) oraz <strong>Holandia</strong> (dzielenie kawałkami).</td></tr>
+          <tr><td><strong>✍️ Pisanie po śladzie</strong></td><td>5 poziomów grafomotoryki na ekranie dotykowym lub myszą: P1 szerokie szlaczki i linie → P2 cyfry 0–9 → P3 łatwe wielkie litery → P4 cały alfabet z polskimi znakami → P5 sylaby i słowa. Wyjechanie poza ślad nigdy nie jest błędem; dostępny przycisk <em>👣 Pomóż narysować kreskę</em>.</td></tr>
+          <tr><td><strong>🕒 Zegar i sklepik</strong></td><td>5 poziomów umiejętności życiowych: pory dnia (rano/południe/wieczór/noc), odczytywanie zegara, interaktywne ustawianie wskazówek, liczenie monet i banknotów, dokładanie kwoty na ladę sklepową oraz wydawanie reszty metodą austriacką.</td></tr>
+          <tr><td><strong>🧠 Szeregi i logika</strong></td><td>Trening lewopółkulowy od lewej do prawej (5 poziomów): rytmy ABAB/AABB/ABC, kategoryzacja <em>„Co tu nie pasuje?”</em>, układanie historyjek 3-krokowych po kolei (czas i wielkość), analogie funkcjonalne oraz <strong>Obrazkowe Sudoku</strong> 2×2 i 3×3.</td></tr>
+          <tr><td><strong>🎤 Gry głosowe i oddech</strong></td><td>12 mikrogier sterowanych głosem przez mikrofon (Balon, Żabka, Obudź misia, Samolot F0, Wąż i pszczoła, Dmuchawiec, Cicha myszka, Papuga Echo w RAM, Pociąg na światłach, Zaparowane okno, Dzięcioł rytmiczny, Tęcza prozodii) + gra oddechowa <strong>🌙 Usypianie zwierzaka</strong> oraz 4 ciche ćwiczenia wyciszające bez mikrofonu.</td></tr>
+          <tr><td><strong>👂 Rozumienie mowy</strong></td><td><em>„Pokaż, gdzie jest…”</em> na kartach dziecka (z łagodną podpowiedzią po 2 nietrafieniach) oraz <em>Pary minimalne</em> (12 wbudowanych kontrastów fonemowych np. <em>kura–góra, półka–bułka</em> + własne pary).</td></tr>
+          <tr><td><strong>📚 Historyjki społeczne</strong></td><td>7 wbudowanych <em>Social Stories</em> (P1–P3: hałas, mycie zębów, zmiana planu dnia, czekanie na kolej, fryzjer, lekarz, zakupy) z opcjonalnym pytaniem utrwalającym + kreator własnych historyjek ze zdjęciami z domu i głosem rodzica.</td></tr>
+          <tr><td><strong>📋 Plan dnia / Najpierw–Potem</strong></td><td>Tablica dwukrokowa (<em>Najpierw lekcja ➜ Potem zabawa</em>) lub plan 2–6 kroków z cichym paskiem czasu i automatycznym uruchamianiem wybranych ćwiczeń.</td></tr>
+          <tr><td><strong>🏥 Gabinet ↔ Dom i Druk A4</strong></td><td>Paczki zadań domowych <code>.voxa</code> (bez danych osobowych), 1-kliknięciowa paczka z trudnych słów, raporty PDF/CSV z pseudonimizacją (<code>ID-001</code>), druk kart AAC do laminowania oraz <strong>Generator kart pracy PDF A4 (300 DPI)</strong> do ćwiczeń ołówkiem bez ekranu.</td></tr>
+          <tr><td><strong>🔘 Switch Access (1 przycisk)</strong></td><td>Automatyczne skanowanie kafelków w tempie 2,8 s / 1,8 s / 1,1 s i wybór <code>Spacją</code> lub <code>Enterem</code> (zewnętrzny przycisk terapeutyczny USB/BT), z ochroną przed przypadkowym naciśnięciem PIN i STOP.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="scenariusze">
+      <h2>5. Osiem praktycznych scenariuszy użycia (krok po kroku)</h2>
+      <div class="scenario-grid">
+
+        <div class="scenario">
+          <h3>Scenariusz 1: Pierwsze słowa w domu – dziecko niemówiące lub zaczynające AAC</h3>
+          <p><strong>Sytuacja:</strong> 3-letnie dziecko jeszcze nie mówi, frustruje się, gdy chce pić lub bawić się, i ciągnie rodzica za rękę.</p>
+          <ol>
+            <li>W zakładce <em>Dziecko i profil</em> ustaw <strong>Poziom 1 (Pierwsze słowa)</strong> oraz zmniejsz liczbę kafelków na ekranie do <strong>2 lub 4</strong> (duże, czytelne pola).</li>
+            <li>W zakładce <em>Karty AAC</em> zrób telefonem zdjęcie prawdziwego kubka dziecka, ulubionego misia oraz mamy/taty, wgraj je do odpowiednich kart i nagraj własny, ciepły głos (przycisk 🎙).</li>
+            <li>Kliknij w profilu <strong>🖥 Skrót na pulpicie dla tego dziecka</strong> – powstanie ikona otwierająca od razu pełnoekranową tablicę dziecka.</li>
+            <li><strong>Jak ćwiczyć (modelowanie AAC):</strong> Podczas posiłku położ tablet/laptop obok. Zanim podasz wodę, sam dotknij na ekranie kafelka <code>chcę</code> + <code>woda</code> i podaj kubek. Nie zmuszaj rączki dziecka – dzieci uczą się komunikacji przez obserwację, że obrazek natychmiast spełnia prośbę!</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenariusz 2: Dziecko w spektrum autyzmu (ASD) – przewidywalność, rytuał i trudne zmiany</h3>
+          <p><strong>Sytuacja:</strong> Dziecko źle znosi niespodzianki, boi się wizyty u fryzjera lub lekarza i denerwuje się, gdy podczas ćwiczenia popełni pomyłkę.</p>
+          <ol>
+            <li>Wybierz profil <strong>Spektrum autyzmu</strong>, włącz <strong>Stały rytuał sesji</strong> i wpisz, co będzie po zajęciach (np. <em>„układanie pociągów”</em>). Każda sesja zacznie się i zakończy dokładnie tymi samymi słowami.</li>
+            <li>Dzień przed wizytą otwórz zakładkę <strong>Historyjki</strong>, wybierz <em>„Idziemy do fryzjera”</em> (lub skopiuj ją przyciskiem <em>📋 Kopiuj do edycji</em> i dodaj zdjęcie prawdziwego salonu) i przeczytajcie ją spokojnie 2–3 razy.</li>
+            <li>W zakładce <strong>Plan dnia</strong> ułóż tablicę <strong>Najpierw – Potem</strong>: Krok 1 = <em>Szeregi i logika (Poziom 1)</em>, Krok 2 = <em>Ulubiona zabawa</em>, z cichym paskiem czasu (np. 5 min – zero tykania i dzwonków).</li>
+            <li>Pokaż dziecku przycisk <strong>🔁 Od nowa</strong> w dolnym rogu ćwiczeń: jeśli kliknie nie ten kafelek, może samo zacząć rundę od początku bez porażki i bez obniżania wyniku w raporcie.</li>
+          </ol>
+        </div>
+
+        <div class="scenario calm">
+          <h3>Scenariusz 3: Dziecko z padaczką, nadwrażliwością na światło lub przebodźcowaniem (Profil „Spokojny / neuro”)</h3>
+          <p><strong>Sytuacja:</strong> Dziecko ma padaczkę (lub podejrzenie napadów), męczy je jasny ekran i szybkie bodźce, łatwo wpada w przeciążenie sensoryczne.</p>
+          <ol>
+            <li>W wywiadzie zaznacz występowanie napadów oraz wrażliwość na światło – program automatycznie ustawi profil <strong>Spokojny / neuro</strong>: <strong>szarą paletę barw</strong>, przyciemnienie ekranu (np. 70%), brak animacji, brak głośnych pochwał, <strong>1 kartę na ekranie</strong> oraz <strong>twardą blokadę gier głosowych i oddechowych</strong>.</li>
+            <li>Przed sesją włącz w systemie Windows tryb <em>Skupienie / Nie przeszkadzać</em> (przypomni o tym żółty pasek na dole Panelu Opiekuna) i ustaw ustalony z terapeutą <strong>Limit czasu sesji</strong> (np. 5 minut).</li>
+            <li>Gdy limit minie albo rodzic dotknie przycisku <strong>■ STOP</strong>, program łagodnie przejdzie na nieruchomy ekran <strong>„Cisza”</strong> z 4 przyciskami pierwszej potrzeby (<em>Za głośno, Chcę przerwę, Boli mnie, Chcę do opiekuna</em>).</li>
+            <li><strong>Ćwiczenia wyciszające:</strong> Nawet przy blokadzie mikrofonu dziecko może bezpiecznie korzystać z bezmikrofonowego przewodnika oddechu (koło powoli rośnie i maleje). Mikrofon w grze <em>🌙 Usypianie misia</em> odblokuj w profilu wyłącznie po wyraźnej zgodzie lekarza neurologa.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenariusz 4: Afazja rozwojowa i opóźniony rozwój mowy – słuch fonemowy, sylaby i głos</h3>
+          <p><strong>Sytuacja:</strong> 5-letnie dziecko rozumie pojedyncze słowa, myli podobnie brzmiące wyrazy (np. <em>kura – góra</em>) i mówi tylko pojedynczymi sylabami.</p>
+          <ol>
+            <li>Ustaw profil <strong>Afazja</strong> (wolniejszy lektor 75–85%, wysoki kontrast, Klucz Fitzgeralda pokazujący kolory części mowy: żółte osoby, zielone czasowniki, pomarańczowe rzeczowniki).</li>
+            <li>Zacznij od <strong>Rozumienia mowy → Pary minimalne</strong> (5 minut słuchania różnic głosek bez presji czasu).</li>
+            <li>Przejdź do <strong>Ścieżki sylabowej</strong> (Etap 1–3): dziecko widzi kolorowe sylaby i rysunek ułożenia ust, słucha wzoru, a przy <em>„🎤 Twoja kolej!”</em> każda próba wydania głosu daje gwiazdkę.</li>
+            <li>Na koniec 2–3 minuty <strong>Gier głosowych</strong>: <em>🎈 Balon</em> (wydłużanie fonacji samogłosek), <em>🐍 Wąż i pszczoła</em> (różnicowanie bezdźwięcznego <code>sss</code> i dźwięcznego <code>zzz</code>) lub <em>✈️ Samolot</em> (modulacja wysokości głosu F0).</li>
+            <li>Raz w tygodniu w zakładce <em>Gabinet ↔ Dom</em> kliknij <strong>🎯 Paczka z trudnych słów…</strong>, aby wygenerować zestaw powtórkowy ze słów, przy których dziecko najczęściej potrzebowało podpowiedzi.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenariusz 5: Przygotowanie przedszkolne i szkolne – „od małych kroczków do dużych” (Alfabet, Matematyka 9 kultur, Zegar, Sklepik i Logika)</h3>
+          <p><strong>Sytuacja:</strong> Dziecko (5–9 lat) uczy się pisać, czytać, liczyć i odczytywać zegar, ale tradycyjne szkolne słupki lub drobny druk sprawiają mu trudność.</p>
+          <ol>
+            <li><strong>Pisanie po śladzie:</strong> Zacznij od <em>Poziomu 1 (Szlaczki i pierwsze ślady)</em> z opcją <em>Bardzo szeroki ślad</em>, następnie przejdź do <em>Cyfr 0–9 (P2)</em>, łatwych wielkich liter <em>I, L, T, O, A (P3)</em>, polskich znaków <em>ą–ż (P4)</em> i krótkich słów <em>DOM, MAMA (P5)</em>.</li>
+            <li><strong>Litery i czytanie (12 gier):</strong> Połącz wielkie i małe litery, poćwicz nagłos i wygłos (pierwsza/ostatnia/brakująca litera), ułóż <em>Pociąg literowy</em> i składaj słowa z sylab.</li>
+            <li><strong>Matematyka metodami ze świata:</strong> Gdy dziecko gubi się przy liczeniu na palcach powyżej 10, przełącz w zakładce <em>Matematyka</em> wizualizację na:
+              <ul>
+                <li>🇸🇬 <strong>Singapur (Ramka 10)</strong> – dziecko widzi obrazkowo dopełnianie do pełnej dziesiątki;</li>
+                <li>🇲🇽 <strong>Majowie</strong> lub 🇯🇵 <strong>Pracownia Sorobanu</strong> – 5 kropek zamienia się w jedną kreskę / górny koralik nieba (mózg widzi piątkę jednym spojrzeniem!);</li>
+                <li>🇰🇷 <strong>Koreański Chisanbop</strong> – pokazuje, jak na dwóch własnych dłoniach policzyć aż do 99;</li>
+                <li>🇦🇹 <strong>Metoda austriacka</strong> przy odejmowaniu i w <strong>Zabawie w sklepik</strong> – zamiast trudnego pożyczania przez zera w słupku dziecko liczy w górę jak sprzedawca wydający resztę;</li>
+                <li>🇯🇵 <strong>Linie japońskie</strong> i 🇮🇳 <strong>Kratka Gelosia</strong> – pozwalają wzrokowcowi mnożyć liczby dwucyfrowe przez liczenie przecięć lub małych okienek.</li>
+              </ul>
+            </li>
+            <li><strong>Szeregi i logika + Zegar:</strong> Dopełnij trening rytmami lewopółkulowymi, Obrazkowym Sudoku 3×3 oraz ustawianiem wskazówek zegara i płaceniem monetami na ladzie sklepowej.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenariusz 6: Dziecko z MPD lub trudnościami ruchowymi – obsługa 1 przyciskiem (Switch Access)</h3>
+          <p><strong>Sytuacja:</strong> Dziecko ma trudność z precyzyjnym trafieniem palcem w kafelek na ekranie, korzysta z dużego przycisku terapeutycznego (switch USB/Bluetooth) albo klawisza Spacja.</p>
+          <ol>
+            <li>Podłącz przycisk switch do komputera (większość switchy działa jako klawisz <code>Spacja</code> lub <code>Enter</code>).</li>
+            <li>W zakładce <em>Dziecko i profil</em> ustaw <strong>Skanowanie 1 przyciskiem</strong> na <em>„bardzo wolne – co 2,8 s (na początek nauki ze switchem)”</em> oraz zmniejsz liczbę kafelków na ekranie do 2 lub 4.</li>
+            <li>W Trybie Dziecka wyraźna ramka będzie spokojnie przesuwać się po kolejnych kafelkach (góra → dół, lewo → prawo). Naciśnięcie switcha wybiera podświetlony kafelek.</li>
+            <li><strong>Bezpieczeństwo:</strong> Pętla skanowania celowo omija przycisk zamknięcia z PIN-em oraz przycisk <code>■ STOP</code>, więc dziecko nigdy przypadkowo nie wyłączy sobie tablicy ani ćwiczenia. W module <em>Pisanie po śladzie</em> switch może wybierać przycisk <em>👣 Pomóż narysować kreskę</em>.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenariusz 7: Współpraca Gabinet ↔ Dom, Poradnia PPP i ćwiczenia przy stoliku bez ekranu</h3>
+          <p><strong>Sytuacja:</strong> Logopeda w gabinecie chce przekazać rodzicowi spersonalizowane zadanie domowe na tydzień, zebrać obiektywny raport postępów oraz dać dziecku karty papierowe do domu.</p>
+          <ol>
+            <li><strong>Zadanie domowe <code>.voxa</code>:</strong> W zakładce <em>Gabinet ↔ Dom</em> terapeuta klika <strong>📤 Eksportuj paczkę…</strong>, zaznacza nowe karty, lekcje sylabowe, własną historyjkę społeczną oraz plan dnia i wysyła jeden plik <code>.voxa</code> mailem. Paczka <strong>nie zawiera</strong> imienia ani dziennika dziecka (zgodność z RODO). Rodzic w domu klika <strong>📥 Importuj zadanie domowe…</strong>.</li>
+            <li><strong>Karty pracy PDF A4 (bez ekranu):</strong> Kliknij <strong>🖨 Generuj kartę pracy A4 (PDF)…</strong>, wybierz poziom 1–5 i wydrukuj w 300 DPI arkusz szlaczków i liter po śladzie, cyfr z ramkami 10, zadań Sorobanu/Majów, tarcz zegarów ze sklepikiem lub szeregów logicznych do pracy ołówkiem i kredkami.</li>
+            <li><strong>Karty AAC na lodówkę / do segregatora:</strong> Kliknij <strong>🖨 Drukuj wybrane karty (PDF)…</strong> (rozmiar 4–8 cm, z kolorową ramką Klucza Fitzgeralda i liniami cięcia do zalaminowania).</li>
+            <li><strong>Raport do Poradni:</strong> Przed wizytą rodzic zaznacza <em>Pseudonimizuj imię dziecka (np. ID-001)</em> i generuje <strong>📄 Raport PDF</strong> z ostatnich 30–90 dni.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenariusz 8: Rodzina wielojęzyczna (PL / EN / RU / ZH), instalacja głosu offline i kopie zapasowe</h3>
+          <p><strong>Sytuacja:</strong> Z programu korzysta dziecko anglo-, rosyjsko- lub chińskojęzyczne (albo dwujęzyczne), również w placówce bez dostępu do internetu.</p>
+          <ol>
+            <li>W zakładce <em>Ustawienia → Język programu</em> (lub przyciskiem <em>Okno wyboru języka…</em>) przełącz język na <code>English</code>, <code>Русский</code> lub <code>中文</code> i uruchom program ponownie.</li>
+            <li>Jeśli komputer ma internet, kliknij <strong>📥 Pobierz moduł głosu (~63 MB)</strong> – neuronowy głos Piper zapisze się w folderze użytkownika i odtąd działa w 100% offline.</li>
+            <li>Jeśli komputer w gabinecie nie ma internetu, pobierz na innym komputerze paczkę <code>voxa_lang_en.zip</code> / <code>ru.zip</code> / <code>zh.zip</code> (skryptem <code>scripts\build_lang_pack.py</code> lub z serwera), przenieś na pendrive i kliknij <strong>📦 Zainstaluj moduł z pliku .zip…</strong>.</li>
+            <li>Raz w miesiącu w zakładce <em>Ustawienia</em> kliknij <strong>💾 Utwórz kopię zapasową (.zip)…</strong> (opcjonalnie zabezpieczoną hasłem AES-256), aby chronić własne zdjęcia i nagrania głosu rodziny.</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card" id="skroty">
+      <h2>6. Skróty klawiszowe, parametry wiersza poleceń i szybkie FAQ</h2>
+      <table>
+        <thead>
+          <tr><th>Skrót / Polecenie</th><th>Działanie</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Ctrl + Shift + Q</code></td><td>Wywołanie okna PIN opiekuna w Trybie Dziecka (odpowiednik przycisku <em>✕ Zamknij</em>)</td></tr>
+          <tr><td><code>Esc</code> / <code>Alt + F4</code></td><td>Zablokowane w Trybie Dziecka (chronią przed przypadkowym wyjściem bez PIN-u)</td></tr>
+          <tr><td><code>Spacja</code> / <code>Enter</code></td><td>Wybór podświetlonego kafelka przy włączonym <em>Skanowaniu 1 przyciskiem (Switch Access)</em></td></tr>
+          <tr><td><code>VoxaKids.exe --child="Ola"</code></td><td>Uruchamia bezpośrednio Tryb Dziecka dla wskazanego imienia lub ID profilu</td></tr>
+          <tr><td><code>VoxaKids.exe --portable</code></td><td>Wymusza zapis wszystkich danych w folderze <code>data\</code> obok programu</td></tr>
+          <tr><td><code>VoxaKids.exe --demo</code></td><td>Uruchamia odizolowany tryb pokazowy z 3 przykładowymi profilami</td></tr>
+        </tbody>
+      </table>
+      <h3>Najczęstsze pytania (FAQ)</h3>
+      <ul>
+        <li><strong>Zapomniałem PIN-u opiekuna – co zrobić?</strong> W oknie wpisywania PIN-u kliknij opcję użycia <em>Kodu Odzyskiwania</em> i wpisz wygenerowany wcześniej kod <code>VOXA-XXXX-XXXX</code>. Ustawisz nowy PIN bez utraty danych dziecka.</li>
+        <li><strong>Gra głosowa nie reaguje na cichy głos dziecka:</strong> Wejdź w <em>Gry głosowe</em>, uruchom <em>Test mikrofonu</em> w cichym pokoju i zmniejsz próg czułości (np. z 10 dB na 5–6 dB ponad szum tła). Upewnij się, że przez pierwsze 1,5 sekundy kalibracji w pokoju panuje cisza.</li>
+        <li><strong>Czy odinstalowanie lub aktualizacja programu usunie karty i zdjęcia mojego dziecka?</strong> Nie. Dane dzieci mieszkają osobno w <code>%LOCALAPPDATA%\VoxaKids</code>; instalator i aktualizacje podmieniają wyłącznie pliki programu.</li>
+      </ul>
+    </section>
+
+
+    <section class="card" id="community">
+      <h2>🌐 Community &amp; Support</h2>
+      <ul>
+        <li>🌐 <strong>Website:</strong> <a href="https://aquariuscodex.com">https://aquariuscodex.com</a></li>
+        <li>🎵 <strong>TikTok:</strong> <a href="https://www.tiktok.com/@jogin87">https://www.tiktok.com/@jogin87</a></li>
+        <li>📘 <strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=100024754463985">https://www.facebook.com/profile.php?id=100024754463985</a></li>
+        <li>☕ <strong>Support (Ko-fi):</strong> <a href="https://ko-fi.com/jogin87">https://ko-fi.com/jogin87</a></li>
+        <li>✉️ <strong>Contact / Licensing:</strong> <code>contact@aquariuscodex.com</code></li>
+      </ul>
+    </section>
+
+    <footer>
+      <strong>Licencja:</strong> Aquarius Codex | Voxa Kids — Source Available License (Free Home Use). Program bezpłatny do użytku domowego przez rodziców i opiekunów; wykorzystanie w gabinetach, placówkach i komercyjne wymaga pisemnej zgody autora (<code>contact@aquariuscodex.com</code>). Pełna treść w plikach <code>LICENCJA.txt</code> oraz <code>LICENSE</code>.
+    </footer>
+
+  </main>
+</body>
+</html>

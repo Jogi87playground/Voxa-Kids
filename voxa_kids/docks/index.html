@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Start / Language · Aquarius Codex Voxa Kids v1.0.1</title>
+  <style>
+:root {
+  --bg: #FFF9F0;
+  --card: #FFFFFF;
+  --text: #2C241B;
+  --muted: #6B5E4F;
+  --accent: #E87D24;
+  --accent-soft: #FDE8CF;
+  --border: #E8D8C3;
+  --ok-bg: #EAF7EE;
+  --ok-border: #63B37A;
+  --warn-bg: #FFF4DC;
+  --warn-border: #E3A93B;
+  --calm-bg: #EEF2F0;
+  --calm-border: #7E9487;
+  --code-bg: #F4ECE1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181A1B;
+    --card: #222527;
+    --text: #ECE7E0;
+    --muted: #B5ADA2;
+    --accent: #F29544;
+    --accent-soft: #3A2A1B;
+    --border: #383D40;
+    --ok-bg: #1D2E22;
+    --ok-border: #4C9460;
+    --warn-bg: #312817;
+    --warn-border: #C4902F;
+    --calm-bg: #202724;
+    --calm-border: #6A8073;
+    --code-bg: #2C3033;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+}
+.topbar {
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 18px; }
+.brand small { color: var(--muted); font-weight: 500; font-size: 13px; margin-right: 6px; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang-nav a {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lang-nav a.active, .lang-nav a:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 22px 56px;
+}
+.hero {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+.hero p.lead { margin: 0; font-size: 18px; color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badge {
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.toc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 26px;
+}
+.toc h2 { margin-top: 0; font-size: 19px; }
+.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+@media (max-width: 720px) { .toc ol { columns: 1; } }
+.toc a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.toc a:hover { text-decoration: underline; }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+section.card h2 {
+  margin-top: 0;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent-soft);
+  padding-bottom: 8px;
+  font-size: 23px;
+}
+section.card h3 { margin-top: 20px; margin-bottom: 8px; font-size: 18px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 15px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); font-weight: 700; }
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.scenario {
+  border: 2px solid var(--border);
+  border-left: 7px solid var(--accent);
+  border-radius: 14px;
+  padding: 18px 22px;
+  background: var(--bg);
+}
+.scenario.calm { border-left-color: var(--calm-border); background: var(--calm-bg); }
+.scenario h3 { margin-top: 0; font-size: 19px; }
+.callout {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border-left: 5px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout.ok { background: var(--ok-bg); border-left-color: var(--ok-border); }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+code, pre {
+  font-family: Consolas, "Courier New", monospace;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+code { padding: 2px 6px; font-size: 14px; }
+pre { padding: 12px 16px; overflow-x: auto; font-size: 14px; }
+.lang-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.lang-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: border-color 0.15s ease;
+}
+.lang-card:hover { border-color: var(--accent); }
+.lang-card .flag { font-size: 38px; display: block; margin-bottom: 8px; }
+.lang-card .title { font-size: 21px; font-weight: 700; display: block; }
+.lang-card .sub { color: var(--muted); font-size: 14px; margin-top: 6px; display: block; }
+footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a { color: var(--accent); }
+@media print {
+  .topbar { position: static; }
+  body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+  section.card, .hero, .scenario { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><small>Aquarius Codex</small>Voxa Kids <small>v1.0.1</small></div>
+    <nav class="lang-nav" aria-label="Language selection"><a href='index.html' class='active'>🌐 Start</a><a href='poradnik_pl.html' class=''>🇵🇱 Polski</a><a href='guide_en.html' class=''>🇬🇧 English</a><a href='rukovodstvo_ru.html' class=''>🇷🇺 Русский</a><a href='zhinan_zh.html' class=''>🇨🇳 中文</a></nav>
+  </header>
+  <main class="wrap">
+
+    <div class="hero">
+      <h1>Poradnik · User Guide · Руководство · 使用指南</h1>
+      <p class="lead">Wybierz język poradnika · Choose your guide language · Выберите язык руководства · 请选择指南语言</p>
+      <div class="badges">
+        <span class="badge">Aquarius Codex · Voxa Kids v1.0.1</span>
+        <span class="badge">100% Offline HTML</span>
+        <span class="badge">PL · EN · RU · ZH</span>
+      </div>
+    </div>
+
+    <div class="lang-cards">
+      <a class="lang-card" href="poradnik_pl.html">
+        <span class="flag">🇵🇱</span>
+        <span class="title">Polski – Poradnik</span>
+        <span class="sub">Pełna instrukcja obsługi wszystkich 13 modułów oraz 8 scenariuszy dla rodziców i terapeutów.</span>
+      </a>
+      <a class="lang-card" href="guide_en.html">
+        <span class="flag">🇬🇧</span>
+        <span class="title">English – User Guide</span>
+        <span class="sub">Complete guide to all 13 modules and 8 practical home, school &amp; clinic scenarios.</span>
+      </a>
+      <a class="lang-card" href="rukovodstvo_ru.html">
+        <span class="flag">🇷🇺</span>
+        <span class="title">Русский – Руководство</span>
+        <span class="sub">Полное описание всех 13 модулей и 8 практических сценариев для дома и логопеда.</span>
+      </a>
+      <a class="lang-card" href="zhinan_zh.html">
+        <span class="flag">🇨🇳</span>
+        <span class="title">中文 – 完整使用指南</span>
+        <span class="sub">涵盖全部 13 大功能模块详解与 8 大家庭及康复机构实战应用场景。</span>
+      </a>
+    </div>
+
+
+    <section class="card" id="community">
+      <h2>🌐 Community &amp; Support</h2>
+      <ul>
+        <li>🌐 <strong>Website:</strong> <a href="https://aquariuscodex.com">https://aquariuscodex.com</a></li>
+        <li>🎵 <strong>TikTok:</strong> <a href="https://www.tiktok.com/@jogin87">https://www.tiktok.com/@jogin87</a></li>
+        <li>📘 <strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=100024754463985">https://www.facebook.com/profile.php?id=100024754463985</a></li>
+        <li>☕ <strong>Support (Ko-fi):</strong> <a href="https://ko-fi.com/jogin87">https://ko-fi.com/jogin87</a></li>
+        <li>✉️ <strong>Contact / Licensing:</strong> <code>contact@aquariuscodex.com</code></li>
+      </ul>
+    </section>
+
+
+  </main>
+</body>
+</html>

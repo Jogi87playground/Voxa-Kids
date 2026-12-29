@@ -1,0 +1,24 @@
+# NIGDY nie publikuj klucza podpisu Androida ani danych dzieci
+klucz/
+*.p12
+*.jks
+*.keystore
+haslo.txt
+data/
+demo/
+*.db
+# środowiska i wyniki budowania
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+build/
+dist/
+bak/
+gotowe/
+portable/
+_internal/
+*.exe
+*.apk
+*.zip
+*.log

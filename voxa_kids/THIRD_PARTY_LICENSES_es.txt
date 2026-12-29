@@ -1,0 +1,73 @@
+Aquarius Codex | Voxa Kids (Windows) — Licencias de componentes de otros autores
+================================================================================
+
+Voxa Kids utiliza los componentes que se indican a continuación. Cada uno conserva su licencia.
+Los textos completos están en inglés, porque solo los textos originales son vinculantes.
+Textos completos: carpeta «licenses» junto al programa.
+
+1. Qt 6.12.1, PySide6 6.12.1, Shiboken6 6.12.1
+   Licencia: LGPL-3.0 (licenses/LGPL-3.0.txt, licenses/GPL-3.0.txt)
+   Origen: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+     https://download.qt.io/official_releases/qt/6.12/6.12.1/
+   Voxa Kids usa estas bibliotecas sin modificarlas y se enlaza con ellas dinámicamente. Puedes
+   sustituir los archivos de _internal\PySide6 y _internal\shiboken6 por tu propia versión compatible.
+   Qt contiene además otro código abierto (p. ej., PDFium, FreeType, HarfBuzz); lista:
+   https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+2. Piper 1.9.0 (piper1-gpl), espeak-ng
+   Licencia: GPL-3.0-or-later (licenses/GPL-3.0.txt)
+   Origen: https://github.com/OHF-Voice/piper1-gpl/tree/v1.9.0
+   El narrador es un programa aparte en la carpeta «lektor». Voxa Kids lo inicia y le pasa texto y
+   nombres de archivo. Todo el programa «lektor», incluido su archivo fuente, tiene licencia GPL: puedes
+   copiarlo, modificarlo y compartirlo. Contiene el módulo fonético espeak-ng (GPL-3.0-or-later).
+
+3. Modelos de voz
+   Licencia: CC0, CC BY 4.0, dominio público
+   Origen: https://huggingface.co/rhasspy/piper-voices
+   - pl_PL-gosia-medium (incluido): CC0. Basado en un modelo entrenado con el conjunto de datos Hi-Fi TTS (E. Bakhturina et al.,
+     CC BY 4.0, https://www.openslr.org/109/); el modelo se siguió entrenando.
+   - en_US-ljspeech-medium (se descarga solo si lo pides): dominio público
+   - ru_RU-denis-medium (se descarga solo si lo pides): CC0
+
+4. ONNX Runtime 1.32.0
+   Licencia: MIT
+   Origen: https://onnxruntime.ai
+
+5. NumPy 2.5.5
+   Licencia: BSD-3-Clause
+   Origen: https://numpy.org
+   Contiene OpenBLAS y LAPACK (BSD) y la biblioteca de ejecución de GCC (GPL con la excepción de GCC).
+
+6. python-sounddevice 0.5.6, PortAudio
+   Licencia: MIT
+   Origen: https://python-sounddevice.readthedocs.io, http://www.portaudio.com
+
+7. pyzipper 0.4.0, PyCryptodomex 3.24.2
+   Licencia: MIT; BSD-2-Clause, dominio público
+   Origen: https://github.com/danifus/pyzipper, https://www.pycryptodome.org
+
+8. Python 3.12
+   Licencia: PSF-2.0
+   Origen: https://www.python.org
+   Contiene OpenSSL (Apache-2.0), SQLite (dominio público) y libffi (MIT).
+
+9. Bibliotecas menores de Python
+   Licencia: cffi (MIT-0), pycparser (BSD-3-Clause), pathvalidate (MIT), FlatBuffers (Apache-2.0),
+   packaging (Apache-2.0 / BSD-2-Clause), setuptools (MIT)
+
+10. PyInstaller
+   Licencia: GPL-2.0-or-later WITH Bootloader-exception
+   Origen: https://pyinstaller.org
+   La excepción permite que los programas creados con PyInstaller tengan cualquier licencia.
+
+11. Tcl/Tk (solo la ventana del instalador)
+   Licencia: TCL (BSD)
+   Origen: https://www.tcl-lang.org
+
+12. Microsoft Visual C++, Mesa 3D
+   Archivos de ejecución de Microsoft Visual C++: se distribuyen según las condiciones de Microsoft
+   para archivos redistribuibles. opengl32sw.dll (Mesa 3D, MIT) procede de Qt.
+
+13. Símbolos de CAA integrados y logotipo
+   Licencia: la misma que Voxa Kids (consulta la licencia del programa). Obras originales de
+   Aquarius Codex / Michał Chałupczak (@jogin87). Sin colecciones de símbolos de licencia no comercial.

@@ -1,0 +1,106 @@
+Aquarius Codex | Voxa Kids — Licencja Source Available (bezpłatnie w domu)
+Copyright (c) 2026 Michał Chałupczak (@jogin87). Wszelkie prawa zastrzeżone.
+
+Voxa Kids jest przeznaczony dla rodziców i ich dzieci. Rodziny mogą korzystać
+z programu w domu, bezpłatnie, aby wspierać rozwój mowy i komunikacji dziecka
+równolegle z terapią. Kod źródłowy jest dostępny do wglądu, ale program nie
+jest open source: wszelkie prawa, których ta licencja wyraźnie nie przyznaje,
+są zastrzeżone. (To jest tłumaczenie pliku LICENSE. W razie wątpliwości
+rozstrzyga tekst angielski.)
+
+1. Definicje
+- „Program”: Voxa Kids, jego kod źródłowy, pliki wykonywalne, grafika,
+  dźwięki i dokumentacja w wersji opublikowanej przez właściciela praw.
+- „Użytek domowy”: korzystanie przez rodzica, opiekuna prawnego lub członka
+  rodziny, w domu, z własnym dzieckiem albo dzieckiem pod opieką rodziny,
+  bez żadnej odpłatności.
+- „Użytek profesjonalny”: każde korzystanie przez terapeutę, logopedę,
+  psychologa, pedagoga, prywatny gabinet, ośrodek, przedszkole, szkołę,
+  poradnię lub inną placówkę, albo na ich rzecz, w pracy z dziećmi,
+  odpłatnie lub nieodpłatnie.
+- „Użytek komercyjny”: każde korzystanie związane z zarobkiem lub inną
+  korzyścią, bezpośrednią lub pośrednią.
+
+2. Bezpłatny użytek domowy
+Otrzymujesz bezpłatną, niewyłączną, niezbywalną i odwołalną licencję na
+pobranie, zainstalowanie i uruchamianie Programu w ramach użytku domowego.
+
+3. Kod dostępny do wglądu (Source Available)
+Możesz przeglądać i analizować kod źródłowy oraz samodzielnie zbudować
+z niego Program wyłącznie na własny użytek domowy lub do nauki. Nie wolno
+publikować, udostępniać ani rozpowszechniać kodu, zbudowanego z niego
+programu ani żadnej zmienionej wersji.
+
+4. Co wymaga pisemnej zgody autora
+Wcześniejszej pisemnej zgody właściciela praw (odrębnej licencji) wymaga:
+- użytek profesjonalny, w tym korzystanie podczas terapii, w prywatnym
+  gabinecie lub ośrodku oraz używanie funkcji „Gabinet ↔ Dom” przez
+  terapeutę lub placówkę;
+- każdy użytek komercyjny;
+- rozpowszechnianie Programu w jakiejkolwiek formie, w tym przekazywanie
+  kopii rodzinom, publikowanie na stronach, nośnikach i w sklepach z aplikacjami;
+- wykorzystanie Programu, jego kodu lub części w innym produkcie lub usłudze.
+Terapeuta może polecić Voxa Kids rodzinie. Rodzina sama pobiera wtedy
+oficjalną wersję i korzysta z niej na zasadach z punktu 2.
+
+5. Czego nie wolno
+Niezależnie od powyższego nie wolno:
+- sprzedawać, wynajmować, sublicencjonować ani pobierać opłat za Program
+  lub dostęp do niego;
+- oferować Programu ani jego części jako produktu lub usługi (aplikacje,
+  SaaS, abonamenty, płatne „programy terapeutyczne”);
+- zbierać, sprzedawać, udostępniać ani wykorzystywać danych, nagrań lub zdjęć
+  dzieci uzyskanych przez Program do celów komercyjnych, reklamy, profilowania
+  ani trenowania modeli AI;
+- usuwać, zasłaniać ani obchodzić informacji o prawach autorskich i licencji,
+  nazwy „Aquarius Codex”, zakładki „Wsparcie” ani innych oznaczeń autorstwa;
+- przedstawiać Programu jako wyrobu medycznego albo zamiennika diagnozy lub terapii.
+
+6. Zgody i licencje komercyjne
+Terapeuci, gabinety, placówki, firmy i wszyscy, którzy chcą korzystać
+z Programu poza punktem 2, proszeni są o kontakt z autorem:
+E-mail: contact@aquariuscodex.com
+Właściciel praw zachowuje wszelkie prawa do komercyjnego wykorzystania
+Programu i do udzielania odrębnych licencji.
+
+7. To nie jest wyrób medyczny
+Voxa Kids uzupełnia terapię; nie zastępuje diagnozy, terapii ani opieki
+lekarskiej. O terapii dziecka, w tym o tym, czy dziecko z padaczką może
+wykonywać ćwiczenia głosowe lub oddechowe (biofeedback) i jak długo, decydują
+lekarz i terapeuta dziecka. Dziecko korzysta z Programu pod opieką dorosłego.
+
+8. Dane dzieci i prywatność
+Program przechowuje wszystkie dane (profile, nagrania, zdjęcia, dziennik,
+raporty) lokalnie na komputerze użytkownika i nie wysyła ich autorowi.
+Za te dane, w tym ich zabezpieczenie, kopie zapasowe, usuwanie i zgodne
+z prawem przetwarzanie (także RODO), odpowiada użytkownik.
+
+9. Zgłoszenia, opinie i logi
+Przesyłając właścicielowi praw kod, zgłoszenia błędów, logi, opinie, pomysły,
+sugestie lub wyniki ankiet (np. przez GitHub, media społecznościowe lub e-mail),
+udzielasz mu bezterminowej, nieodwołalnej, światowej i nieodpłatnej licencji
+na ich używanie, zmienianie, rozpowszechnianie i relicencjonowanie, na tej
+licencji i na licencjach odrębnych. Przesłanie nie daje praw własności,
+współautorstwa, udziałów ani prawa do wynagrodzenia lub tantiem.
+Nie przesyłaj danych, które pozwalają rozpoznać dziecko.
+
+10. Składniki innych autorów
+Składniki innych autorów podlegają własnym licencjom, w tym:
+- silnik mowy Piper i modele głosu: zob. licencję i kartę modelu dołączone
+  do każdego głosu;
+- Qt / PySide6, NumPy, sounddevice, ONNX Runtime i inne biblioteki open source:
+  zob. plik THIRD_PARTY_LICENSES.txt oraz ich licencje.
+Wbudowane symbole AAC w folderze assets/symbols/ są autorską pracą właściciela
+praw i podlegają niniejszej licencji.
+
+11. Wygaśnięcie
+Każde naruszenie tej licencji powoduje automatyczne wygaśnięcie praw z niej
+wynikających, bez ograniczania innych praw i roszczeń właściciela praw.
+
+12. Wyłączenie odpowiedzialności
+PROGRAM JEST DOSTARCZANY „TAK JAK JEST”, BEZ JAKIEJKOLWIEK GWARANCJI, WYRAŹNEJ
+LUB DOROZUMIANEJ, W TYM GWARANCJI PRZYDATNOŚCI HANDLOWEJ, PRZYDATNOŚCI DO
+OKREŚLONEGO CELU I NIENARUSZANIA PRAW. AUTOR ANI WŁAŚCICIEL PRAW NIE ODPOWIADA
+ZA ŻADNE ROSZCZENIA, SZKODY ANI INNĄ ODPOWIEDZIALNOŚĆ WYNIKAJĄCĄ Z PROGRAMU,
+JEGO UŻYWANIA LUB ZWIĄZANĄ Z NIM, W TYM ZA REZULTATY TERAPII LUB ĆWICZEŃ
+WYKONYWANYCH Z JEGO UŻYCIEM.

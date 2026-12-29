@@ -1,0 +1,11 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = [
+    ".venv",
+    "bak",
+    "build",
+    "dist",
+    "dist_backup_*",
+    "kopia_danych_z_dist",
+    "release",
+]

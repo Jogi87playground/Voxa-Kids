@@ -1,0 +1,21 @@
+Aquarius Codex | Voxa Kids (Android) — 第三方组件许可
+============================================================
+
+Voxa Kids 使用下列组件，每个组件均适用其自身的许可。
+许可全文为英文，因为只有原文具有约束力。
+
+1. 表情图片：Noto Color Emoji
+   Copyright 2022 Google Inc.
+   许可: SIL Open Font License 1.1
+   来源: https://github.com/googlefonts/noto-emoji
+   仅包含应用所用图片的字体子集，已嵌入应用。
+   全文：OFL.txt。
+
+2. 内置 AAC 图形符号和标志
+   许可: 与 Voxa Kids 相同（参见本程序的许可协议）。Aquarius Codex /
+   Michał Chałupczak (@jogin87) 的原创作品。不包含非商业许可的符号集。
+
+应用代码专为 Voxa Kids 编写，未使用第三方库。
+
+屏幕显示（Android System WebView）和语音（Text-to-Speech）属于您设备上的 Android 系统。
+Voxa Kids 使用它们，但不分发它们。

@@ -1,0 +1,73 @@
+Aquarius Codex | Voxa Kids (Windows) — 第三方组件许可
+============================================================
+
+Voxa Kids 使用下列组件，每个组件均适用其自身的许可。
+许可全文为英文，因为只有原文具有约束力。
+许可全文：程序旁边的“licenses”文件夹。
+
+1. Qt 6.12.1, PySide6 6.12.1, Shiboken6 6.12.1
+   许可: LGPL-3.0 (licenses/LGPL-3.0.txt, licenses/GPL-3.0.txt)
+   来源: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+     https://download.qt.io/official_releases/qt/6.12/6.12.1/
+   Voxa Kids 未修改这些库，并以动态链接方式使用。您可以用自己的兼容版本替换
+   _internal\PySide6 和 _internal\shiboken6 中的文件。
+   Qt 还包含其他开源代码（如 PDFium、FreeType、HarfBuzz）；列表：
+   https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+2. Piper 1.9.0 (piper1-gpl), espeak-ng
+   许可: GPL-3.0-or-later (licenses/GPL-3.0.txt)
+   来源: https://github.com/OHF-Voice/piper1-gpl/tree/v1.9.0
+   朗读程序是“lektor”文件夹中的独立程序。Voxa Kids 启动它，并向其传递文本和文件名。整个“lektor”
+   程序（包括其源文件）均采用 GPL 许可：您可以复制、修改和分享。它包含 espeak-ng 音素模块
+   （GPL-3.0-or-later）。
+
+3. 语音模型
+   许可: CC0, CC BY 4.0, 公有领域
+   来源: https://huggingface.co/rhasspy/piper-voices
+   - pl_PL-gosia-medium (内置): CC0. 基于使用 Hi-Fi TTS 数据集（E. Bakhturina 等，CC BY 4.0，
+     https://www.openslr.org/109/）训练的模型，并经过进一步训练。
+   - en_US-ljspeech-medium (仅在您要求时下载): 公有领域
+   - ru_RU-denis-medium (仅在您要求时下载): CC0
+
+4. ONNX Runtime 1.32.0
+   许可: MIT
+   来源: https://onnxruntime.ai
+
+5. NumPy 2.5.5
+   许可: BSD-3-Clause
+   来源: https://numpy.org
+   包含 OpenBLAS 和 LAPACK（BSD）以及 GCC 运行库（GPL，附 GCC 例外条款）。
+
+6. python-sounddevice 0.5.6, PortAudio
+   许可: MIT
+   来源: https://python-sounddevice.readthedocs.io, http://www.portaudio.com
+
+7. pyzipper 0.4.0, PyCryptodomex 3.24.2
+   许可: MIT; BSD-2-Clause, 公有领域
+   来源: https://github.com/danifus/pyzipper, https://www.pycryptodome.org
+
+8. Python 3.12
+   许可: PSF-2.0
+   来源: https://www.python.org
+   包含 OpenSSL（Apache-2.0）、SQLite（公有领域）和 libffi（MIT）。
+
+9. 较小的 Python 库
+   许可: cffi (MIT-0), pycparser (BSD-3-Clause), pathvalidate (MIT), FlatBuffers (Apache-2.0),
+   packaging (Apache-2.0 / BSD-2-Clause), setuptools (MIT)
+
+10. PyInstaller
+   许可: GPL-2.0-or-later WITH Bootloader-exception
+   来源: https://pyinstaller.org
+   该例外条款允许用 PyInstaller 构建的程序采用任何许可。
+
+11. Tcl/Tk（仅用于安装程序窗口）
+   许可: TCL (BSD)
+   来源: https://www.tcl-lang.org
+
+12. Microsoft Visual C++, Mesa 3D
+   Microsoft Visual C++ 运行库文件：按 Microsoft 可再发行文件条款分发。
+   opengl32sw.dll（Mesa 3D，MIT）随 Qt 提供。
+
+13. 内置 AAC 图形符号和标志
+   许可: 与 Voxa Kids 相同（参见本程序的许可协议）。Aquarius Codex /
+   Michał Chałupczak (@jogin87) 的原创作品。不包含非商业许可的符号集。

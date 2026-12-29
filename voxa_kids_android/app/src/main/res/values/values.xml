@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Voxa Kids</string>
+    <color name="tlo">#FFF8EC</color>
+    <style name="Voxa" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/tlo</item>
+        <item name="android:statusBarColor">#52606D</item>
+        <item name="android:navigationBarColor">#52606D</item>
+    </style>
+</resources>

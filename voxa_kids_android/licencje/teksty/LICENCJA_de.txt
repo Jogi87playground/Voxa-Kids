@@ -1,0 +1,120 @@
+Aquarius Codex | Voxa Kids — Source-Available-Lizenz (kostenlos für zu Hause)
+Copyright (c) 2026 Michał Chałupczak (@jogin87). Alle Rechte vorbehalten.
+
+Voxa Kids ist für Eltern und ihre Kinder gedacht. Familien dürfen das Programm
+zu Hause kostenlos nutzen, um die Sprach- und Kommunikationsentwicklung ihres
+Kindes begleitend zur Therapie zu unterstützen. Der Quellcode kann eingesehen
+werden, das Programm ist aber nicht Open Source: Alle Rechte, die diese Lizenz
+nicht ausdrücklich gewährt, bleiben vorbehalten. (Dies ist eine Übersetzung
+der Datei LICENSE. Im Zweifel gilt der englische Text.)
+
+1. Begriffe
+- „Programm“: Voxa Kids, sein Quellcode, seine ausführbaren Dateien, Grafiken,
+  Klänge und Dokumentation in der vom Rechteinhaber veröffentlichten Fassung.
+- „Private Nutzung“: Nutzung durch einen Elternteil, gesetzlichen Vertreter
+  oder ein Familienmitglied, zu Hause, mit dem eigenen Kind oder einem Kind
+  in der Obhut der Familie, ohne jede Bezahlung.
+- „Berufliche Nutzung“: jede Nutzung durch oder für Therapeuten, Logopäden,
+  Psychologen, Pädagogen, eine Privatpraxis, ein Therapiezentrum, einen
+  Kindergarten, eine Schule, eine Beratungsstelle oder eine andere Einrichtung
+  in der Arbeit mit Kindern, ob bezahlt oder unbezahlt.
+- „Kommerzielle Nutzung“: jede Nutzung, die direkt oder indirekt mit Einnahmen
+  oder einem anderen Vorteil verbunden ist.
+
+2. Kostenlose private Nutzung
+Du erhältst eine kostenlose, nicht ausschließliche, nicht übertragbare und
+widerrufliche Lizenz, das Programm für die private Nutzung herunterzuladen,
+zu installieren und auszuführen.
+
+3. Einsehbarer Quellcode (Source Available)
+Du darfst den Quellcode ansehen und untersuchen sowie das Programm selbst
+daraus bauen, jedoch nur für die eigene private Nutzung oder zum Lernen. Du
+darfst den Quellcode, ein daraus gebautes Programm oder eine veränderte
+Fassung nicht veröffentlichen, weitergeben oder verbreiten.
+
+4. Was eine schriftliche Erlaubnis erfordert
+Der vorherigen schriftlichen Erlaubnis des Rechteinhabers (einer gesonderten
+Lizenz) bedürfen:
+- berufliche Nutzung, einschließlich der Nutzung in Therapiestunden, in einer
+  Privatpraxis oder einem Zentrum sowie der Funktionen „Gabinet ↔ Dom“
+  (Praxis ↔ Zuhause) durch Therapeuten oder Einrichtungen;
+- jede kommerzielle Nutzung;
+- die Verbreitung des Programms in jeder Form, auch die Weitergabe von Kopien
+  an Familien und die Veröffentlichung auf Websites, Datenträgern oder in
+  App-Stores;
+- die Verwendung des Programms, seines Codes oder von Teilen davon in einem
+  anderen Produkt oder Dienst.
+Therapeuten dürfen einer Familie Voxa Kids empfehlen. Die Familie lädt dann
+selbst die offizielle Version herunter und nutzt sie nach Abschnitt 2.
+
+5. Was nicht erlaubt ist
+Unabhängig davon ist es nicht erlaubt:
+- das Programm oder den Zugang dazu zu verkaufen, zu vermieten, Unterlizenzen
+  zu vergeben oder Gebühren dafür zu verlangen;
+- das Programm oder Teile davon als Produkt oder Dienst anzubieten (Apps,
+  SaaS, Abonnements, bezahlte „Therapieprogramme“);
+- Daten, Aufnahmen oder Fotos von Kindern, die mit dem Programm gewonnen
+  wurden, für kommerzielle Zwecke, Werbung, Profilbildung oder das Training
+  von KI-Modellen zu sammeln, zu verkaufen, weiterzugeben oder zu verwenden;
+- Urheberrechts- und Lizenzhinweise, den Namen „Aquarius Codex“, den Reiter
+  „Unterstützung“ oder andere Urheberangaben zu entfernen, zu verdecken oder
+  zu umgehen;
+- das Programm als Medizinprodukt oder als Ersatz für Diagnose oder Therapie
+  darzustellen.
+
+6. Erlaubnisse und kommerzielle Lizenzen
+Therapeuten, Praxen, Einrichtungen, Firmen und alle, die das Programm
+außerhalb von Abschnitt 2 nutzen möchten, wenden sich bitte an den Autor:
+E-Mail: contact@aquariuscodex.com
+Der Rechteinhaber behält alle Rechte zur kommerziellen Nutzung des Programms
+und zur Vergabe gesonderter Lizenzen.
+
+7. Kein Medizinprodukt
+Voxa Kids ergänzt die Therapie; es ersetzt weder Diagnose noch Therapie noch
+ärztliche Betreuung. Über die Therapie eines Kindes entscheiden der Arzt und
+der Therapeut des Kindes, auch darüber, ob und wie lange ein Kind mit
+Epilepsie Stimm- oder Atemübungen (Biofeedback) machen darf. Kinder nutzen
+das Programm unter Aufsicht eines Erwachsenen.
+
+8. Daten der Kinder und Privatsphäre
+Das Programm speichert alle Daten (Profile, Aufnahmen, Fotos, Protokolle,
+Berichte) lokal auf dem Gerät des Nutzers (Computer, Tablet oder Telefon)
+und sendet sie nicht an den Autor. Für diese Daten, einschließlich ihrer
+Sicherung, Sicherungskopien, Löschung und rechtmäßigen Verarbeitung (auch
+nach der DSGVO), ist der Nutzer verantwortlich.
+
+9. Beiträge, Rückmeldungen und Protokolle
+Wenn du dem Rechteinhaber Code, Fehlerberichte, Protokolle, Rückmeldungen,
+Ideen, Vorschläge oder Umfrageergebnisse schickst (z. B. über GitHub, soziale
+Medien oder E-Mail), räumst du ihm eine unbefristete, unwiderrufliche,
+weltweite und unentgeltliche Lizenz ein, sie zu nutzen, zu verändern, zu
+verbreiten und unter dieser sowie unter gesonderten Lizenzen weiterzulizenzieren.
+Eine Einsendung begründet kein Eigentum, keine Miturheberschaft, keine
+Beteiligung und keinen Anspruch auf Vergütung oder Tantiemen.
+Sende keine Daten, an denen ein Kind erkennbar ist.
+
+10. Komponenten anderer Urheber
+Komponenten anderer Urheber unterliegen ihren eigenen Lizenzen, darunter:
+- die Sprachausgabe Piper und die Stimmmodelle: siehe die Lizenz und die
+  Modellkarte der jeweiligen Stimme;
+- Qt / PySide6, NumPy, sounddevice, ONNX Runtime und andere
+  Open-Source-Bibliotheken: siehe die Datei THIRD_PARTY_LICENSES.txt und die
+  jeweiligen Lizenzen.
+Diese Lizenz schränkt keine Rechte ein, die dir jene Lizenzen geben, etwa das
+Recht, LGPL-Bibliotheken auszutauschen und das Programm zur Fehlersuche bei
+solchen Änderungen zurückzuentwickeln (Reverse Engineering).
+Die eingebauten AAC-Symbole in assets/symbols/ sind eigene Werke des
+Rechteinhabers und unterliegen dieser Lizenz.
+
+11. Erlöschen
+Jeder Verstoß gegen diese Lizenz lässt die daraus folgenden Rechte automatisch
+erlöschen, ohne andere Rechte und Ansprüche des Rechteinhabers einzuschränken.
+
+12. Haftungsausschluss
+DAS PROGRAMM WIRD „WIE BESEHEN“ BEREITGESTELLT, OHNE JEDE AUSDRÜCKLICHE ODER
+STILLSCHWEIGENDE GEWÄHRLEISTUNG, EINSCHLIESSLICH DER GEWÄHRLEISTUNG DER
+MARKTGÄNGIGKEIT, DER EIGNUNG FÜR EINEN BESTIMMTEN ZWECK UND DER NICHTVERLETZUNG
+VON RECHTEN. WEDER DER AUTOR NOCH DER RECHTEINHABER HAFTET FÜR ANSPRÜCHE,
+SCHÄDEN ODER SONSTIGE VERPFLICHTUNGEN, DIE AUS DEM PROGRAMM ODER SEINER NUTZUNG
+ENTSTEHEN ODER DAMIT ZUSAMMENHÄNGEN, EINSCHLIESSLICH DER ERGEBNISSE VON
+THERAPIEN ODER ÜBUNGEN, DIE DAMIT DURCHGEFÜHRT WERDEN.

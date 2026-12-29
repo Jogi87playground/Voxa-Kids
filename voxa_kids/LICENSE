@@ -1,0 +1,111 @@
+Aquarius Codex | Voxa Kids — Source Available License (Free Home Use)
+Copyright (c) 2026 Michał Chałupczak (@jogin87). All rights reserved.
+
+Voxa Kids is dedicated to parents and their children. Families may use it at
+home, free of charge, to support their child's speech and communication
+development alongside therapy. The source code is available to read, but it
+is not open source: all rights not expressly granted below are reserved.
+(Translations, including the Polish LICENCJA.txt, are provided for convenience.
+In case of doubt, this English text prevails.)
+
+1. Definitions
+- "Software": Voxa Kids, its source code, executables, graphics, sounds and
+  documentation, as published by the copyright holder.
+- "Home Use": use by a parent, legal guardian or family member, at home, with
+  their own child or a child in their family care, without any payment.
+- "Professional Use": any use by or for a therapist, speech therapist,
+  psychologist, educator, private practice, clinic, kindergarten, school,
+  counselling centre or other institution in work with children, whether paid
+  or unpaid.
+- "Commercial Use": any use connected with earning money or other benefit,
+  directly or indirectly.
+
+2. Free Home Use
+You are granted a free, non-exclusive, non-transferable, revocable license to
+download, install and run the Software for Home Use.
+
+3. Source Available
+You may view and study the source code, and build the Software from it, only
+for your own Home Use or for personal learning. You may not publish, share or
+distribute the source code, a build of it, or any modified version.
+
+4. Use That Requires Written Permission
+The following require the prior written permission of the copyright holder
+(a separate license):
+- Professional Use, including use in therapy sessions, in a private practice
+  or clinic, and use of the "Gabinet ↔ Dom" (practice-to-home) features by a
+  therapist or institution;
+- Commercial Use of any kind;
+- Redistribution of the Software in any form, including handing copies to
+  families, publishing it on websites, storage media or app stores;
+- Use of the Software, its code or parts of it in another product or service.
+A therapist may recommend Voxa Kids to a family. The family then downloads
+the official release itself and uses it under section 2.
+
+5. Prohibited Uses
+Regardless of the above, you may not:
+- Sell, rent, sublicense or charge any fee for the Software or access to it;
+- Offer the Software or any part of it as a product or service (apps, SaaS,
+  subscriptions, paid "therapy programs");
+- Collect, sell, share or use children's data, recordings or photos obtained
+  through the Software for commercial purposes, advertising, profiling or
+  training AI models;
+- Remove, obscure or circumvent copyright and license notices, the
+  "Aquarius Codex" name, the Support tab or other attribution;
+- Present the Software as a medical device or as a replacement for diagnosis
+  or therapy.
+
+6. Permissions and Commercial Licensing
+Therapists, practices, institutions, companies and anyone else who wants to
+use the Software outside section 2 should contact the author:
+Email: contact@aquariuscodex.com
+The copyright holder retains all rights to use the Software commercially and
+to grant separate licenses.
+
+7. Not a Medical Device
+Voxa Kids supplements therapy; it does not replace diagnosis, therapy or
+medical care. Decisions about a child's therapy, including whether a child
+with epilepsy may use voice or breathing (biofeedback) exercises and for how
+long, belong to the child's doctor and therapist. A child uses the Software
+under the supervision of an adult.
+
+8. Children's Data and Privacy
+The Software stores all data (profiles, recordings, photos, logs, reports)
+locally on the user's device (computer, tablet or phone) and
+does not send it to the author. The user
+is responsible for that data, including its security, backup and deletion,
+and for handling it lawfully (including the GDPR / RODO).
+
+9. Contributions, Feedback & Logs
+By submitting any code, bug reports, logs, feedback, ideas, suggestions or
+questionnaire results to the copyright holder (including via GitHub, social
+media or email), you grant the copyright holder a perpetual, irrevocable,
+worldwide, royalty-free license to use, modify, distribute and relicense your
+contributions under this license and any separate license. Submitting a
+contribution does not grant you ownership rights, co-authorship, equity, or
+any entitlement to compensation or royalties. Do not include data that
+identifies a child in anything you submit.
+
+10. Third-Party Components
+Third-party components are governed by their own licenses, including:
+- Piper text-to-speech engine and voice models: see the license and model
+  card distributed with each voice;
+- Qt / PySide6, NumPy, sounddevice, ONNX Runtime and other open-source
+  libraries: see THIRD_PARTY_LICENSES.txt and their respective licenses.
+Nothing in this license limits the rights those licenses give you, including
+the right to replace LGPL libraries and to reverse engineer for debugging such
+changes.
+Built-in AAC pictograms in assets/symbols/ are original works of the
+copyright holder and are governed by this license.
+
+11. Termination
+Any breach of this license automatically terminates your rights under it,
+without limiting any other rights or remedies of the copyright holder.
+
+12. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR ITS USE,
+INCLUDING ANY OUTCOME OF THERAPY OR EXERCISES PERFORMED WITH IT.

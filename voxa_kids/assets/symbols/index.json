@@ -1,0 +1,481 @@
+[
+ {
+  "id": "ja",
+  "file": "ja.svg",
+  "label": "ja",
+  "category": "Ja i ludzie",
+  "level": 1,
+  "keywords": [
+   "ja",
+   "dziecko",
+   "osoba",
+   "mnie"
+  ]
+ },
+ {
+  "id": "mama",
+  "file": "mama.svg",
+  "label": "mama",
+  "category": "Ja i ludzie",
+  "level": 1,
+  "keywords": [
+   "mama",
+   "kobieta",
+   "rodzic"
+  ]
+ },
+ {
+  "id": "tata",
+  "file": "tata.svg",
+  "label": "tata",
+  "category": "Ja i ludzie",
+  "level": 1,
+  "keywords": [
+   "tata",
+   "mężczyzna",
+   "rodzic"
+  ]
+ },
+ {
+  "id": "chce",
+  "file": "chce.svg",
+  "label": "chcę",
+  "category": "Chcę / potrzebuję",
+  "level": 1,
+  "keywords": [
+   "chcę",
+   "proszę",
+   "daj",
+   "potrzebuję"
+  ]
+ },
+ {
+  "id": "tak",
+  "file": "tak.svg",
+  "label": "tak",
+  "category": "Chcę / potrzebuję",
+  "level": 1,
+  "keywords": [
+   "tak",
+   "zgoda",
+   "dobrze",
+   "ok"
+  ]
+ },
+ {
+  "id": "nie",
+  "file": "nie.svg",
+  "label": "nie",
+  "category": "Chcę / potrzebuję",
+  "level": 1,
+  "keywords": [
+   "nie",
+   "stop",
+   "odmowa"
+  ]
+ },
+ {
+  "id": "jeszcze",
+  "file": "jeszcze.svg",
+  "label": "jeszcze",
+  "category": "Chcę / potrzebuję",
+  "level": 1,
+  "keywords": [
+   "jeszcze",
+   "więcej",
+   "dodaj",
+   "plus"
+  ]
+ },
+ {
+  "id": "koniec",
+  "file": "koniec.svg",
+  "label": "koniec",
+  "category": "Chcę / potrzebuję",
+  "level": 1,
+  "keywords": [
+   "koniec",
+   "stop",
+   "dosyć",
+   "przerwa"
+  ]
+ },
+ {
+  "id": "pomoz",
+  "file": "pomoz.svg",
+  "label": "pomóż",
+  "category": "Chcę / potrzebuję",
+  "level": 1,
+  "keywords": [
+   "pomóż",
+   "pomoc",
+   "ratunku",
+   "wsparcie"
+  ]
+ },
+ {
+  "id": "pic",
+  "file": "pic.svg",
+  "label": "pić",
+  "category": "Jedzenie i picie",
+  "level": 1,
+  "keywords": [
+   "pić",
+   "kubek",
+   "napój",
+   "słomka"
+  ]
+ },
+ {
+  "id": "jesc",
+  "file": "jesc.svg",
+  "label": "jeść",
+  "category": "Jedzenie i picie",
+  "level": 1,
+  "keywords": [
+   "jeść",
+   "obiad",
+   "talerz",
+   "jedzenie"
+  ]
+ },
+ {
+  "id": "woda",
+  "file": "woda.svg",
+  "label": "woda",
+  "category": "Jedzenie i picie",
+  "level": 1,
+  "keywords": [
+   "woda",
+   "kropla",
+   "napój"
+  ]
+ },
+ {
+  "id": "mleko",
+  "file": "mleko.svg",
+  "label": "mleko",
+  "category": "Jedzenie i picie",
+  "level": 1,
+  "keywords": [
+   "mleko",
+   "karton",
+   "szklanka"
+  ]
+ },
+ {
+  "id": "bawic_sie",
+  "file": "bawic_sie.svg",
+  "label": "bawić się",
+  "category": "Zabawa",
+  "level": 1,
+  "keywords": [
+   "bawić się",
+   "klocki",
+   "zabawa",
+   "zabawki"
+  ]
+ },
+ {
+  "id": "pilka",
+  "file": "pilka.svg",
+  "label": "piłka",
+  "category": "Zabawa",
+  "level": 1,
+  "keywords": [
+   "piłka",
+   "zabawa",
+   "sport"
+  ]
+ },
+ {
+  "id": "bajka",
+  "file": "bajka.svg",
+  "label": "bajka",
+  "category": "Zabawa",
+  "level": 1,
+  "keywords": [
+   "bajka",
+   "ekran",
+   "telewizor",
+   "film"
+  ]
+ },
+ {
+  "id": "wesoly",
+  "file": "wesoly.svg",
+  "label": "wesoły",
+  "category": "Uczucia",
+  "level": 1,
+  "keywords": [
+   "wesoły",
+   "szczęśliwy",
+   "radość",
+   "uśmiech"
+  ]
+ },
+ {
+  "id": "smutny",
+  "file": "smutny.svg",
+  "label": "smutny",
+  "category": "Uczucia",
+  "level": 1,
+  "keywords": [
+   "smutny",
+   "smutek",
+   "płacz",
+   "łza"
+  ]
+ },
+ {
+  "id": "zly",
+  "file": "zly.svg",
+  "label": "zły",
+  "category": "Uczucia",
+  "level": 1,
+  "keywords": [
+   "zły",
+   "złość",
+   "gniew"
+  ]
+ },
+ {
+  "id": "boje_sie",
+  "file": "boje_sie.svg",
+  "label": "boję się",
+  "category": "Uczucia",
+  "level": 1,
+  "keywords": [
+   "boję się",
+   "strach",
+   "lęk"
+  ]
+ },
+ {
+  "id": "spac",
+  "file": "spac.svg",
+  "label": "spać",
+  "category": "Dom",
+  "level": 1,
+  "keywords": [
+   "spać",
+   "sen",
+   "łóżko",
+   "noc"
+  ]
+ },
+ {
+  "id": "dom",
+  "file": "dom.svg",
+  "label": "dom",
+  "category": "Dom",
+  "level": 1,
+  "keywords": [
+   "dom",
+   "mieszkanie",
+   "budynek"
+  ]
+ },
+ {
+  "id": "muu",
+  "file": "muu.svg",
+  "label": "muu",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "muu",
+   "krowa",
+   "zwierzę"
+  ]
+ },
+ {
+  "id": "hau_hau",
+  "file": "hau_hau.svg",
+  "label": "hau hau",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "hau hau",
+   "pies",
+   "piesek",
+   "szczekanie"
+  ]
+ },
+ {
+  "id": "miau",
+  "file": "miau.svg",
+  "label": "miau",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "miau",
+   "kot",
+   "kotek"
+  ]
+ },
+ {
+  "id": "kwa_kwa",
+  "file": "kwa_kwa.svg",
+  "label": "kwa kwa",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "kwa kwa",
+   "kaczka",
+   "kaczuszka"
+  ]
+ },
+ {
+  "id": "brum_brum",
+  "file": "brum_brum.svg",
+  "label": "brum brum",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "brum brum",
+   "auto",
+   "samochód",
+   "jazda"
+  ]
+ },
+ {
+  "id": "bec",
+  "file": "bec.svg",
+  "label": "bęc",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "bęc",
+   "upadek",
+   "bam",
+   "spadło"
+  ]
+ },
+ {
+  "id": "am_am",
+  "file": "am_am.svg",
+  "label": "am am",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "am am",
+   "mniam",
+   "jedzenie",
+   "smaczne"
+  ]
+ },
+ {
+  "id": "pi_pi",
+  "file": "pi_pi.svg",
+  "label": "pi pi",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "pi pi",
+   "kurczak",
+   "ptaszek",
+   "pisklę"
+  ]
+ },
+ {
+  "id": "be_be",
+  "file": "be_be.svg",
+  "label": "be be",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "be be",
+   "owca",
+   "owieczka"
+  ]
+ },
+ {
+  "id": "kukuryku",
+  "file": "kukuryku.svg",
+  "label": "kukuryku",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "kukuryku",
+   "kogut",
+   "ptak"
+  ]
+ },
+ {
+  "id": "ihaha",
+  "file": "ihaha.svg",
+  "label": "ihaha",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "ihaha",
+   "koń",
+   "konik"
+  ]
+ },
+ {
+  "id": "tu_tu",
+  "file": "tu_tu.svg",
+  "label": "tu tu",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "tu tu",
+   "pociąg",
+   "ciuchcia",
+   "kolejka"
+  ]
+ },
+ {
+  "id": "bum",
+  "file": "bum.svg",
+  "label": "bum",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "bum",
+   "bębenek",
+   "bęben",
+   "rytm"
+  ]
+ },
+ {
+  "id": "szszsz",
+  "file": "szszsz.svg",
+  "label": "szszsz",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "szszsz",
+   "wąż",
+   "syk",
+   "sss"
+  ]
+ },
+ {
+  "id": "aaa",
+  "file": "aaa.svg",
+  "label": "aaa",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "aaa",
+   "samogłoska",
+   "głos",
+   "usta"
+  ]
+ },
+ {
+  "id": "ooo",
+  "file": "ooo.svg",
+  "label": "ooo",
+  "category": "Dźwięki",
+  "level": 1,
+  "keywords": [
+   "ooo",
+   "samogłoska",
+   "głos",
+   "usta"
+  ]
+ }
+]

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+bak/
+data/
+*.pyc
+*.bak
+build/
+dist/
+dist_backup_*/
+kopia_danych_z_dist/
+release/
+*.spec
+.pytest_cache/
+tests/fixtures/audio/real/*.wav
+!lektor_piper/VoxaLektor.spec
+!VoxaKids.spec

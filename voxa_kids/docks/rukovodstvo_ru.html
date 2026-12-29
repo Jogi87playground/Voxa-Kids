@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Руководство пользователя и специалиста · Aquarius Codex Voxa Kids v1.0.1</title>
+  <style>
+:root {
+  --bg: #FFF9F0;
+  --card: #FFFFFF;
+  --text: #2C241B;
+  --muted: #6B5E4F;
+  --accent: #E87D24;
+  --accent-soft: #FDE8CF;
+  --border: #E8D8C3;
+  --ok-bg: #EAF7EE;
+  --ok-border: #63B37A;
+  --warn-bg: #FFF4DC;
+  --warn-border: #E3A93B;
+  --calm-bg: #EEF2F0;
+  --calm-border: #7E9487;
+  --code-bg: #F4ECE1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181A1B;
+    --card: #222527;
+    --text: #ECE7E0;
+    --muted: #B5ADA2;
+    --accent: #F29544;
+    --accent-soft: #3A2A1B;
+    --border: #383D40;
+    --ok-bg: #1D2E22;
+    --ok-border: #4C9460;
+    --warn-bg: #312817;
+    --warn-border: #C4902F;
+    --calm-bg: #202724;
+    --calm-border: #6A8073;
+    --code-bg: #2C3033;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+}
+.topbar {
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 18px; }
+.brand small { color: var(--muted); font-weight: 500; font-size: 13px; margin-right: 6px; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang-nav a {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lang-nav a.active, .lang-nav a:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 22px 56px;
+}
+.hero {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+.hero p.lead { margin: 0; font-size: 18px; color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badge {
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.toc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 26px;
+}
+.toc h2 { margin-top: 0; font-size: 19px; }
+.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+@media (max-width: 720px) { .toc ol { columns: 1; } }
+.toc a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.toc a:hover { text-decoration: underline; }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+section.card h2 {
+  margin-top: 0;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent-soft);
+  padding-bottom: 8px;
+  font-size: 23px;
+}
+section.card h3 { margin-top: 20px; margin-bottom: 8px; font-size: 18px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 15px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); font-weight: 700; }
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.scenario {
+  border: 2px solid var(--border);
+  border-left: 7px solid var(--accent);
+  border-radius: 14px;
+  padding: 18px 22px;
+  background: var(--bg);
+}
+.scenario.calm { border-left-color: var(--calm-border); background: var(--calm-bg); }
+.scenario h3 { margin-top: 0; font-size: 19px; }
+.callout {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border-left: 5px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout.ok { background: var(--ok-bg); border-left-color: var(--ok-border); }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+code, pre {
+  font-family: Consolas, "Courier New", monospace;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+code { padding: 2px 6px; font-size: 14px; }
+pre { padding: 12px 16px; overflow-x: auto; font-size: 14px; }
+.lang-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.lang-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: border-color 0.15s ease;
+}
+.lang-card:hover { border-color: var(--accent); }
+.lang-card .flag { font-size: 38px; display: block; margin-bottom: 8px; }
+.lang-card .title { font-size: 21px; font-weight: 700; display: block; }
+.lang-card .sub { color: var(--muted); font-size: 14px; margin-top: 6px; display: block; }
+footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a { color: var(--accent); }
+@media print {
+  .topbar { position: static; }
+  body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+  section.card, .hero, .scenario { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><small>Aquarius Codex</small>Voxa Kids <small>v1.0.1</small></div>
+    <nav class="lang-nav" aria-label="Language selection"><a href='index.html' class=''>🌐 Start</a><a href='poradnik_pl.html' class=''>🇵🇱 Polski</a><a href='guide_en.html' class=''>🇬🇧 English</a><a href='rukovodstvo_ru.html' class='active'>🇷🇺 Русский</a><a href='zhinan_zh.html' class=''>🇨🇳 中文</a></nav>
+  </header>
+  <main class="wrap">
+
+    <div class="hero">
+      <h1>Руководство для родителей, опекунов и специалистов · Voxa Kids</h1>
+      <p class="lead">Подробная инструкция по работе с программой и 8 практических сценариев занятий дома, в детском саду, школе и логопедическом кабинете.</p>
+      <div class="badges">
+        <span class="badge">100% Офлайн и защита данных</span>
+        <span class="badge">Безошибочное обучение (без звуков ошибки)</span>
+        <span class="badge">5 терапевтических профилей</span>
+        <span class="badge">От маленьких шагов к большим (Уровни 1–5)</span>
+        <span class="badge">Безопасность WCAG 2.3.1</span>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Важное клиническое примечание:</strong> Voxa Kids дополняет терапию и повседневное общение между кабинетом специалиста и домом. Программа не заменяет медицинскую диагностику и занятия с логопедом или неврологом.
+    </div>
+
+    <nav class="toc">
+      <h2>Содержание</h2>
+      <ol>
+        <li><a href="#start">Первый запуск, языковые модули и PIN-код опекуна</a></li>
+        <li><a href="#modes">Режимы работы: Установка, Portable (флешка) и Демо</a></li>
+        <li><a href="#profiles">5 терапевтических профилей и анкета «Познакомимся с ребёнком»</a></li>
+        <li><a href="#modules">Обзор всех 13 модулей программы</a></li>
+        <li><a href="#scenarios">8 практических сценариев использования</a></li>
+        <li><a href="#shortcuts">Горячие клавиши, параметры запуска и частые вопросы</a></li>
+        <li><a href="#community">Сообщество, поддержка и лицензия</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="start">
+      <h2>1. Первый запуск, выбор языка и PIN-код опекуна</h2>
+      <ol>
+        <li><strong>Выбор языка при первом старте:</strong> При первом запуске <code>VoxaKids.exe</code> открывается окно выбора языка: <strong>Polski (PL)</strong>, <strong>English (EN)</strong>, <strong>Русский (RU)</strong> или <strong>中文 (ZH)</strong>.
+          <ul>
+            <li>Интерфейс, все упражнения, социальные истории и стартовый словарь из ~420 карточек АДК (AAC) сразу переключаются на русский язык.</li>
+            <li>Чтобы основная программа оставалась лёгкой, нейронный офлайн-голос Piper (<code>ru_RU-denis-medium</code>, ~63 МБ) загружается по запросу одной кнопкой, устанавливается офлайн из <code>.zip</code>-архива в <em>Настройках</em> или пропускается (тогда сразу используется системный русский голос Windows SAPI).</li>
+          </ul>
+        </li>
+        <li><strong>PIN-код по умолчанию — <code>1234</code>:</strong> Он защищает Панель Опекуна и выход из полноэкранного Режима Ребёнка. Сразу откройте <strong>Настройки → Безопасность</strong>, смените PIN и сохраните <strong>Одноразовый код восстановления PIN</strong> (<code>VOXA-XXXX-XXXX</code>).</li>
+        <li><strong>Создание профиля ребёнка:</strong> Нажмите <strong>+ Добавить ребёнка</strong> и заполните анкету из 17 вопросов. Программа сама подберёт безопасный профиль, темп, размер сетки карточек и объяснит каждую рекомендацию.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="modes">
+      <h2>2. Режимы работы: Установка, Portable (флешка) и Демо</h2>
+      <table>
+        <thead>
+          <tr><th>Режим</th><th>Как запустить</th><th>Где хранятся данные ребёнка</th><th>Назначение</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Установка (по умолчанию)</strong></td>
+            <td>Установщик <code>Aquarius_Codex_Voxa_Kids_v.…_Setup.exe</code> и ярлык на Рабочем столе / в меню «Пуск»</td>
+            <td><code>%LOCALAPPDATA%\VoxaKids</code> (обновление или переустановка не затрагивает фотографии, записи голоса и дневник)</td>
+            <td>Домашний ноутбук или сенсорный планшет на Windows</td>
+          </tr>
+          <tr>
+            <td><strong>Portable (на флешке)</strong></td>
+            <td>Распакуйте <code>portable.zip</code> (с файлом <code>portable.txt</code> рядом с <code>VoxaKids.exe</code>) или флаг <code>--portable</code></td>
+            <td>Папка <code>data\</code> на самой флешке рядом с программой</td>
+            <td>Перенос коммуникативной доски ребёнка между домом, бабушкой и садом</td>
+          </tr>
+          <tr>
+            <td><strong>Режим ДЕМО</strong></td>
+            <td>Запустите <code>VoxaKids_Demo.bat</code> или <code>VoxaKids.exe --demo</code></td>
+            <td>Отдельная база <code>demo\</code> с 3 готовыми профилями и 14-дневной историей занятий</td>
+            <td>Консультации, обучение специалистов и презентации (не затрагивает личные данные)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="profiles">
+      <h2>3. Пять терапевтических профилей</h2>
+      <table>
+        <thead>
+          <tr><th>Профиль</th><th>Визуальная среда</th><th>Звук, темп и безопасность</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Спектр аутизма (РАС)</strong></td><td>Приглушённые тона Low-Stim, 6 карточек, закреплённая панель базовых слов, постоянный ритуал</td><td>Без анимаций и громких возгласов — максимальная предсказуемость</td></tr>
+          <tr><td><strong>Афазия / алалия</strong></td><td>Высокий контраст, 6 карточек, цветовой Ключ Фицджеральда по частям речи</td><td>Замедленный чёткий диктор (85%) и увеличенные паузы</td></tr>
+          <tr><td><strong>Средовая задержка речи</strong></td><td>Тёплые цвета, 8 карточек, приоритет записанного голоса мамы или папы</td><td>Тёплая голосовая похвала и мягкие награды</td></tr>
+          <tr><td><strong>Спокойный / нейро</strong></td><td>Чёрно-бело-серая палитра, приглушение яркости, <strong>1 крупная карточка</strong> на экране</td><td>Голосовые и дыхательные микрофонные игры выключены до решения невролога; 0 анимаций</td></tr>
+          <tr><td><strong>Развивающий (без трудностей)</strong></td><td>Полная палитра, 12 карточек, все школьные и логические модули</td><td>Обычный темп и полный набор упражнений</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="modules">
+      <h2>4. Обзор всех 13 модулей программы</h2>
+      <table>
+        <thead>
+          <tr><th>Модуль</th><th>Что развивает («от маленьких шагов к большим»)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>💬 Доска АДК (AAC)</strong></td><td>~420 слов на 5 уровнях в 14 категориях, 38 встроенных векторных символов SVG, собственные фото и голос родителей. Постоянная строка из 6 базовых слов (<em>да, нет, хочу, ещё, помоги, конец</em>) и лента составления предложений.</td></tr>
+          <tr><td><strong>🔤 Слоговая дорожка</strong></td><td>26 уроков в 5 этапах (гласные со схемой губ → звукоподражания → открытые слоги → слова → фразы) + конструктор своих уроков.</td></tr>
+          <tr><td><strong>📖 Буквы и чтение (12 игр)</strong></td><td>Русский кириллический алфавит (33 буквы), английский и польский: знакомство с буквой, поиск буквы, заглавная и строчная, первая/последняя/пропущенная буква, поезд алфавита, гласная или согласная, сборка слов из слогов, глобальное чтение и составление предложений.</td></tr>
+          <tr><td><strong>🧮 Математика и 9 методов мира</strong></td><td>5 уровней сложности и 10 режимов (счёт, сравнение <code>&gt; = &lt;</code>, дополнение, <code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>, интерактивная <strong>Мастерская Соробана</strong>, задачи-истории, путешествие по методам мира): <strong>Сингапур</strong> (рамка 10 и полоски CPA), <strong>Япония</strong> (счёты Соробан), <strong>Корея</strong> (счёт на пальцах Чисанбоп 0–99), <strong>Майя</strong> (точки и полоски по 5), <strong>Австрия</strong> (вычитание дополнением вверх «как сдача в магазине»), <strong>японские линии</strong>, <strong>сетка Джелозия</strong>, <strong>Древний Египет и Русь</strong> (удвоение) и <strong>Голландия</strong> (деление частями).</td></tr>
+          <tr><td><strong>✍️ Письмо по контуру</strong></td><td>5 уровней графомоторики пальцем или мышью: широкие дорожки и узоры → цифры 0–9 → простые заглавные буквы → строчные буквы → слоги и короткие слова. Выход за линию не считается ошибкой; есть кнопка помощи в одно касание.</td></tr>
+          <tr><td><strong>🕒 Часы и магазин</strong></td><td>5 уровней бытовых навыков: время суток, чтение и интерактивная установка стрелок часов, монеты и купюры, оплата покупок на прилавке и расчёт сдачи австрийским методом.</td></tr>
+          <tr><td><strong>🧠 Ряды и логика</strong></td><td>Тренировка левого полушария слева направо: ритмы ABAB/AABB/ABC, категории <em>«Что здесь лишнее?»</em>, порядок из 3 шагов по времени и размеру, смысловые аналогии и <strong>Картиночное Судоку</strong> 2×2 / 3×3.</td></tr>
+          <tr><td><strong>🎤 Голосовые игры и дыхание</strong></td><td>12 логопедических игр с микрофоном (длительность фонации, ритм слогов, высота голоса F0, <code>с-с-с</code> и <code>з-з-з</code>, контроль громкости, Попугай Эхо только в ОЗУ) + дыхательная игра <strong>🌙 Укладываем мишку спать</strong> и 4 тихих упражнения без микрофона.</td></tr>
+          <tr><td><strong>👂 Понимание речи</strong></td><td><em>«Покажи, где…»</em> на карточках ребёнка с мягкой подсказкой и фонематические <em>Минимальные пары</em>.</td></tr>
+          <tr><td><strong>📚 Социальные истории</strong></td><td>7 встроенных офлайн-историй (шум, чистка зубов, смена плана дня, ожидание очереди, парикмахер, врач, магазин) с вопросом на понимание + редактор собственных историй с фото и голосом родителей.</td></tr>
+          <tr><td><strong>📋 План дня / Сначала–Потом</strong></td><td>Доска из 2 шагов (<em>Сначала урок ➜ Потом игра</em>) или расписание до 6 шагов с беззвучной цветной полоской таймера.</td></tr>
+          <tr><td><strong>🏥 Кабинет ↔ Дом и печать A4</strong></td><td>Домашние задания <code>.voxa</code> без личных данных, авто-пакет из трудных слов, отчёты PDF/CSV с псевдонимизацией (<code>ID-001</code>), печать карточек АДК и <strong>Генератор рабочих листов PDF A4 (300 DPI)</strong> для занятий карандашом за столом.</td></tr>
+          <tr><td><strong>🔘 Сканирование 1 кнопкой (Switch)</strong></td><td>Последовательная подсветка карточек (2,8 с / 1,8 с / 1,1 с) с выбором клавишей <code>Пробел</code> или <code>Enter</code> (внешняя кнопка-свитч USB/BT) без риска случайного закрытия сессии.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="scenarios">
+      <h2>5. Восемь практических сценариев использования</h2>
+      <div class="scenario-grid">
+
+        <div class="scenario">
+          <h3>Сценарий 1: Первые слова дома — неговорящий малыш и старт АДК</h3>
+          <ol>
+            <li>Во вкладке <em>Ребёнок и профиль</em> выберите <strong>Уровень 1 (Первые слова)</strong> и оставьте на экране <strong>2 или 4 крупные карточки</strong>.</li>
+            <li>Добавьте реальные фотографии любимой чашки, игрушки и членов семьи, запишите родной голос мамы или папы.</li>
+            <li>Создайте <strong>Ярлык на Рабочем столе для ребёнка</strong>, чтобы доска открывалась сразу на весь экран.</li>
+            <li><strong>Моделируйте речь без давления:</strong> Перед тем как дать воду, сами нажмите на экране <code>хочу</code> + <code>вода</code> и сразу дайте попить. Ребёнок быстро поймёт силу коммуникации!</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Сценарий 2: Ребёнок с РАС — предсказуемость, ритуалы и подготовка к переменам</h3>
+          <ol>
+            <li>Включите <strong>Постоянный ритуал сессии</strong> и используйте доску <strong>Сначала – Потом</strong> с беззвучным визуальным таймером.</li>
+            <li>За день до похода к врачу, парикмахеру или в магазин прочитайте вместе соответствующую <strong>Социальную историю</strong> (или скопируйте её и вставьте реальные фотографии места).</li>
+            <li>Кнопка <strong>🔁 Заново</strong> позволяет ребёнку самостоятельно перезапустить упражнение после случайной ошибки без штрафов в статистике.</li>
+          </ol>
+        </div>
+
+        <div class="scenario calm">
+          <h3>Сценарий 3: Эпилепсия, светочувствительность и сенсорная перегрузка (Профиль «Спокойный / нейро»)</h3>
+          <ol>
+            <li>Профиль <strong>Спокойный / нейро</strong> включает <strong>чёрно-бело-серую палитру</strong>, снижение яркости (70%), <strong>1 карточку на экране</strong>, полное отсутствие анимаций и блокирует микрофонные/дыхательные игры во избежание гипервентиляции.</li>
+            <li>Перед занятием включите режим <em>Фокусировка / Не беспокоить</em> в Windows и задайте согласованный со специалистом <strong>Лимит времени сессии</strong> (например, 5 минут).</li>
+            <li>По истечении времени или нажатии кнопки <strong>■ STOP</strong> открывается спокойный экран <strong>«Тишина»</strong> с 4 кнопками базовых потребностей (<em>Слишком громко, Хочу перерыв, Мне больно, Хочу к взрослому</em>).</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Сценарий 4: Алалия, афазия и задержка речевого развития</h3>
+          <ol>
+            <li>Используйте профиль <strong>Афазия</strong> (замедленный диктор 75–85%, высокий контраст, цветовой Ключ Фицджеральда).</li>
+            <li>Проводите короткие ежедневные сессии по 10–12 минут: <em>Понимание речи / Минимальные пары</em> → <em>Слоговая дорожка</em> со схемой артикуляции → 2–3 минуты <em>Голосовых игр</em> (🎈 Шарик, 🐍 Змея и пчела, ✈️ Самолёт).</li>
+            <li>Раз в неделю формируйте пакет повторения одной кнопкой <strong>🎯 Пакет из трудных слов…</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Сценарий 5: Подготовка к школе — письмо по контуру, чтение, математика 9 культур, часы и логика</h3>
+          <ol>
+            <li>Переходите от широких узоров Уровня 1 к цифрам, буквам и словам в модуле <strong>Письмо по контуру</strong>, закрепляя чтение в 12 играх модуля <strong>Буквы и чтение</strong>.</li>
+            <li>В <strong>Математике</strong> покажите ребёнку наглядные способы счёта: сингапурскую рамку 10, японские счёты <strong>Соробан</strong>, корейский пальцевый счёт <strong>Чисанбоп</strong> (до 99 на двух руках), пятёрки-полоски <strong>Майя</strong>, безошибочное <strong>австрийское вычитание вверх</strong> (как сдача в модуле <em>Часы и магазин</em>), японские линии и сетку Джелозия.</li>
+            <li>Развивайте последовательное мышление в модуле <strong>Ряды и логика</strong> и <strong>Картиночном Судоку 3×3</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Сценарий 6: ДЦП и двигательные нарушения — управление одной кнопкой (Switch Access)</h3>
+          <ol>
+            <li>Подключите внешнюю кнопку-свитч (отправляющую <code>Пробел</code> или <code>Enter</code>) и включите в профиле <strong>Сканирование 1 кнопкой</strong> в темпе <em>2,8 с</em>.</li>
+            <li>Контрастная рамка плавно обходит активные карточки, пропуская кнопки PIN и <code>■ STOP</code>, чтобы ребёнок не закрыл занятие случайно.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Сценарий 7: Связь «Кабинет ↔ Дом» и печатные рабочие листы A4 без экрана</h3>
+          <ol>
+            <li>Логопед отправляет родителям файл <code>.voxa</code> с заданиями на неделю (без персональных данных ребёнка), а родители присылают псевдонимизированный отчёт PDF/CSV (<code>ID-001</code>).</li>
+            <li>Кнопка <strong>🖨 Создать рабочий лист A4 (PDF)…</strong> печатает чёткие листы 300 DPI для работы карандашом за столом (обводка букв и цифр, Соробан и Майя, часы и монеты, логические ряды).</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Сценарий 8: Многоязычная семья (RU / PL / EN / ZH), офлайн-кабинет и резервные копии</h3>
+          <ol>
+            <li>Скачайте голосовой модуль (~63 МБ) онлайн в один клик или перенесите готовый архив <code>voxa_lang_ru.zip</code> на флешке в кабинет без интернета (<em>Настройки → Установить модуль из файла .zip…</em>).</li>
+            <li>Регулярно сохраняйте зашифрованную резервную копию AES-256 (<strong>💾 Создать резервную копию .zip</strong>).</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card" id="shortcuts">
+      <h2>6. Горячие клавиши и параметры командной строки</h2>
+      <table>
+        <thead>
+          <tr><th>Клавиши / Команда</th><th>Действие</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Ctrl + Shift + Q</code></td><td>Окно ввода PIN-кода опекуна для выхода из Режима Ребёнка</td></tr>
+          <tr><td><code>Esc</code> / <code>Alt + F4</code></td><td>Заблокированы в Режиме Ребёнка</td></tr>
+          <tr><td><code>Пробел</code> / <code>Enter</code></td><td>Нажатие подсвеченной карточки в режиме Switch Access</td></tr>
+          <tr><td><code>VoxaKids.exe --child="Имя"</code></td><td>Прямой запуск Режима Ребёнка для выбранного профиля</td></tr>
+          <tr><td><code>VoxaKids.exe --portable</code></td><td>Портативный режим (все данные в папке <code>data\</code> рядом с <code>.exe</code>)</td></tr>
+          <tr><td><code>VoxaKids.exe --demo</code></td><td>Демонстрационный режим с 3 примерами профилей</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+
+    <section class="card" id="community">
+      <h2>🌐 Community &amp; Support</h2>
+      <ul>
+        <li>🌐 <strong>Website:</strong> <a href="https://aquariuscodex.com">https://aquariuscodex.com</a></li>
+        <li>🎵 <strong>TikTok:</strong> <a href="https://www.tiktok.com/@jogin87">https://www.tiktok.com/@jogin87</a></li>
+        <li>📘 <strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=100024754463985">https://www.facebook.com/profile.php?id=100024754463985</a></li>
+        <li>☕ <strong>Support (Ko-fi):</strong> <a href="https://ko-fi.com/jogin87">https://ko-fi.com/jogin87</a></li>
+        <li>✉️ <strong>Contact / Licensing:</strong> <code>contact@aquariuscodex.com</code></li>
+      </ul>
+    </section>
+
+    <footer>
+      <strong>Лицензия:</strong> Aquarius Codex | Voxa Kids — Source Available License (Free Home Use). Бесплатно для домашнего использования родителями и опекунами; использование логопедами, клиниками, школами и любое коммерческое применение требует письменного разрешения автора (<code>contact@aquariuscodex.com</code>). Полный текст в файлах <code>LICENSE</code> и <code>LICENCJA.txt</code>.
+    </footer>
+
+  </main>
+</body>
+</html>

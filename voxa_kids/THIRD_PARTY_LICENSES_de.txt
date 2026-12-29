@@ -1,0 +1,73 @@
+Aquarius Codex | Voxa Kids (Windows) — Lizenzen von Komponenten anderer Urheber
+===============================================================================
+
+Voxa Kids verwendet die unten genannten Komponenten. Jede behält ihre eigene Lizenz.
+Die vollständigen Lizenztexte sind auf Englisch, weil nur die Originaltexte verbindlich sind.
+Vollständige Texte: Ordner „licenses“ neben dem Programm.
+
+1. Qt 6.12.1, PySide6 6.12.1, Shiboken6 6.12.1
+   Lizenz: LGPL-3.0 (licenses/LGPL-3.0.txt, licenses/GPL-3.0.txt)
+   Quelle: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+     https://download.qt.io/official_releases/qt/6.12/6.12.1/
+   Voxa Kids verwendet diese Bibliotheken unverändert und bindet sie dynamisch ein. Du darfst die
+   Dateien in _internal\PySide6 und _internal\shiboken6 durch eine eigene kompatible Version ersetzen.
+   Qt enthält weiteren Open-Source-Code (z. B. PDFium, FreeType, HarfBuzz); Liste:
+   https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+2. Piper 1.9.0 (piper1-gpl), espeak-ng
+   Lizenz: GPL-3.0-or-later (licenses/GPL-3.0.txt)
+   Quelle: https://github.com/OHF-Voice/piper1-gpl/tree/v1.9.0
+   Die Sprachausgabe ist ein eigenes Programm im Ordner „lektor“. Voxa Kids startet es und übergibt
+   ihm Text und Dateinamen. Das ganze Programm „lektor“ einschließlich seiner Quelldatei steht unter der
+   GPL: Du darfst es kopieren, ändern und weitergeben. Es enthält espeak-ng (GPL-3.0-or-later).
+
+3. Stimmmodelle
+   Lizenz: CC0, CC BY 4.0, gemeinfrei
+   Quelle: https://huggingface.co/rhasspy/piper-voices
+   - pl_PL-gosia-medium (eingebaut): CC0. Basiert auf einem Modell, das mit dem Datensatz Hi-Fi TTS trainiert wurde (E. Bakhturina
+     et al., CC BY 4.0, https://www.openslr.org/109/); das Modell wurde weiter trainiert.
+   - en_US-ljspeech-medium (wird nur auf deinen Wunsch heruntergeladen): gemeinfrei
+   - ru_RU-denis-medium (wird nur auf deinen Wunsch heruntergeladen): CC0
+
+4. ONNX Runtime 1.32.0
+   Lizenz: MIT
+   Quelle: https://onnxruntime.ai
+
+5. NumPy 2.5.5
+   Lizenz: BSD-3-Clause
+   Quelle: https://numpy.org
+   Enthält OpenBLAS und LAPACK (BSD) sowie die GCC-Laufzeitbibliothek (GPL mit GCC-Ausnahme).
+
+6. python-sounddevice 0.5.6, PortAudio
+   Lizenz: MIT
+   Quelle: https://python-sounddevice.readthedocs.io, http://www.portaudio.com
+
+7. pyzipper 0.4.0, PyCryptodomex 3.24.2
+   Lizenz: MIT; BSD-2-Clause, gemeinfrei
+   Quelle: https://github.com/danifus/pyzipper, https://www.pycryptodome.org
+
+8. Python 3.12
+   Lizenz: PSF-2.0
+   Quelle: https://www.python.org
+   Enthält OpenSSL (Apache-2.0), SQLite (gemeinfrei) und libffi (MIT).
+
+9. Kleinere Python-Bibliotheken
+   Lizenz: cffi (MIT-0), pycparser (BSD-3-Clause), pathvalidate (MIT), FlatBuffers (Apache-2.0),
+   packaging (Apache-2.0 / BSD-2-Clause), setuptools (MIT)
+
+10. PyInstaller
+   Lizenz: GPL-2.0-or-later WITH Bootloader-exception
+   Quelle: https://pyinstaller.org
+   Die Ausnahme erlaubt jede Lizenz für Programme, die mit PyInstaller gebaut wurden.
+
+11. Tcl/Tk (nur im Fenster des Installationsprogramms)
+   Lizenz: TCL (BSD)
+   Quelle: https://www.tcl-lang.org
+
+12. Microsoft Visual C++, Mesa 3D
+   Laufzeitdateien von Microsoft Visual C++: weitergegeben nach den Bedingungen von Microsoft für
+   verteilbare Dateien. opengl32sw.dll (Mesa 3D, MIT) stammt aus Qt.
+
+13. Eingebaute AAC-Symbole und Logo
+   Lizenz: wie Voxa Kids (siehe Lizenz des Programms). Eigene Werke von Aquarius Codex /
+   Michał Chałupczak (@jogin87). Keine Symbolsammlungen mit nicht kommerzieller Lizenz.

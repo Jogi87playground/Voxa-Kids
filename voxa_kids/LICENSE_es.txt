@@ -1,0 +1,117 @@
+Aquarius Codex | Voxa Kids — Licencia Source Available (gratis en casa)
+Copyright (c) 2026 Michał Chałupczak (@jogin87). Todos los derechos reservados.
+
+Voxa Kids está pensado para los padres y sus hijos. Las familias pueden usarlo
+en casa, gratis, para apoyar el desarrollo del habla y la comunicación de su
+hijo como complemento de la terapia. El código fuente se puede consultar, pero
+el programa no es de código abierto: se reservan todos los derechos que esta
+licencia no concede expresamente. (Esta es una traducción del archivo LICENSE.
+En caso de duda, prevalece el texto en inglés.)
+
+1. Definiciones
+- «Programa»: Voxa Kids, su código fuente, ejecutables, gráficos, sonidos y
+  documentación, tal como los publica el titular de los derechos.
+- «Uso doméstico»: el uso por parte de un padre, una madre, un tutor legal o
+  un familiar, en casa, con su propio hijo o con un niño al cuidado de la
+  familia, sin ningún pago.
+- «Uso profesional»: todo uso por parte de un terapeuta, logopeda, psicólogo,
+  educador, consulta privada, centro, escuela infantil, colegio, gabinete de
+  orientación u otra institución, o en su nombre, en el trabajo con niños,
+  remunerado o no.
+- «Uso comercial»: todo uso relacionado, directa o indirectamente, con la
+  obtención de ingresos u otro beneficio.
+
+2. Uso doméstico gratuito
+Recibes una licencia gratuita, no exclusiva, intransferible y revocable para
+descargar, instalar y ejecutar el Programa para uso doméstico.
+
+3. Código disponible para consulta (Source Available)
+Puedes ver y estudiar el código fuente y compilar el Programa a partir de él,
+únicamente para tu propio uso doméstico o para aprender. No puedes publicar,
+compartir ni distribuir el código fuente, un programa compilado a partir de él
+ni ninguna versión modificada.
+
+4. Qué requiere permiso por escrito
+Requieren el permiso previo por escrito del titular de los derechos (una
+licencia aparte):
+- el uso profesional, incluido el uso en sesiones de terapia, en una consulta
+  privada o un centro, y el uso de las funciones «Gabinet ↔ Dom» (consulta ↔
+  casa) por parte de un terapeuta o una institución;
+- cualquier uso comercial;
+- la redistribución del Programa en cualquier forma, incluida la entrega de
+  copias a familias y su publicación en sitios web, soportes de almacenamiento
+  o tiendas de aplicaciones;
+- el uso del Programa, de su código o de partes de él en otro producto o
+  servicio.
+Un terapeuta puede recomendar Voxa Kids a una familia. En ese caso, la propia
+familia descarga la versión oficial y la usa según el apartado 2.
+
+5. Qué no está permitido
+Con independencia de lo anterior, no está permitido:
+- vender, alquilar, sublicenciar ni cobrar por el Programa o por el acceso a él;
+- ofrecer el Programa o cualquier parte de él como producto o servicio
+  (aplicaciones, SaaS, suscripciones, «programas terapéuticos» de pago);
+- recopilar, vender, compartir ni usar datos, grabaciones o fotos de niños
+  obtenidos mediante el Programa con fines comerciales, publicitarios, de
+  elaboración de perfiles o de entrenamiento de modelos de IA;
+- eliminar, ocultar ni eludir los avisos de derechos de autor y de licencia,
+  el nombre «Aquarius Codex», la pestaña «Apoyo» u otras indicaciones de
+  autoría;
+- presentar el Programa como un producto sanitario o como sustituto del
+  diagnóstico o de la terapia.
+
+6. Permisos y licencias comerciales
+Los terapeutas, consultas, instituciones, empresas y cualquier persona que
+quiera usar el Programa fuera del apartado 2 deben contactar con el autor:
+Correo electrónico: contact@aquariuscodex.com
+El titular de los derechos conserva todos los derechos de explotación comercial
+del Programa y de concesión de licencias aparte.
+
+7. No es un producto sanitario
+Voxa Kids complementa la terapia; no sustituye el diagnóstico, la terapia ni la
+atención médica. Las decisiones sobre la terapia del niño, incluido si un niño
+con epilepsia puede hacer ejercicios de voz o de respiración (biofeedback) y
+durante cuánto tiempo, corresponden al médico y al terapeuta del niño. El niño
+usa el Programa bajo la supervisión de un adulto.
+
+8. Datos de los niños y privacidad
+El Programa guarda todos los datos (perfiles, grabaciones, fotos, registros,
+informes) de forma local en el dispositivo del usuario (ordenador, tableta o teléfono)
+y no los envía al autor. El usuario es responsable de esos datos, incluidas su
+protección, sus copias de seguridad, su eliminación y su tratamiento conforme
+a la ley (también al RGPD).
+
+9. Aportaciones, opiniones y registros
+Al enviar al titular de los derechos código, informes de errores, registros,
+opiniones, ideas, sugerencias o resultados de encuestas (por ejemplo, por
+GitHub, redes sociales o correo electrónico), le concedes una licencia
+perpetua, irrevocable, mundial y gratuita para usarlos, modificarlos,
+distribuirlos y volver a licenciarlos, con esta licencia y con licencias
+aparte. El envío no otorga propiedad, coautoría, participación ni derecho a
+remuneración o regalías.
+No envíes datos que permitan reconocer a un niño.
+
+10. Componentes de otros autores
+Los componentes de otros autores se rigen por sus propias licencias, entre
+ellos:
+- el motor de voz Piper y los modelos de voz: consulta la licencia y la ficha
+  del modelo de cada voz;
+- Qt / PySide6, NumPy, sounddevice, ONNX Runtime y otras bibliotecas de código
+  abierto: consulta el archivo THIRD_PARTY_LICENSES.txt y sus licencias.
+Esta licencia no limita los derechos que te dan esas licencias, incluido el
+derecho a sustituir las bibliotecas LGPL y a aplicar ingeniería inversa para
+depurar esos cambios.
+Los símbolos de CAA integrados en assets/symbols/ son obras originales del
+titular de los derechos y se rigen por esta licencia.
+
+11. Extinción
+Cualquier incumplimiento de esta licencia extingue automáticamente los derechos
+que otorga, sin limitar los demás derechos y acciones del titular.
+
+12. Exención de responsabilidad
+EL PROGRAMA SE PROPORCIONA «TAL CUAL», SIN GARANTÍA DE NINGÚN TIPO, EXPRESA O
+IMPLÍCITA, INCLUIDAS LAS GARANTÍAS DE COMERCIABILIDAD, IDONEIDAD PARA UN FIN
+DETERMINADO Y NO INFRACCIÓN DE DERECHOS. NI EL AUTOR NI EL TITULAR DE LOS
+DERECHOS RESPONDEN DE NINGUNA RECLAMACIÓN, DAÑO U OTRA RESPONSABILIDAD DERIVADA
+DEL PROGRAMA O DE SU USO, O RELACIONADA CON ELLOS, INCLUIDOS LOS RESULTADOS DE
+LA TERAPIA O DE LOS EJERCICIOS REALIZADOS CON ÉL.

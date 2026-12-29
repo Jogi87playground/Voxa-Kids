@@ -1,0 +1,1638 @@
+Zamknij
+Na stole: {0}. Dokładamy: {1}. Ile jest razem?
+W koszyku: {0}. Zabieramy: {1}. Ile zostało w koszyku?
+Mamy {0}, a w każdym pudełku po {1}. Ile jest wszystkich razem?
+Rozdziel po równo {0} na {1}. Ile będzie na każdym talerzyku?
+wynik
+Na liczydle: <b>{0}</b> · górny koralik = 5, każdy dolny = 1
+Ułóż na liczydle:
+Wyzeruj
+Gotowe!
+Ile tu widzisz?
+Porównaj liczby:
+więcej po lewej
+tyle samo
+więcej po prawej
+Porównaj liczby: {0} oraz {1}
+{0} dodać ile równa się {1}?
+Ułóż na liczydle wynik: {0} dodać {1}
+Ułóż na liczydle liczbę {0}
+Ile to jest: {0} dodać {1}?
+Ile to jest: {0} odjąć {1}?
+Ile to jest: {0} razy {1}?
+Ile to jest: {0} podzielić przez {1}?
+Co będzie dalej w szeregu?
+Co tutaj nie pasuje do pozostałych?
+Co pasuje tak samo jak w pierwszej parze?
+Jaki obrazek ukrył się pod znakiem zapytania?
+Dotknij po kolei.
+{0} pasuje do: {1}. A co pasuje do: {2}?
+Ułóż po kolei.
+Świetna kolejność!
+Większość obrazków to: {0}
+W każdym rzędzie i kolumnie każdy obrazek jest tylko raz
+Jaka to pora dnia?
+Teraz jest {0}. Która godzina będzie za {1}?
+Która jest godzina na zegarze?
+Na tarczy: <b>{0}</b> · dotknij tarczy albo przycisków
+Ustaw na zegarze godzinę: {0}
+Dotknij tarczy albo przycisków
+1 godz.
+Popatrz na przerywane wskazówki i ustaw {0}
+Ile pieniędzy leży razem na stole?
+Ile reszty wyda sprzedawca?
+{0} – cena: {1}, płacisz: {2}
+Na ladzie leży teraz: <b>{0}</b>
+Cofnij
+Zapłać!
+Masz {0} – dołóż jeszcze {1}
+Masz {0} (za dużo o {1}) – cofnij monetę
+Połóż na ladzie dokładnie {0}
+{0} – cena: {1}
+Dotknij monet, aby położyć je na ladzie
+Ustaw na zegarze godzinę {0}
+Kupujemy: {0}. Cena to {1}.
+Cena to {0}, płacisz {1}. Ile reszty dostaniesz?
+Liczymy resztę w górę: {0}
+godzinę
+pół godziny
+półtorej godziny
+Dalej
+Znajdź literę
+Od jakiej litery zaczyna się to słowo?
+Znajdź parę do litery
+Co zaczyna się na literę {0}?
+Jaką literą kończy się to słowo?
+Jakiej litery brakuje w słowie?
+Jaka litera jedzie w pociągu?
+Samogłoska czy spółgłoska?
+Samogłoska
+Spółgłoska
+Złóż słowo
+Ułóż zdanie
+Co zaczyna się na literę
+Przeczytaj i pokaż obrazek
+samogłoska
+spółgłoska
+Posłuchaj i pokaż
+Pokaż, gdzie jest
+Jedź palcem po śladzie od ● do
+Pomóż z kreską
+Wyczyść ślad
+Narysuj po śladzie:
+Posłuchaj
+Od nowa
+Brawo!
+Jeszcze raz
+Wygrana!
+Koniec ćwiczenia ({0}/{1})
+Inne ćwiczenie
+Brawo! Wygrana! Udało się!
+Matematyka
+Litery i czytanie
+Pisanie po śladzie
+Rozumienie mowy
+Sylaby i słowa
+Zegar i sklepik
+Szeregi i logika
+Historyjki
+Tablica AAC
+Gry głosowe
+Wyciszenie
+Za głośno
+Chcę przerwę
+Boli mnie
+Chcę do opiekuna
+Wróć
+Ćwiczenia dla dziecka
+Zwiń licencję
+Przeczytaj licencję
+Licencja
+Przeczytaj licencję i zaakceptuj ją, żeby zacząć. W domu, z własnym dzieckiem, korzystasz z aplikacji bezpłatnie.
+Tekst licencji znajdziesz też później w menu, w części „Wsparcie”.
+Wstecz
+Akceptuję licencję
+Strona internetowa
+Wsparcie (Ko-fi)
+Wsparcie
+Menu
+Ta część jest dla dorosłych. Strony otwierają się w przeglądarce, a wcześniej aplikacja prosi o PIN opiekuna.
+Licencje składników
+Kto dziś ćwiczy?
+Witaj ponownie!
+Nowy profil
+odpoczynek
+Cześć, {0}. Teraz ćwiczymy.
+Najpierw: ćwiczenie. Potem: {0}.
+Zaczynamy
+Koniec ćwiczeń. Teraz {0}.
+Koniec ćwiczeń. Odpoczywamy.
+Opiekun
+Cisza
+Oddychaj z kołem
+Usypianie misia
+Spokojny oddech usypia misia
+Spokojny wdech i długi wydech
+Jedna rzecz
+Patrzymy na jeden obrazek naraz
+Metody świata: poradnik dla rodziców
+Dziewięć sposobów liczenia, na małych i dużych liczbach
+Długi głos i długi wydech
+Krótkie sylaby i rytm
+Pierwsze dźwięki
+Wysoki i niski głos
+Głoski „sss” i „zzz”
+Ciche dmuchanie
+Spokojna siła głosu
+Moja kolej, twoja kolej
+Głos i cisza na sygnał
+Głos albo dmuchanie
+Powtarzanie rytmu
+Melodia głosu
+Metody świata
+Ta część jest dla rodziców. Każda strona opisuje jeden sposób liczenia: na czym polega, jak liczyć krok po kroku i kiedy pomaga. Zobaczysz go na małych i na dużych liczbach.
+Wynik zawsze jest ten sam, zmienia się tylko droga. Nie trzeba uczyć dziecka wszystkich metod. Wystarczy jedna lub dwie, które polubi.
+Metoda {0} z {1}
+Spis
+Poprzednia
+Następna
+Dziecko ćwiczy na siedząco, obok dorosłego. Oddech jest cichy i spokojny, bez głębokiego nabierania powietrza i bez wstrzymywania. Przerwijcie od razu, gdy pojawią się zawroty głowy, duszność, mrowienie, niepokój lub zmęczenie. Przy padaczce, astmie i chorobach serca najpierw zapytajcie lekarza.
+Zanim zaczniecie: spokojny oddech
+Rozumiem
+Otwórz ustawienia aplikacji
+Włącz mikrofon
+Ćwicz bez mikrofonu
+Ta gra słucha głosu dziecka
+Dźwięk jest analizowany na bieżąco i tylko na tym urządzeniu. Nie zapisujemy go i nigdzie nie wysyłamy. Mikrofon działa wyłącznie podczas gry.
+Zgoda na mikrofon jest teraz wyłączona. Możesz ją włączyć w ustawieniach: Uprawnienia, Mikrofon. Potem wróć tutaj.
+Za chwilę Android zapyta o zgodę na mikrofon.
+Koniec historyjki
+Brawo! Koniec historyjki.
+Lekcja skończona!
+Brawo! Lekcja skończona!
+Posłuchaj, a potem powtórz
+Pięknie. Chwila spokoju…
+Wdech razem z kołem…
+Długi, cichy wydech razem z kołem…
+Wszystko już jest. Chwila spokoju…
+Patrz na jedną rzecz…
+Powiedz
+Balon jest w chmurce!
+Mów długo „aaaa” albo dmuchaj.
+Każde krótkie „pa” to jeden skok.
+Dzień dobry, misiu!
+Obudź misia głosem.
+Wyższe „uuuu” podnosi samolot, niższe obniża.
+Sssss… wąż pełznie
+Bzzz… pszczoła leci
+Fffu… dmuchanie
+„Sss” dla węża, „zzz” dla pszczoły
+Dmuchnij bez głosu: fffuuu
+Fruu! Wszystkie nasionka poleciały.
+Dmuchaj cicho: fffuuu
+Myszka ma ser!
+Ciii… kotek śpi. Spokojniej.
+Troszkę głośniej.
+Dobrze, myszka idzie.
+Mów spokojnie, a myszka pójdzie po ser.
+Papuga powtarza…
+Słucham…
+Twoja kolej! Powiedz coś do papugi.
+Zielone! „Czu-czu” albo „uuu” i jedziemy.
+Uwaga, stacja!
+Ciii… zwierzątko czeka.
+Cisza… zwierzątko wsiada.
+Wsiadło!
+Wszyscy jadą!
+Dmuchaj albo mów, a mgła zniknie.
+Tak samo! Ktoś wygląda z dziupli.
+Spróbujemy innego rytmu.
+Posłuchaj jeszcze raz.
+Dzięcioł
+Ty
+Posłuchaj dzięcioła…
+Teraz Ty!
+Teraz Ty! ● krótko „pa”, ▬ długo „baaa”
+Hop! Jedziemy dalej.
+Z niskiego do wysokiego: uuuUUU!
+Z wysokiego do niskiego: UUUuuu…
+{0} śpi. Pięknie oddychasz.
+Ciii… spokojnie, cichutko.
+Wdech nosem…
+Długi, powolny wydech nosem…
+Długi wydech ustami… fffff
+Udało się!
+Chwila ciszy… słucham tła
+Mikrofon działa
+Mikrofon nie odpowiada. Zamknij inne aplikacje, które go używają.
+Nie udało się włączyć mikrofonu.
+Bez mikrofonu: oddychajcie razem z kołem
+Samogłoski
+Pierwsze 10 liter
+Cały alfabet ({0} liter)
+Głos lektora
+Polski głos działa bez internetu. Dotknij „Sprawdź głos”, żeby go usłyszeć.
+Sprawdzam głos w tym urządzeniu…
+Na tym urządzeniu nie ma jeszcze polskiego głosu, który działa bez internetu. Otwórz ustawienia głosu, wybierz język polski i pobierz dane głosowe. Potem wróć tutaj.
+Sprawdź głos
+Cześć! Będę czytać polecenia.
+Ustawienia głosu
+O dziecku
+Zdrowie
+Wrażliwość i zmysły
+Ekrany i bajki
+Mowa i uwaga
+Terapia i cele
+Zanim utworzysz profil
+Nie udało się odczytać poprzednich danych, dlatego zaczynamy od nowa.
+Uzupełnienie terapii
+Voxa Kids pomaga dziecku ćwiczyć między spotkaniami z terapeutą: w domu, w podróży albo w poczekalni, także bez internetu.
+Nie zastępuje specjalisty
+Aplikacja nie stawia diagnozy i nie ocenia rozwoju dziecka. Zakres ćwiczeń i długość sesji ustal z logopedą lub innym terapeutą. Na spotkaniu możesz pokazać wyniki z panelu opiekuna.
+Najlepiej razem
+Krótkie, codzienne ćwiczenie obok dorosłego daje więcej niż długa praca z samym ekranem. Przerwijcie, gdy dziecko jest zmęczone lub niespokojne.
+Jeśli dziecko ma padaczkę, miało napady albo choruje na astmę lub serce, zapytaj lekarza przed grami głosowymi i oddechowymi.
+Prywatność
+Imię, odpowiedzi z wywiadu i wyniki zostają na tym urządzeniu. Aplikacja nie łączy się z internetem. Dźwięku z mikrofonu nie zapisuje.
+Rozumiem, że aplikacja uzupełnia terapię i jej nie zastępuje.
+Informacja dla rodzica
+Kto będzie ćwiczyć?
+Imię dziecka
+PIN opiekuna (4–8 cyfr)
+PIN otwiera ustawienia, nowe profile i ekran po końcu sesji. Możesz wpisać własny.
+Profil dziecka
+Wpisz imię dziecka.
+PIN musi mieć od 4 do 8 cyfr.
+Krótki wywiad pomoże dobrać ustawienia. Każde pytanie możesz pominąć. Odpowiedzi zostają na tym urządzeniu.
+Pomiń wywiad
+Poznajmy dziecko: krok {0} z {1}
+Proponowane ustawienia
+To propozycja ustawień, a nie diagnoza. Wszystko zmienisz później w panelu opiekuna.
+Profil
+Dlaczego tak
+Prawie gotowe
+Wynik wywiadu
+Zastosuj
+Wpisz PIN opiekuna
+Za dużo prób. Poczekaj {0} s.
+To nie ten PIN. Spróbuj jeszcze raz.
+Dziecko
+Ćwiczenia
+Poziomy
+Wyniki
+Program
+Panel opiekuna
+Zacznij ćwiczenia
+Kto teraz ćwiczy
+Imię
+Profil (zmiana ustawia zalecane opcje poniżej)
+Powtórz wywiad
+Wypełnij wywiad
+Dodaj dziecko
+Sesja
+Długość sesji
+{0} minut
+bez limitu
+Stałe powitanie na początku i pożegnanie na końcu
+Co będzie po ćwiczeniach
+Tempo zadań
+według profilu
+Pochwały lektora („Brawo!”)
+Obraz i głos
+Stonowane kolory
+Szare barwy
+Wysoki kontrast
+Animacje
+Jasność ekranu ćwiczeń
+Szybkość mowy lektora
+Obrazków naraz na tablicy AAC
+Zakres słów na tablicy i w ćwiczeniach
+Co widzi dziecko
+Odznacz moduły, których teraz nie potrzebujecie.
+Poziom startowy (obowiązuje we wszystkich ćwiczeniach modułu)
+Metoda
+Litery
+Wielkość liter
+Odpowiedzi do wyboru
+Zadań w rundzie
+Pokazuj rysunek metody od razu
+Lektor mówi słowo z literą
+Pokazuj podpisy pod obrazkami
+Zawsze szeroki ślad
+Gry głosowe i oddech
+{0} s
+Przy padaczce i po napadach o grach głosowych i oddechowych decyduje neurolog.
+Gry głosowe z mikrofonem
+Mikrofon w „Usypianiu misia” (bez niego działa samo koło)
+Czułość mikrofonu
+duża, dla cichego głosu
+zwykła
+mała, dla głośnego pokoju
+Kto zasypia
+Tempo oddechu
+Sposób oddychania
+Spokojnych oddechów do zaśnięcia
+Balon: długość głosu do chmurki
+Żabka: liczba liści
+Miś do obudzenia: ile głosu
+Wąż i pszczoła: długość głoski
+Dmuchawiec: długość dmuchania
+Myszka: czas spokojnego głosu
+Pociąg: chwila ciszy na stacji
+Okno: ile głosu do starcia mgły
+Dzięcioł: trudność rytmów
+łatwe
+średnie
+Samolot i tęcza: wysokość głosu dziecka
+niski
+średni
+wysoki
+Zbieram wyniki: {0} z {1} rund na tym poziomie
+Gotowe na: {0}
+Na razie za trudne, lepiej: {0}
+Najwyższy poziom opanowany
+Jeszcze trudne, a to najłatwiejszy poziom: ćwiczcie razem
+Poziom w sam raz
+Jak zmienia się poziom
+Każde ćwiczenie ma własny poziom. Po {0} ukończonych rundach program sprawdza odpowiedzi dobre za pierwszym razem: od {1} dziecko jest gotowe na poziom wyżej, a przy {2} i mniej lepszy będzie poziom niżej. Sam program nie schodzi poniżej poziomu startowego z zakładki „Ćwiczenia”.
+Tu pojawią się ćwiczenia, gdy dziecko ukończy pierwszą rundę.
+Teraz: {0}
+. Ostatnie rundy: {0}, dobrze {1}
+Stały poziom
+Poziom niżej
+Poziom wyżej
+Zatwierdź
+Ostatnie zmiany poziomu
+{0}, potem {1}
+Cofnij zmianę
+Ostatnie rundy
+Nie ma jeszcze żadnej ukończonej rundy.
+Dobrze za pierwszym razem: {0} z {1}
+, czas {0} min {1} s
+Gra:
+Czas {0} min {1} s, nagród: {2}
+, głosu razem {0} s, najdłuższy dźwięk {1} s
+Dziecko pokazało:
+Historyjka:
+Sylaby i słowa:
+Język
+Język aplikacji i lektora
+PIN opiekuna
+nowy PIN
+Nowy PIN (4–8 cyfr)
+Zmień PIN
+PIN zmieniony.
+Dane
+Dane są tylko w pamięci tej aplikacji. Aplikacja nie ma dostępu do internetu ani aparatu. Mikrofon działa tylko podczas gier głosowych, po Twojej zgodzie, a dźwięk nie jest zapisywany. Odinstalowanie aplikacji kasuje dane.
+Usuń profil: {0}
+Dotknij jeszcze raz, aby usunąć na zawsze
+Usuń wszystkie dane
+O programie
+Voxa Kids na Androida, wersja {0}. Aquarius Codex. Ćwiczenia pochodzą z programu Voxa Kids na Windows.
+Obrazki emoji: Noto Color Emoji, Google, licencja SIL OFL 1.1.
+Dziecko łączy liczbę z ilością. To podstawa całej matematyki: „pięć” to nie tylko słowo, ale też pięć rzeczy.
+Przy małych liczbach niech dziecko dotyka i liczy na głos. Przy większych zachęć, żeby widziało grupy po pięć i po dziesięć.
+Dziecko uczy się, co znaczy więcej, mniej i tyle samo. Przydaje się to przy zakupach, dzieleniu się i mierzeniu.
+Zapytaj: „Gdzie jest więcej?”. Potem pokaż, że znak otwiera się w stronę większej liczby.
+Dziecko zapamiętuje pary liczb, które razem dają 5, 10, 20 albo 100. Dzięki temu później liczy w pamięci, a nie na palcach.
+Pokaż puste miejsca w ramce i zapytaj: „Ile jeszcze brakuje?”.
+Dziecko ćwiczy łączenie dwóch grup. Rysunek pokazuje, skąd bierze się wynik, więc nie trzeba zgadywać.
+Najpierw popatrzcie na rysunek, potem na cyfry. Niech dziecko opowie własnymi słowami, co się połączyło.
+Dziecko poznaje dwa znaczenia odejmowania: zabieranie oraz szukanie różnicy między liczbami.
+Jeśli odejmowanie jest trudne, zapytaj: „Ile trzeba dodać, żeby dojść do większej liczby?”.
+Dziecko widzi, że mnożenie to kilka takich samych grup. Rysunek zastępuje uczenie się na pamięć bez zrozumienia.
+Mów „trzy razy po cztery”, a nie tylko „trzy razy cztery”. Można to też ułożyć z klocków.
+Dziecko uczy się dzielić po równo. To umiejętność z codziennego życia: ciastka, karty, zabawki.
+Rozdawajcie prawdziwe rzeczy na talerzyki, po jednej na zmianę. Potem wróćcie do ekranu.
+Dziecko samo przesuwa koraliki, więc liczba staje się czymś, co można zobaczyć i dotknąć. Ćwiczy też uwagę i sprawność palców.
+Zacznijcie od liczb do 5. Górny koralik wprowadź dopiero wtedy, gdy dolne są już łatwe.
+Dziecko uczy się wybrać działanie do sytuacji z życia. Ćwiczy jednocześnie słuchanie, rozumienie zdań i liczenie.
+Poproś, żeby dziecko opowiedziało, co się dzieje, zanim policzy.
+Każde zadanie pokazuje inny sposób liczenia. Dziecko odkrywa, że do wyniku prowadzi wiele dróg, i może znaleźć taką, która mu odpowiada.
+Nie trzeba znać wszystkich metod. Wybierzcie jedną lub dwie ulubione. Każdą metodę opisuje poradnik na końcu listy ćwiczeń z matematyki.
+Dziecko szuka reguły i przewiduje, co będzie dalej. To pomaga w matematyce, czytaniu i w rozumieniu rytmu dnia.
+Mówcie szereg na głos, z rytmem: „jabłko, banan, jabłko, banan…”.
+Dziecko grupuje rzeczy według wspólnej cechy. Porządkuje w ten sposób słownictwo i myślenie.
+Po odpowiedzi zapytaj, dlaczego ta rzecz nie pasuje. Każde rozsądne wyjaśnienie jest dobre.
+Dziecko układa zdarzenia w czasie: najpierw, potem, na końcu. To podstawa opowiadania i rozumienia przyczyny i skutku.
+Używaj słów „najpierw”, „potem”, „na końcu” także przy ubieraniu się i myciu rąk.
+Dziecko zauważa związki między rzeczami, na przykład do czego coś służy. To ważny krok w rozumieniu pojęć.
+Powiedz związek pełnym zdaniem: „Deszcz, więc biorę parasol. Śnieg, więc biorę…”.
+Dziecko sprawdza jednocześnie rząd i kolumnę. Ćwiczy uwagę, pamięć roboczą i cierpliwość.
+Pokaż palcem jeden rząd i zapytaj, czego w nim jeszcze nie ma.
+Dziecko łączy codzienne czynności z porą dnia. Łatwiej wtedy przewidzieć, co się wydarzy, i czuć się bezpiecznie.
+W ciągu dnia mów: „Jest rano, więc jemy śniadanie”.
+Dziecko uczy się odczytywać godzinę. Dzięki temu rozumie zapowiedzi, na przykład „o piątej idziemy na spacer”.
+Zacznijcie od pełnych godzin i krótkiej wskazówki. Minuty mogą poczekać.
+Dziecko samo ustawia wskazówki, więc widzi, jak ich ruch zmienia godzinę.
+Ustawiajcie godziny ważne dla dziecka: pobudkę, obiad, dobranockę.
+Dziecko poznaje monety i banknoty i dodaje ich wartości. To praktyczna matematyka i krok do samodzielności.
+Porównajcie obrazek z prawdziwą monetą. Zwróć uwagę, że większa moneta nie zawsze jest więcej warta.
+Dziecko składa kwotę z monet i banknotów. Ćwiczy dodawanie i planowanie.
+Pobawcie się też w sklep w domu. Do jednej ceny pasuje często kilka zestawów monet.
+Dziecko oblicza resztę, licząc w górę od ceny do zapłaconej kwoty. Tak wydaje się resztę przy kasie.
+Licz na głos: „Kosztuje 7. Do 10 brakuje 3”.
+Dziecko poznaje kształt litery razem ze słowem i obrazkiem. Takie skojarzenie pomaga ją zapamiętać.
+Mów głoskę krótko: „m”, a nie „my”. Łatwiej będzie potem składać słowa.
+Dziecko słyszy literę i szuka jej kształtu. Łączy to, co słyszy, z tym, co widzi.
+Na początek wybierz w ustawieniach dwie odpowiedzi i mały zestaw liter.
+Dziecko uczy się, że wielka i mała litera to ta sama litera.
+Szukajcie takich par w książce albo na szyldach.
+Dziecko wsłuchuje się w początek słowa. To ćwiczenie słuchu fonemowego, bez którego trudno nauczyć się czytać.
+Powiedz słowo powoli i lekko przedłuż początek: „mmmama”.
+Dziecko szuka słowa na daną literę. Ćwiczy słuch, słownictwo i pamięć.
+Nazwijcie razem wszystkie obrazki, zanim dziecko wybierze.
+Dziecko wsłuchuje się w koniec słowa. To trudniejsze niż początek i bardzo pomaga w pisaniu.
+Powiedz słowo wyraźnie i zatrzymaj się na końcu. Najłatwiejsze są słowa zakończone samogłoską.
+Dziecko sprawdza słowo głoska po głosce. Ćwiczy uważne czytanie i pisownię.
+Przesuwaj palec pod literami i powoli mówcie słowo razem.
+Dziecko poznaje kolejność alfabetu. Przyda się w słowniku, w spisach i na listach.
+Możecie śpiewać alfabet, zaczynając od różnych liter.
+Dziecko odróżnia samogłoski od spółgłosek. Ułatwia to dzielenie słów na sylaby.
+Samogłoskę można długo śpiewać: „aaaa”. To dobry sposób na sprawdzenie.
+Dziecko składa słowo z sylab. Czytanie sylabami jest dla wielu dzieci łatwiejsze niż literowanie.
+Klaskajcie sylaby, zanim zaczniecie układać.
+Dziecko samo czyta słowo i sprawdza je na obrazku, więc ćwiczy czytanie ze zrozumieniem.
+Nie poprawiaj od razu. Daj chwilę, a dopiero potem przeczytajcie razem.
+Dziecko buduje zdanie. Ćwiczy kolejność wyrazów i czytanie ze zrozumieniem.
+Najpierw powiedzcie zdanie na głos, a potem układajcie. Wielka litera podpowiada początek.
+Dziecko słucha polecenia i wskazuje obrazek. Rozumienie słów zwykle wyprzedza mówienie, dlatego warto je ćwiczyć także wtedy, gdy dziecko jeszcze mało mówi.
+Nie powtarzaj polecenia od razu. Policz w myślach do pięciu, a dopiero potem dotknij „Posłuchaj”.
+Dwa słowa różnią się jedną głoską, na przykład półka i bułka. Dziecko ćwiczy słuch fonemowy, ważny dla wymowy, czytania i pisania.
+Ćwiczcie w cichym pokoju. Jeśli dziecko często się myli, powiedz o tym logopedzie, a słuch warto sprawdzić u lekarza.
+Dziecko ćwiczy pewny, płynny ruch ręki, zanim zacznie pisać litery.
+Rysujcie palcem także po kaszy, piasku albo zaparowanej szybie.
+Dziecko zapamiętuje kształt cyfry razem z ruchem ręki. Kropka pokazuje, gdzie zacząć.
+Kierunek jest ważniejszy niż idealna kreska.
+Wielkie litery mają proste kształty, dlatego są dobrym początkiem pisania.
+Powiedz głośno, co robi ręka: „w dół, a teraz w bok”.
+Dziecko ćwiczy kształty liter, które najczęściej spotka w książkach i w szkole.
+Wystarczy kilka liter dziennie. Zmęczona ręka gorzej się uczy.
+Dziecko łączy ruch, literę i znaczenie słowa. To ostatni krok przed samodzielnym pisaniem.
+Po ćwiczeniu niech dziecko spróbuje napisać to samo słowo ołówkiem.
+Lekcja sylab
+Lektor podaje wzór, a rysunek pokazuje ułożenie ust. Dziecko słucha, powtarza i dotyka „Dalej”.
+Dziecko uczy się mowy krok po kroku: od samogłosek, przez sylaby, do słów i zdań. Kolorowe sylaby pomagają usłyszeć budowę słowa.
+Usiądź naprzeciwko, żeby dziecko widziało Twoje usta. Chwal próbę, a nie tylko poprawną wymowę. Kolejność głosek ustal z logopedą.
+Historyjki społeczne
+Czytajcie obrazek po obrazku. Na końcu jest jedno pytanie.
+Krótka historia spokojnie pokazuje, co dzieje się w trudnej sytuacji i co można wtedy zrobić.
+Czytajcie ją przed taką sytuacją, a nie w trakcie. Do tej samej historyjki warto wracać wiele razy.
+Dziecko dotyka obrazków, a urządzenie mówi za nie. Obrazki układają się w zdanie u góry. „Powiedz” czyta całość.
+Tablica daje dziecku sposób na powiedzenie, czego chce, także wtedy, gdy jeszcze nie mówi. Obrazki nie blokują mowy, tylko wspierają porozumiewanie się.
+Pokazuj obrazki razem z dzieckiem, gdy sam mówisz. Reaguj na każdy wybór, żeby dziecko widziało, że tablica działa. Zakres słów ustal z terapeutą.
+Wybierzcie jedno spokojne ćwiczenie. Można je przerwać w każdej chwili.
+Spokojny rytm pomaga wrócić do równowagi po silnych wrażeniach. Nie ma tu punktów ani ocen.
+Ćwiczcie też wtedy, gdy dziecko jest spokojne. Łatwiej skorzysta z tego w trudnej chwili.
+Ramka dziesiątkowa i paski
+Singapur
+W latach osiemdziesiątych XX wieku szkoły w Singapurze zaczęły uczyć według zasady: najpierw przedmiot, potem rysunek, na końcu cyfry. Dziś ten sposób stosuje się w wielu krajach.
+Liczbę najpierw widać. Małe liczby układamy w ramce z dziesięcioma polami. Duże rysujemy jako paski: części i całość.
+Ułóż pierwszą liczbę w ramce, zaczynając od górnego rzędu.
+Dołóż drugą liczbę. Najpierw zapełnij wolne pola do dziesięciu.
+Odczytaj wynik: pełna dziesiątka i to, co zostało.
+Przy dużych liczbach narysuj dwa paski obok siebie. Razem tworzą całość.
+W ramce jest 8 kropek. Do pełnej dziesiątki brakuje 2.
+Z liczby 5 bierzemy 2 i zapełniamy ramkę. Zostają 3.
+Pełna dziesiątka i 3 to 13.
+Rysujemy pasek 47 i obok pasek 36.
+Dodajemy dziesiątki: 40 + 30 = 70.
+Dodajemy jedności: 7 + 6 = 13.
+Razem: 70 + 13 = 83.
+Na sam początek liczenia oraz dla dzieci, które lepiej rozumieją obraz niż słowa.
+Nie spiesz się z cyframi. Rysunek jest częścią rozwiązania, a nie ozdobą.
+Liczydło Soroban
+Japonia
+Soroban rozwinął się z chińskiego liczydła suanpan. W Japonii dzieci nadal uczą się go na zajęciach dodatkowych, a wprawne osoby liczą, tylko wyobrażając sobie koraliki.
+Każdy pręt to jedno miejsce w liczbie: jedności, dziesiątki, setki. Górny koralik ma wartość 5, a każdy z czterech dolnych 1. Liczy się tylko to, co jest dosunięte do poprzeczki.
+Zacznij z pustym liczydłem: żaden koralik nie dotyka poprzeczki.
+Liczby od 1 do 4 układaj dolnymi koralikami.
+Przy 5 dosuń górny koralik, a dolne odsuń. 6 to górny i jeden dolny.
+Gdy na pręcie zabraknie miejsca, dodaj 1 na pręcie po lewej stronie.
+Dosuwamy 3 dolne koraliki.
+Chcemy dodać 4, ale został tylko 1 dolny koralik. Korzystamy z tego, że 4 to 5 bez 1.
+Dosuwamy górny koralik (5) i odsuwamy 1 dolny.
+Zostaje 5 i 2, czyli 7.
+Ustawiamy 48: na pręcie dziesiątek 4, na pręcie jedności 8.
+Dodajemy 3 dziesiątki. Na pręcie dziesiątek jest teraz 7.
+Dodajemy 5 jedności: 8 + 5 = 13. Na pręcie jedności zostaje 3, a 1 przechodzi do dziesiątek.
+Mamy 8 dziesiątek i 3 jedności, czyli 83.
+Dla dzieci, które lubią dotykać i przesuwać. Metoda dobrze pokazuje, czym są jedności i dziesiątki.
+Najpierw samo ustawianie liczb, dopiero potem dodawanie. Pomogą prawdziwe koraliki albo liczydło.
+Liczenie na palcach do 99
+Korea
+Metodę opracował w Korei Sung Jin Pai w latach czterdziestych XX wieku. Przenosi ona zasadę liczydła na dłonie.
+Prawa dłoń pokazuje jedności: kciuk to 5, a każdy inny palec to 1. Lewa dłoń pokazuje dziesiątki: kciuk to 50, a każdy inny palec to 10.
+Połóż dłonie nad stołem. Palec, który dotyka stołu, jest liczony.
+Liczby od 1 do 4 pokazuj palcami prawej dłoni, od wskazującego.
+Przy 5 postaw sam kciuk. 6 to kciuk i palec wskazujący.
+Przy 10 postaw palec wskazujący lewej dłoni, a prawą dłoń unieś.
+Stawiamy 6: kciuk prawej dłoni (5) i palec wskazujący (1).
+Dostawiamy jeszcze 2 palce.
+Stoją kciuk i trzy palce: 5 + 3 = 8.
+Lewa dłoń: 4 palce to 40. Prawa dłoń: 3 palce to 3.
+Dodajemy 20. Na lewej dłoni kciuk (50) i jeden palec (10) dają 60.
+Dodajemy 5. Na prawej dłoni stawiamy kciuk. Kciuk i 3 palce to 8.
+Razem 60 i 8, czyli 68.
+Dla dzieci, które i tak liczą na palcach. Liczydło mają zawsze przy sobie.
+Jeśli palce się mylą, zacznijcie od samej prawej dłoni. Metoda działa do 99.
+Kropki i kreski Majów
+Ameryka Środkowa
+Majowie zapisywali liczby trzema znakami ponad tysiąc lat temu. Znali też zero, które oznaczali muszlą.
+Kropka to 1, kreska to 5, muszla to 0. Duże liczby zapisuje się piętrami, od dołu do góry. Dolne piętro to jedności, a każde wyższe jest warte 20 razy więcej.
+Postaw tyle kropek, ile trzeba, ale najwyżej cztery.
+Zamień każde pięć kropek na jedną kreskę.
+Gdy na piętrze zbierze się 20, zamień je na jedną kropkę piętro wyżej.
+Puste piętro oznacz muszlą.
+Rysujemy dwie kreski: 5 + 5 = 10.
+Nad nimi stawiamy trzy kropki.
+10 i 3 to 13.
+28 to jedna dwudziestka i 8. 35 to jedna dwudziestka i 15.
+Dodajemy dolne piętra: 8 + 15 = 23, czyli jeszcze jedna dwudziestka i 3.
+Na górnym piętrze są teraz 3 dwudziestki, a na dolnym 3 jedności.
+3 × 20 = 60, a z dolnym piętrem 63.
+Do zabawy i do zrozumienia, że cyfry to umowa. Można układać patyczki i kamyki.
+Pomaga w grupowaniu po pięć. Nie zastępuje dziesiątek, których dziecko potrzebuje w szkole.
+Dopełnianie, czyli liczenie w górę
+Austria i Europa
+Tak od dawna wydaje się resztę w sklepach. W szkołach nazwano to metodą austriacką lub dopełnianiem.
+Zamiast zabierać pytamy: ile trzeba dodać do mniejszej liczby, żeby dojść do większej?
+Zacznij od mniejszej liczby.
+Zrób mały skok do najbliższej pełnej dziesiątki.
+Zrób duży skok do dziesiątki, w której jest większa liczba.
+Dojdź do celu i dodaj wszystkie skoki.
+Zaczynamy od 8. Do 10 brakuje 2.
+Z 10 do 12 brakuje jeszcze 2.
+Dodajemy skoki: 2 + 2 = 4. Zatem 12 − 8 = 4.
+Zaczynamy od 147. Do 150 brakuje 3.
+Ze 150 do 200 brakuje 50.
+Dodajemy skoki: 3 + 50 = 53. Zatem 200 − 147 = 53.
+Gdy odejmowanie z pożyczaniem sprawia kłopot, szczególnie przy liczbach z zerami: 100, 200, 1000.
+Dziecko, które umie dopełniać do 10, ma już za sobą połowę drogi.
+Mnożenie liniami
+Japonia i Chiny
+Metodę zwykle nazywa się japońską lub chińską, ale jej dokładne pochodzenie nie jest pewne. Stała się znana na świecie dzięki internetowi.
+Każdą cyfrę rysujemy jako pęczek linii. Tam, gdzie linie się krzyżują, powstają kropki. Policzone kropki dają wynik.
+Narysuj ukośnie linie dla cyfr pierwszej liczby, z odstępem między cyframi.
+W poprzek narysuj linie dla drugiej liczby.
+Policz kropki po prawej (jedności), w środku (dziesiątki) i po lewej (setki).
+Jeśli w jednym miejscu jest 10 kropek lub więcej, przenieś dziesiątkę w lewo.
+Rysujemy 2 linie w jedną stronę i 3 w drugą.
+Liczymy miejsca, w których się krzyżują.
+Jest ich 6, więc 2 × 3 = 6.
+14 to 1 linia i 4 linie. 23 to 2 linie i 3 linie.
+Po prawej jest 4 × 3 = 12 kropek (jedności).
+W środku jest 1 × 3 + 4 × 2 = 11 kropek (dziesiątki). Po lewej są 1 × 2 = 2 kropki (setki).
+Przenosimy w lewo: z 12 jedności zostają 2, dziesiątek jest 12, więc zostają 2, a setek jest 3. Wynik to 322.
+Dla dzieci, które nie znają jeszcze tabliczki mnożenia, ale umieją liczyć do 10.
+Najwygodniej przy małych cyfrach, od 1 do 4. Przy liczbie takiej jak 89 kropek jest zbyt dużo. Wtedy lepsza jest kratka.
+Mnożenie w kratce
+Indie, świat arabski, Włochy
+Kratki używano w średniowieczu w Indiach i w krajach arabskich, a później we Włoszech. Nazwa „gelosia” pochodzi od włoskiej okiennicy z kratką.
+Duże mnożenie rozpada się na małe, z tabliczki. Każdy mały wynik ma swoje okienko, więc nic się nie gubi.
+Narysuj kratkę. U góry wpisz cyfry pierwszej liczby, z boku cyfry drugiej.
+Przekreśl każde okienko po skosie.
+W każdym okienku pomnóż dwie cyfry. Dziesiątki wpisz nad skosem, jedności pod nim.
+Dodaj liczby wzdłuż ukośnych pasów, zaczynając od prawego dolnego rogu.
+Jest jedno okienko: u góry 7, z boku 8.
+7 × 8 = 56, więc nad skosem piszemy 5, a pod nim 6.
+Czytamy po kolei: 56.
+Są cztery okienka: 2 × 3 = 06, 4 × 3 = 12, 2 × 6 = 12, 4 × 6 = 24.
+Prawy dolny róg to jedności: 4.
+Następny pas to dziesiątki: 2 + 2 + 2 = 6.
+Kolejny pas to setki: 1 + 6 + 1 = 8. Wynik to 864.
+Gdy dziecko zna tabliczkę mnożenia, ale gubi się w mnożeniu pisemnym.
+Dobrze sprawdza się papier w kratkę i dwa kolory: jeden na dziesiątki, drugi na jedności.
+Podwajanie i połowienie
+Egipt, 🌍 Europa Wschodnia
+Podwajaniem liczyli egipscy skrybowie. Opisuje je Papirus Rhinda sprzed ponad 3500 lat. Podobny sposób, z połowieniem, znali chłopi w Europie Wschodniej.
+Nie trzeba znać tabliczki mnożenia. Wystarczy umieć podwajać, dzielić na pół i dodawać.
+Zapisz obie liczby obok siebie.
+Lewą dziel na pół i pomijaj resztę, aż zostanie 1. Prawą za każdym razem podwajaj.
+Skreśl wiersze, w których po lewej stronie jest liczba parzysta.
+Dodaj to, co zostało po prawej.
+Wiersze: 6 i 7, potem 3 i 14, potem 1 i 28.
+Skreślamy wiersz z 6, bo 6 jest parzyste.
+Dodajemy prawą stronę: 14 + 28 = 42.
+Wiersze: 23 i 17, 11 i 34, 5 i 68, 2 i 136, 1 i 272.
+Skreślamy wiersz z 2, bo jest parzyste.
+Dodajemy: 17 + 34 + 68 + 272 = 391.
+Podwajamy 7: jeden raz to 7, dwa razy 14, cztery razy 28, osiem razy 56.
+Składamy 91 z tych liczb: 56 + 28 + 7.
+Użyliśmy 8, 4 i 1 raz, czyli razem 13. Zatem 91 ÷ 7 = 13.
+Dla dzieci, które dobrze dodają, a nie pamiętają tabliczki mnożenia.
+Żeby było mniej wierszy, po lewej stronie wpisz mniejszą liczbę.
+Dzielenie kawałkami
+Holandia
+Holenderskie szkoły od lat siedemdziesiątych XX wieku uczą matematyki blisko codziennego życia. Dzielenie kawałkami jest jednym z ich pomysłów.
+Nie trzeba od razu trafić w wynik. Odejmujemy wygodne porcje, na przykład 10 razy i 2 razy, i liczymy, ile ich było.
+Przy małych liczbach rozkładaj po jednej rzeczy na każdy talerzyk.
+Przy dużych zacznij od łatwej porcji, na przykład 10 razy dzielnik.
+Odejmij ją i zobacz, ile zostało. Powtarzaj z mniejszymi porcjami.
+Na końcu dodaj, ile razy odejmowaliśmy.
+Mamy 12 rzeczy i 3 talerzyki.
+Rozkładamy po jednej, aż nic nie zostanie.
+Na każdym talerzyku są 4 rzeczy, więc 12 ÷ 3 = 4.
+10 razy 12 to 120. Zostaje 156 − 120 = 36.
+2 razy 12 to 24. Zostaje 12.
+1 raz 12 to 12. Nic nie zostaje.
+Dodajemy: 10 + 2 + 1 = 13. Zatem 156 ÷ 12 = 13.
+Gdy dzielenie pisemne stresuje dziecko. Każda droga małymi krokami też prowadzi do dobrego wyniku.
+Nie poprawiaj, jeśli dziecko bierze małe porcje. Potrzebuje więcej kroków, ale liczy dobrze.
+liczba {0}
+Pokaż na innych liczbach
+Na czym polega
+Jak liczyć krok po kroku
+Małe liczby
+Duże liczby
+Dzielenie
+Kiedy pomaga
+Wskazówka
+Skąd się wzięła
+Po co jest to ćwiczenie
+Jak ćwiczyć
+Wskazówka dla dorosłego
+Metoda w tym zadaniu
+Wracam do ćwiczenia
+Objaśnienie ćwiczenia
+poziom {0}
+{0} odpowiedzi do wyboru
+opiekun
+automatycznie
+Całość:
+start przed {0}
+Dłonie:
+dziesiątki
+jedności
+Skoki od {0} do {1}:
+Kropki:
+strefa {0}
+Dzielimy na pół  |  podwajamy
+Podwajamy dzielnik {0}
+{0} podzielone po równo, talerzyki: {1}
+Dzielenie kawałkami:
+Kawałki razem:
+padaczka lub napady
+wrażliwość na światło
+częste przebodźcowanie
+Profil „Spokojny”: {0}.
+Profil „Spektrum autyzmu”: przewidywalny, spokojny układ.
+Profil „Afazja”: wolniejszy, wyraźny lektor.
+Profil „Opóźnienie środowiskowe”: ciepłe kolory i pochwały.
+Profil „Bez trudności – ćwiczenia wspomagające”: wywiad nie wskazuje trudności, pełny zestaw ćwiczeń w zwykłym tempie.
+Profil startowy „Spektrum autyzmu”: spokojny i przewidywalny; można go zmienić.
+Kart na ekranie najwyżej: {0} ({1}).
+Gry głosowe i oddechowe wyłączone, dopóki neurolog nie zdecyduje inaczej (szybkie, głębokie oddychanie może u niektórych dzieci wywołać napad).
+Szare barwy, przyciemniony ekran (70%) i brak animacji: dziecko źle znosi światło.
+Bez animacji: przy padaczce lepiej ostrożnie, dopóki nie wiadomo, jak dziecko znosi obraz.
+Tryb spokojny (stonowane barwy, bez animacji, stały rytuał): dużo szybkich bajek i ekranów.
+Tryb spokojny (stonowane barwy, bez animacji, stały rytuał): dziecko bywa przebodźcowane.
+Zalecenie (nie warunek): najwyżej ok. 30 minut spokojnej bajki dziennie.
+krótkie skupienie uwagi
+Bez głośnych pochwał: przewidywalność jest ważniejsza.
+Wolniejsze tempo ćwiczeń: dłuższa pauza przed poleceniem i po dobrej odpowiedzi, żeby dziecko się wsłuchało i nie nakręcało.
+Szybsze tempo ćwiczeń: krótsze pauzy, żeby ożywić bardzo spokojne dziecko.
+Bez dźwiękowych pochwał: głośne dźwięki drażnią dziecko.
+Wysoki kontrast: łatwiej zobaczyć obrazki.
+duże obrazki przy słabym wzroku
+Głos mamy lub taty zamiast lektora, gdy jest nagrany: znany głos łatwiej usłyszeć.
+małe dziecko
+wiek 3–4 lata
+Wolniejszy lektor (75%): dziecko słabo rozumie mowę.
+dziecko jeszcze nie mówi, zaczynamy od kilku obrazków
+Gra „Usypianie zwierzaka” (oddech) jest dostępna w Biofeedbacku.
+Cel „oddech”: grę oddechową opiekun może włączyć po zgodzie neurologa (Profil → gra oddechowa mimo blokady).
+Sesja {0} min, tak jak ustaliliście z terapeutą.
+Długość sesji: bez limitu, dopóki nie ustalicie jej z terapeutą.
+Ćwiczenie „Usypianie misia” (oddech) jest w module Wyciszenie.
+Cel „oddech”: „Usypianie misia” działa bez mikrofonu, z kołem. Mikrofon opiekun może włączyć po zgodzie neurologa.
+rząd {0}: 1 niebo (5) + {1} ziemia ({1}) = {2}
+rząd {0}: 1 koralik nieba = 5
+rząd {0}: {1} koraliki ziemi = {2}
+1. Najpierw ustawiamy na prętach liczbę {0}, a potem wykonujemy {1} {2}.
+2. Układ koralików wyniku ({0}): {1}.
+1. Prawa dłoń to jedności (kciuk = 5, palce po 1), lewa dłoń to dziesiątki (kciuk = 50, palce po 10).
+2. Liczba {0} na dłoniach: {1}lewa [{2}×10], prawa [{3}×1].
+kciuk
+1. U Majów kropka ● to 1, pozioma kreska ▬ to 5, a muszelka 🐚 to 0.
+2. Każde 5 kropek łączymy w 1 kreskę! W rzędzie jedności wyniku ({0}):
+{0}×▬ (po 5) i {1}×● (po 1).
+1. Pytamy jak w sklepie: ile trzeba DODAĆ do {0}, żeby dojść do {1}?
+2. Skaczemy po kolei: {0}. Razem dodaliśmy: {1} = {2}!
+z {0} do {1} (+{2})
+, potem
+2. Obie liczby są równe ({0}), więc różnica wynosi 0.
+1. Rysujemy ukośne linie dla cyfr liczby {0} ({1}) oraz przecinające je linie dla {2} ({3}).
+2. Liczymy kropki na skrzyżowaniach w strefach od lewej do prawej: [{0}] → wynik {1}!
+1. Wpisujemy cyfry {0} nad kolumnami i cyfry {1} obok wierszy siatki z przekątnymi.
+2. W każdym polu mnożymy pojedyncze cyfry (dziesiątki w górnym trójkącie, jedności w dolnym) i dodajemy po ukośnych pasach → {0}!
+1. Lewą kolumnę ({0}) dzielimy na pół (bez reszty), a prawą ({1}) podwajamy.
+2. Skreślamy wiersze z parzystą liczbą po lewej i dodajemy pozostałe z prawej: {0} = {1}!
+1. Podwajamy dzielnik {0}: 1×={0}, 2×={1}, 4×={2}… tak jak egipscy skrybowie.
+2. Składamy liczbę {0} z tych kawałków ({1} = {0}), więc wynik to {2} = {3}!
+1. Rozdzielamy po równo {0} elementów na {1} talerzyki.
+2. Na każdym talerzyku leży dokładnie {0} (bo {1} × {0} = {2}).
+1. Odkrawamy od {0} wygodne wielokrotności liczby {1}: {2}.
+2. Dodajemy odkrojone kawałki: {0} = {1}!
+1. Dopełniamy {0} do pełnej dziesiątki: {0} + {1} = 10.
+2. Z liczby {0} zostało jeszcze {1}, więc 10 + {1} = {2}!
+1. Cofamy się z {0} do 10: {0} − {1} = 10.
+2. Odejmujemy pozostałe {0}: 10 − {0} = {1}!
+1. Model paskowy: łączymy część {0} i część {1} w jeden pasek całości.
+2. Dziesiątki i jedności razem: {0} + {1} = {2}.
+1. Cały pasek ma długość {0}, a znana część ma {1}.
+2. Brakująca część paska to {0}.
+1. Układamy elementy w ramce piątkami (górny rząd 5, dolny rząd 5).
+2. Łatwo policzyć wzrokiem: razem jest {0}.
+1. Porównujemy paski: po lewej {0}, po prawej {1} → {2}.
+więcej po lewej (>)
+więcej po prawej (<)
+po równo (=)
+1. Na ramce dziesiątkowej widzimy obie części działania → wynik to {0}.
+Na stole leżą {0} {2}, a obok dokładamy jeszcze {1} {2}. Ile jest razem?
+W koszyku było {0} {2}. Zabieramy {1} {2}. Ile zostało w koszyku?
+Mamy {0} pudełka, a w każdym pudełku po {1} {2}. Ile jest wszystkich razem?
+Rozdziel po równo {0} {2} na {1} talerzyki. Ile będzie na każdym talerzyku?
+zł
+Szeroko otwarta buzia.
+Usta okrągłe jak kółko.
+Usta w dzióbek, jak do całusa.
+Buzia lekko otwarta, usta na boki.
+Usta szeroko, jak w uśmiechu.
+Usta lekko otwarte, język z tyłu.
+2 godz.
+15 min
+30 min
+1 godz. 30 min
+Spektrum autyzmu (ASD)
+Tryb Low-Stimulation, stonowane kolory, brak animacji, przewidywalny układ. Tablica AAC (wymiana obrazkowa) z paskiem zdań.
+Afazja dziecięca (rozwojowa)
+Zwolniona, wyraźna mowa lektora, czytelny kontrast. Ścieżka sylabowa, rozumienie mowy i pary minimalne.
+Opóźnienie środowiskowe
+Ciepłe, bogate kolory, ciepła pochwała po każdej próbie, preferowany nagrany głos opiekuna zamiast lektora.
+Spokojny / neuro (przebodźcowanie, padaczka)
+Dla dziecka, któremu szkodzi nadmiar bodźców: padaczka, silne pobudzenie, przebodźcowanie mediami. Szare barwy, jedna karta na ekranie, bez animacji i pochwał, wolny lektor albo głos mamy, ten sam rytuał w każdej sesji. Ćwiczenia uspokajające (usypianie misia) są zawsze dostępne. Gry głosowe (biofeedback) są wyłączone. Długość sesji ustala rodzic z terapeutą.
+Bez trudności – ćwiczenia wspomagające
+Dla dziecka, u którego wywiad nie wskazuje trudności, a które chce ćwiczyć: wymowa i sylaby, oddech i głos, słuch fonemowy (pary minimalne), litery i czytanie. Pełny zestaw ćwiczeń, zwykłe tempo, pochwały. To nie jest diagnoza: gdy coś niepokoi, warto skonsultować się z logopedą.
+wolne (dziecko łatwo się pobudza)
+zwykłe
+szybsze (dziecko bardzo spokojne, trzeba je ożywić)
+Voxa Kids uzupełnia terapię, nie zastępuje jej. Najlepsze efekty daje praca w ciszy, w jednym pokoju, z jedną osobą. Dużo szybkich bajek i gier na ekranie może osłabiać skupienie i utrudniać ćwiczenia, dlatego warto ograniczyć je do krótkiej, spokojnej bajki dziennie (na przykład Miś Uszatek, Reksio, Krecik). O tym, czy dziecko z padaczką może korzystać z gier głosowych i jak długo ćwiczyć, decyduje lekarz prowadzący i terapeuta.
+Poziom rośnie sam, gdy dziecko sobie radzi
+Program proponuje, a opiekun zatwierdza
+Stały poziom (bez zmian i propozycji)
+Poziom 1 · Pierwsze liczby (do 5)
+Poziom 2 · Liczby do 10
+Poziom 3 · Przekraczanie 10 (do 20)
+Poziom 4 · Tabliczka i dziesiątki (do 100)
+Poziom 5 · Mistrz metod świata (duże liczby)
+Liczenie konkretów 1–5, porównywanie zbiorów, pierwsze dodawanie, odejmowanie i podział na 2 talerzyki.
+Ramka dziesiątkowa, dodawanie i odejmowanie w zakresie 10, podwajanie i równy podział.
+Dopełnianie do pełnej dziesiątki, działania do 20 oraz mnożenie i dzielenie przez 2, 3, 4, 5, 10.
+Dodawanie i odejmowanie dwucyfrowe do 100, pełna tabliczka mnożenia i dzielenia oraz proste mnożenie 2-cyfrowe.
+Odejmowanie przez zera do 200+, mnożenie dwucyfrowe (linie japońskie, kratka Gelosia, metoda egipska) i dzielenie kawałkami.
+Poziom 1 · Pory dnia i pierwsze monety (1, 2, 5 zł)
+Poziom 2 · Pełne godziny i zakupy do 5 zł
+Poziom 3 · Wpół do (:30) i zakupy do 15 zł
+Poziom 4 · Kwadrans (:15, :45), zegar 24h i reszta do 20 zł
+Poziom 5 · Upływ czasu i zakupy kilku rzeczy do 100 zł
+Odróżnianie pór dnia (rano, południe, wieczór, noc) oraz pojedynczych monet 1 zł, 2 zł i 5 zł.
+Pełne godziny na zegarze (np. 3:00, 8:00) oraz składanie małych kwot z monet 1 zł i 2 zł.
+Pełne godziny i połówki (:30) oraz płacenie monetami 1, 2, 5 zł i banknotem 10 zł.
+Kwadrans po i za kwadrans, godziny popołudniowe (14:00–20:00) oraz wydawanie reszty jak w sklepie.
+Obliczanie „która będzie godzina za…” oraz suma koszyka i wydawanie reszty z 50 zł lub 100 zł.
+Poziom 1 · Pierwsze rytmy ABAB i pary
+Poziom 2 · Rytmy AABB / ABC i „Co nie pasuje?”
+Poziom 3 · Kolejność (wielkość i czas)
+Poziom 4 · Analogie i skojarzenia
+Poziom 5 · Obrazkowe Sudoku 3×3 i rytmy rosnące
+Najprostszy rytm naprzemienny (np. jabłko–banan–jabłko–?) oraz 2 wyraźne odpowiedzi.
+Szeregi 3-elementowe oraz wykluczanie jednego elementu spoza kategorii (np. 3 owoce i auto).
+Układanie 3 kroków po kolei: co było najpierw, co potem (np. jajko → pisklak → kura).
+Myślenie przez analogię (deszcz → parasol, więc śnieg → rękawiczki) i złożone szeregi.
+Siatki logiczne 3×3 (w każdym wierszu i kolumnie symbol raz) oraz wzorce rosnące.
+Poziom 1 · Pierwsze ślady (linie i szlaczki)
+Poziom 2 · Cyfry 0–9
+Poziom 3 · Samogłoski i łatwe WIELKIE litery
+Poziom 4 · Cały alfabet i polskie znaki
+Poziom 5 · Sylaby i pierwsze słowa po śladzie
+Bardzo szeroki ślad: prosta droga, kropla deszczu, tęcza, fala i koło – małe kroczki dla ręki.
+Duże cyfry po śladzie z kropką startową, strzałką kierunku i obrazkową liczbą elementów.
+Najprostsze graficznie wielkie litery (I, L, T, O, A, E, U, M, P, K, B, D, S, Z).
+Wielkie i małe litery oraz znaki diakrytyczne (ą, ć, ę, ł, ń, ó, ś, ź, ż).
+Łączenie poznanych liter w krótkie sylaby i słowa (MA, DOM, KOT, MAMA, TATA, AUTO).
+Policz i wskaż liczbę
+Porównaj: więcej, mniej, równo
+Dopełnij do pełnej liczby
+Dodawanie
+Odejmowanie
+Mnożenie
+Pracownia Sorobanu (ułóż koraliki)
+Historyjki matematyczne
+Wyprawa po metodach świata
+Dziecko liczy przedmioty albo odczytuje zapis kulturowy (Soroban, Majowie, dłonie Chisanbop) i wskazuje liczbę.
+Dwa zbiory lub dwa działania obok siebie: dziecko wybiera znak >, = albo < (gdzie jest więcej, mniej lub po równo).
+Ile brakuje do 5, 10, 20 albo 100? Buduje intuicję dopełniania znaną z metody singapurskiej i austriackiej.
+Dodawanie na 5 poziomach z wizualnym pokazem wybranej metody ze świata (Singapur, Soroban, Chisanbop, Majowie).
+Odejmowanie z pokazem metody austriackiej („dopełnianie jak w sklepie”), pasków singapurskich, Sorobanu lub Majów.
+Mnożenie wizualne: japońskie przecięcia linii, indyjsko-perska kratka Gelosia oraz egipsko-ruskie podwajanie.
+Dzielenie bez stresu: równy podział na talerzyki oraz holendersko-singapurskie odejmowanie wygodnych „kawałków”.
+Interaktywne japońskie liczydło Soroban: dziecko samo przesuwa koraliki nieba (5) i ziemi (1), aby ułożyć wynik!
+Krótkie zadania z życia z obrazkami czytane przez lektora (jabłka, misie, klocki, pociągi).
+Podróż edukacyjna przez 9 metod liczenia z różnych krajów i epok – przy każdym zadaniu poznajemy inny kraj!
+Pory dnia: rano, południe, wieczór, noc
+Która jest godzina? (odczytaj zegar)
+Ustaw wskazówki zegara
+Policz monety i banknoty
+Zabawa w sklepik: zapłać za zakupy
+Sklepik: ile reszty dostaniesz?
+Łączenie codziennych czynności (śniadanie, obiad, kąpiel, sen) z porą dnia.
+Duża, czytelna tarcza zegara z kolorowymi wskazówkami – dziecko wskazuje właściwą godzinę.
+Interaktywny zegar: dziecko samo ustawia godzinę na tarczy lub wygodnymi przyciskami.
+Rozpoznawanie nominałów i dodawanie wartości monet (1, 2, 5 zł) oraz banknotów (10, 20, 50 zł).
+Dziecko dokłada na ladę monety i banknoty, aż odliczy dokładną cenę zabawki lub owocu.
+Praktyczne wydawanie reszty w sklepie wsparte wizualnymi skokami metody austriackiej.
+Szeregi i rytmy: co będzie dalej?
+Co tu nie pasuje? (kategoryzacja)
+Ułóż po kolei (czas i wielkość)
+Co do czego pasuje? (analogie)
+Obrazkowe Sudoku (siatka logiczna)
+Dziecko odkrywa regułę szeregu od lewej do prawej (trening lewopółkulowy) i dokłada następny element.
+Cztery obrazki na ekranie: trzy należą do jednej rodziny, a jeden jest z innej kategorii.
+Układanie krok po kroku historyjki przyczynowo-skutkowej albo wielkości od najmniejszej.
+Łączenie pojęć w pary funkcjonalne: jeśli A pasuje do B, to co pasuje do C?
+Spokojna łamigłówka wzrokowa: w każdym rzędzie i w każdej kolumnie każdy obrazek występuje tylko raz.
+〰️ Szlaczki i pierwsze ślady
+Cyfry 0–9 po śladzie
+WIELKIE litery po śladzie
+Małe litery po śladzie
+Sylaby i słowa po śladzie
+Najprostsze ruchy ręką od lewej do prawej i z góry na dół: linie, łuki, fale i kółka.
+Pisanie cyfr 0–9 po dużym śladzie z kropką startową i podpowiedzią kierunku ruchu.
+Wielkie litery po śladzie – od najłatwiejszych kresek (I, L, T) po brzuszki i łuki.
+Małe litery i polskie znaki z ogonkami oraz kreseczkami po śladzie.
+Pisanie po śladzie całych sylab i krótkich, bliskich dziecku słów.
+Poznaj literę
+Wielka i mała litera
+Pierwsza litera
+Co zaczyna się na literę…?
+Ostatnia litera w słowie
+Brakująca litera w słowie
+Kolejność w alfabecie
+Złóż słowo z sylab
+Przeczytaj i pokaż
+Duża litera i obrazek. Lektor mówi słowo, dziecko dotyka litery albo obrazka i idzie dalej.
+Lektor mówi: „Znajdź literę …”. Dziecko wybiera spośród 2–4 liter.
+Na górze wielka litera (np. A), na dole małe (a, o, e) – albo odwrotnie. Łączenie par Aa, Bb, Łł.
+Obrazek i słowo. Dziecko wybiera literę, od której zaczyna się słowo.
+Na górze litera, na dole obrazki. Dziecko wskazuje obrazek zaczynający się na tę literę.
+Obrazek i słowo bez końca (np. ko_). Dziecko wybiera ostatnią literę w słowie (wygłos).
+Obrazek i słowo z luką (np. k _ t). Dziecko wybiera brakującą literę w środku słowa.
+Pociąg z literami po kolei (np. A → B → ?). Dziecko wybiera literę, która jedzie dalej.
+Podział jak w elementarzu: dziecko wskazuje, czy pokazana litera to samogłoska czy spółgłoska.
+Obrazek i rozsypane sylaby. Dziecko dotyka sylab po kolei i składa słowo.
+Na ekranie napis. Dziecko czyta i pokazuje pasujący obrazek (czytanie globalne).
+Obrazek i rozsypane wyrazy. Dziecko układa z nich zdanie.
+Pokaż, gdzie jest…
+Pary minimalne
+Lektor mówi „Pokaż, gdzie jest piłka”, a dziecko dotyka obrazka.
+Dwa słowa różnią się jedną głoską (półka–bułka). Dziecko słucha i wskazuje.
+Automatycznie najlepsza metoda (Podróż po świecie)
+Singapur – Ramka 10 i model paskowy (CPA)
+Japonia – Soroban (liczydło 1×5 + 4×1)
+Korea – Chisanbop (liczenie do 99 na dłoniach)
+Majowie – Kropki i kreski (● = 1, ▬ = 5, 🐚 = 0)
+Austria i Europa – Dopełnianie („jak w sklepie”)
+Japonia / Chiny – Mnożenie liniami i kropkami
+Indie / Persja / Europa – Kratka Gelosia
+Starożytny Egipt i Ruś – Podwajanie i połowienie
+Holandia i Singapur – Dzielenie kawałkami i talerzyki
+Rano
+Wstajemy z łóżka i przeciągamy się
+Jemy śniadanie i idziemy do przedszkola
+Myjemy zęby po przebudzeniu
+Południe
+Słońce świeci wysoko i jemy ciepły obiad
+Bawimy się na placu zabaw w środku dnia
+Wieczór
+Bierzemy ciepłą kąpiel i zakładamy piżamę
+Jemy kolację i słuchamy spokojnej bajki
+Noc
+Na niebie są gwiazdy, a wszyscy śpią
+W pokoju jest cicho i ciemno, miś śpi
+w:Jabłko
+w:Bułka
+w:Lody
+w:Soczek
+w:Piłka
+w:Kredki
+w:Książka
+w:Miś
+w:Klocki
+w:Pociąg
+w:jabłko
+w:banan
+w:truskawka
+w:gruszka
+w:czerwone koło
+w:niebieskie koło
+w:zielone koło
+w:żółte koło
+w:kot
+w:pies
+w:żaba
+w:sowa
+w:słońce
+w:księżyc
+w:gwiazdka
+w:chmura
+w:pomarańcza
+owoce
+w:krowa
+w:koń
+zwierzęta
+w:auto
+w:pociąg
+w:samolot
+w:rower
+w:autobus
+pojazdy
+w:czapka
+w:kurtka
+w:spodnie
+w:skarpetki
+w:rękawiczki
+ubrania
+w:krzesło
+w:łóżko
+w:kanapa
+w:drzwi
+w:okno
+meble i dom
+Jak rośnie kwiatek?
+w:ziarenko
+w:łodyga
+w:kwiat
+Skąd bierze się kura?
+w:jajko
+w:pisklak
+w:kura
+Od najmniejszego do największego
+w:mrówka
+w:słoń
+Poranek po kolei
+w:pobudka
+w:mycie zębów
+w:wyjście
+Robimy kanapkę
+w:chleb
+w:masło
+w:gotowa kanapka
+Od małej kropli do morza
+w:kropla
+w:wiaderko
+w:morze
+Budujemy dom
+w:cegła
+w:ściana
+w:dom
+Jak powstaje motyl?
+w:jajeczko
+w:gąsienica
+w:motyl
+w:deszcz
+w:parasol
+w:śnieg
+w:okulary
+w:kość
+w:mleko
+w:klocki
+w:stopa
+w:buty
+w:dłoń
+w:zupa
+w:ryba
+w:ołówek
+w:kartka
+w:szczoteczka
+w:ząb
+w:piłka
+w:dzień
+w:zabawa
+w:noc
+w:spać
+w:plecak
+w:ptak
+w:niebo
+w:woda
+w:las
+w:maluszek
+w:butelka
+w:dziecko
+w:kubek
+w:zegar
+w:klucz
+w:łyżka
+w:kapelusz
+Pierwsze 20 liter
+Podobne litery (b, d, p, g, m, n, l, ł…)
+WIELKIE litery
+małe litery
+Wielka i mała (Aa)
+Jedzenie i picie
+Zabawa
+Dom
+Ciało
+Zwierzęta
+Ubrania
+Ja i ludzie
+Prosta droga
+Kropla deszczu
+Rakieta w górę
+Tęcza
+Łódka na fali
+Górki
+Słoneczko
+Okienko – krzyżyk
+1 jabłko
+2 kotki
+3 gwiazdki
+4 motyle
+5 piłek
+0 – puste gniazdko
+6 truskawek
+7 rybek
+8 kwiatków
+9 klocków
+Onomatopeje
+Sylaby otwarte
+Słowa
+Proste zdania
+Wiatrak i balon
+Skacząca żabka
+Obudź zwierzątko
+Samolot (wysokość głosu)
+Wąż i pszczoła
+Dmuchawiec
+Cicha myszka i śpiący kotek
+Papuga Echo
+Pociąg na światłach
+Zaparowane okno
+Dzięcioł i bębenek
+Zjeżdżalnia na tęczy
+Mów długie „aaaa”, „uuuu” albo dmuchaj. Wiatrak kręci się, a balon leci do chmurki.
+Długość fonacji i wydechu, panowanie nad oddechem.
+Zacznij od krótkiego celu (2–3 s) i wydłużaj co kilka dni. Balon opada bardzo powoli, więc przerwa na oddech niczego nie psuje.
+Każdy krótki dźwięk („pa”, „bum”, klaśnięcie) to jeden skok żabki.
+Sylaby, rytm, inicjowanie krótkich wypowiedzi.
+Pokaż najpierw sam: „pa… pa… pa”. Wyraźne przerwy między sylabami pomagają liczyć skoki.
+Każdy dźwięk powoli budzi misia. Nawet krótkie „a” coś zmienia.
+Pierwsze wokalizacje, przyczyna i skutek („mój głos coś robi”).
+Dla dzieci, które dopiero zaczynają. Cieszcie się każdym dźwiękiem.
+Wyższe „uuuu” podnosi samolot, niższe obniża. Zbieraj gwiazdki.
+Kontrola wysokości głosu (intonacja).
+Ustaw zakres głosu dziecka w panelu opiekuna (test mikrofonu pokazuje F0). Za szeroki zakres = samolot stoi w miejscu.
+Syczące „sss” prowadzi węża do jabłka, dźwięczne „zzz” albo „bzz” prowadzi pszczołę.
+Różnicowanie głosek bezdźwięcznych i dźwięcznych (s–z, sz–ż).
+Połóż dłoń dziecka na swojej szyi: przy „zzz” czuć drgania, przy „sss” nie.
+Dmuchaj cicho, bez głosu: „fffuuu”. Nasionka odlatują tylko przy czystym wydechu.
+Ukierunkowany, cichy wydech; oddzielenie oddechu od głosu.
+Krzyk i „aaa” nic nie robią, ale nie są błędem. Pokaż dmuchanie na dłoń.
+Mów spokojnie, w zielonej strefie paska z boku. Myszka idzie po ser. Za głośno: kotek otwiera jedno oko i ziewa, myszka chwilę czeka.
+Siła głosu, „złoty środek” między szeptem a krzykiem; higiena głosu.
+Zieloną strefę ustawisz w panelu opiekuna (dolna i górna granica). Dla dzieci, które mówią za cicho, obniż dolną granicę; dla tych, które krzyczą, obniż górną.
+Gdy papuga ma świecącą ramkę, powiedz coś („aaa”, „mama”, „brum”) i zrób krótką pauzę. Papuga powtórzy to swoim śmiesznym głosem.
+Naprzemienność: ja mówię, robię przerwę, słucham. Radość z własnego głosu.
+Nagranie istnieje tylko w pamięci przez kilka sekund i nie jest zapisywane na dysk. Słuchawki ograniczą echo z głośników.
+Zielone światło: „czu-czu” albo „uuu” napędza pociąg. Czerwone na stacji: chwila ciszy, żeby zwierzątko wsiadło. Mówienie na czerwonym nie jest błędem, zwierzątko po prostu czeka.
+Start i stop mowy na sygnał wzrokowy, hamowanie, planowanie początku wypowiedzi.
+Przy nadpobudliwości zacznij od krótkiej ciszy (1,5 s). Długość ciszy ustawisz w panelu opiekuna.
+Mów albo dmuchaj, a mgła na szybie znika. Na końcu lektor nazywa obrazek.
+Motywacja do fonacji i utrwalanie słów z bieżącego poziomu dziecka.
+Obrazki pochodzą z kart dziecka (także jego zdjęcia). Nagrany głos opiekuna jest użyty, gdy jest dostępny. Powtórzcie razem nazwę.
+Posłuchaj dzięcioła: ● to krótkie „pa”, ━ to długie „baaa”. Potem powtórz ten sam rytm.
+Pamięć słuchowa, sekwencje, różnicowanie długości sylab.
+Krótki dźwięk to mniej niż 0,35 s, długi to ponad 0,45 s. Rób wyraźne przerwy. Po trzech próbach gra sama zmienia rytm, bez porażki.
+Jedź kropelką po tęczy: głos płynnie w górę „uuuUUU” albo w dół „UUUuuu”, w jednym oddechu.
+Melodia mowy (prozodia), przełamywanie monotonnej, „robotycznej” mowy.
+Pokaż ruch ręką z dołu do góry. Jeśli trudno, zmniejsz wymagany skok tonu w panelu opiekuna.
+Patrz na koło: gdy rośnie, zrób spokojny wdech nosem. Gdy maleje, długi, cichy wydech – ustami „fffff” albo nosem, tak jak ustawił dorosły. Po kilku spokojnych oddechach zwierzątko zaśnie.
+Spokojny oddech z wydłużonym wydechem, wyciszenie, skupienie na własnym ciele.
+Oddychajcie razem, ręka dziecka na brzuchu. Oddech ma być spokojny, NIE głęboki i nie szybki. Jeśli dziecku kręci się w głowie, przerwijcie. Dziecko z padaczką: tylko po zgodzie lekarza. Zacznijcie od wydechu ustami (łatwiej go usłyszeć), potem przejdźcie na wydech nosem – to nawyk na co dzień. Mikrofon: ok. 20–30 cm od buzi (przy oddechu nosem 15–20 cm od nosa). Tempo i sposób oddychania ustawisz w panelu opiekuna.
+Patrz na koło. Gdy rośnie – spokojny wdech. Gdy maleje – długi, cichy wydech. Oddychacie razem, tak długo, jak chce dziecko.
+Wyciszenie, wspólny rytm oddechu, powrót do spokoju po silnych wrażeniach.
+Ta gra NIE używa mikrofonu i nie ocenia oddechu – liczy się tylko wspólny, spokojny rytm. Dlatego jest dostępna zawsze, także gdy gry głosowe są zablokowane zaleceniem lekarza. Oddech ma być cichy i łagodny, bez nabierania powietrza i bez wstrzymywania. Jeśli dziecku kręci się w głowie – przerwijcie.
+Patrz na jedną rzecz, aż zniknie. Możesz dotknąć ekranu, żeby zobaczyć następną.
+Uziemianie, powolne oddechy, powrót do uwagi po przebudzeniu lub po przebodźcowaniu.
+Ta gra NIE używa mikrofonu. Dotknięcie nigdy nie jest błędem – po prostu pojawia się następna rzecz. Bez punktów, bez dźwięku błędu i bez pochwał. Dobra na poranek, po drzemce i po wieczornym wyciszeniu.
+Maluch: wdech 2 s, wydech 3 s (12 oddechów/min)
+Przedszkolak: wdech 2 s, wydech 4 s (10 oddechów/min)
+Szkolny: wdech 3 s, wydech 5 s (7–8 oddechów/min)
+Starsze dziecko: wdech 4 s, wydech 6 s (6 oddechów/min)
+Wdech nosem, wydech ustami (na początek – łatwiej usłyszeć)
+Wdech i wydech nosem (codzienny nawyk; mikrofon bliżej nosa, ok. 15–20 cm)
+Miś
+Piesek
+Kotek
+Zajączek
+Jeżyk
+Sówka
+Lisek
+Owieczka
+Panda
+Kaczuszka
+Ile lat ma dziecko?
+mniej niż 3
+10 i więcej
+Gdzie dziecko spędza dzień?
+w domu
+przedszkole lub szkoła zwykła
+przedszkole lub szkoła integracyjna
+placówka specjalna
+Czy dziecko ma padaczkę albo miało napady?
+nie
+kiedyś, teraz nie
+tak, napady opanowane lekami
+tak, napady się zdarzają
+O ćwiczeniach głosowych i oddechowych przy padaczce decyduje neurolog.
+Czy migające światło, jasny ekran lub szybki obraz męczą dziecko?
+nie wiem
+tak
+Rozpoznania lub podejrzenia (zaznacz wszystkie pasujące):
+autyzm / spektrum
+ADHD, nadpobudliwość
+opóźniony rozwój mowy, alalia, afazja
+niedosłuch
+wada wzroku
+niepełnosprawność intelektualna
+opóźnienie środowiskowe
+brak rozpoznania
+Jak często dziecko jest przebodźcowane (płacz, ucieczka, pobudzenie, zatykanie uszu)?
+rzadko
+czasem
+często
+Jak dziecko reaguje na głośne dźwięki?
+spokojnie
+trochę je drażnią
+bardzo źle
+Jak dziecko widzi?
+dobrze
+nosi okulary
+słabo, mimo okularów
+Ile czasu dziennie dziecko spędza przy telewizorze, tablecie lub telefonie?
+wcale
+do 30 minut
+30–60 minut
+1–2 godziny
+ponad 2 godziny
+Jakie bajki ogląda najczęściej?
+nie ogląda
+spokojne (np. Miś Uszatek, Reksio, Krecik)
+różne
+szybkie, głośne, kolorowe
+Jak dziecko mówi teraz?
+nie mówi
+pojedyncze słowa
+krótkie zwroty
+zdania
+Jak dziecko rozumie mowę?
+proste polecenia
+słabo
+Jak długo dziecko skupia się na jednym zajęciu?
+do 2 minut
+2–5 minut
+5–10 minut
+ponad 10 minut
+Jakie jest dziecko na co dzień?
+łatwo się pobudza, jest bardzo ruchliwe
+zrównoważone
+bardzo spokojne, wycofane, szybko się nudzi
+Od tego zależy tempo ćwiczeń: dziecku pobudzonemu dajemy więcej czasu, spokojne trochę ożywiamy.
+Obecne terapie (zaznacz wszystkie):
+logopeda
+integracja sensoryczna
+psycholog / pedagog
+neurolog
+EEG biofeedback
+trening słuchowy (np. Tomatis)
+brak
+Nad czym chcecie pracować (zaznacz wszystkie)?
+porozumiewanie się (obrazki, tablica)
+mowa i wymowa
+rozumienie mowy
+oddech
+litery i czytanie
+pisanie po śladzie i motoryka ręki
+liczby i matematyka (metody ze świata)
+zegar, pory dnia i zabawa w sklepik
+szeregi, kategorie i logika
+historyjki społeczne i emocje
+wyciszenie i spokój
+Ile minut ma trwać jedna sesja? (ustala rodzic z terapeutą)
+jeszcze nie ustaliliśmy
+Aplikacja nie wybiera długości sesji sam.
+Gdy wokół jest za głośno
+Czasem w pokoju albo na dworze robi się bardzo głośno.
+Mogę wtedy zakryć uszy dłońmi albo poprosić o słuchawki.
+Mówię lub pokazuję dorosłemu: „Za głośno, chcę przerwę”. Dorosły mi pomoże.
+Co mogę zrobić, gdy jest za głośno?
+Poprosić o przerwę lub słuchawki
+Zjeść gorącą zupę
+Mycie zębów krok po kroku
+Rano i wieczorem idę do łazienki umyć zęby.
+Nakładam małą kropelkę pasty i delikatnie szczotkuję zęby z każdej strony.
+Płuczę buzię wodą i wypluwam wodę do umywalki.
+Moje zęby są czyste i zdrowe!
+Czym myjemy zęby?
+Szczoteczką i pastą
+Kredkami
+Piłką
+Gdy zmienia się plan dnia
+Lubię wiedzieć, co będziemy dzisiaj robić.
+Czasem plan się zmienia – na przykład pada deszcz i nie idziemy na plac zabaw.
+Mogę poczuć złość albo smutek. Robię wtedy spokojny, długi wydech.
+Razem z dorosłym wybieramy inną fajną rzecz w domu. Zmiana jest bezpieczna.
+Co pomaga, gdy plan dnia się zmienia?
+Spokojny wydech i nowy plan z dorosłym
+Wyjście na deszcz bez butów
+Schowanie zegara
+Czekam na swoją kolej
+Gdy bawimy się razem w grę albo na zjeżdżalni, bawimy się po kolei.
+Najpierw jedzie inne dziecko, a ja spokojnie czekam na swoją kolej.
+Gdy tamto dziecko skończy, teraz jest moja kolej!
+Dzięki czekaniu na kolej wszystkim dobrze się razem bawi.
+Co robię, gdy inne dziecko ma teraz swój ruch w grze?
+Spokojnie czekam na swoją kolej
+Idę spać w kurtce
+Myję okna
+Idziemy do fryzjera
+Włosy rosną każdego dnia. Czasem idziemy do fryzjera, żeby je skrócić.
+Siadam na dużym fotelu i dostaję pelerynkę, żeby włosy nie wpadały za koszulkę.
+Nożyczki robią ciche „ciach, ciach”. Strzyżenie włosów nie boli.
+Jeśli potrzebuję chwili przerwy, mogę powiedzieć lub pokazać „Przerwa”.
+Na koniec patrzę w lustro – mam wygodną, nową fryzurę!
+Czy obcinanie włosów boli?
+Nie boli – mogę też poprosić o przerwę
+Trzeba biegać po salonie
+Wizyta u lekarza
+Idę z rodzicem do lekarza. Rodzic jest cały czas blisko mnie.
+W poczekalni chwilę czekamy, aż lekarz zaprosi nas do gabinetu.
+Lekarz przykłada słuchawkę do pleców i brzucha, żeby posłuchać, jak oddycham.
+Otwieram szeroko buzię i mówię „aaa”, a lekarz świeci małą latarką.
+Po badaniu mówimy „Do widzenia” i wracamy razem do domu.
+Kto jest ze mną w gabinecie u lekarza?
+Rodzic lub opiekun
+Strażak z wozem
+Słoń z zoo
+Zakupy z rodzicem w sklepie
+Wchodzimy z rodzicem do sklepu i bierzemy koszyk.
+Wkładamy do koszyka tylko te rzeczy, które są na naszej liście zakupów.
+Idę spokojnie obok rodzica. W sklepie jest dużo półek i ludzi.
+Przy kasie czekamy w kolejce, płacimy za zakupy i pakujemy je do torby.
+Wracamy do domu i rozpakowujemy zakupy.
+Co robimy z zakupami przy kasie?
+Czekamy w kolejce i płacimy
+Gramy w piłkę między półkami
+Zdejmujemy buty
+Pierwsze słowa
+Codzienne potrzeby
+Mój świat
+Działania i uczucia
+Opisywanie świata
+Chcę / potrzebuję
+Uczucia
+Dźwięki
+Czynności
+Miejsca
+Kolory i cechy
+Pytania i czas
+w:ja
+w:mama
+w:tata
+w:chcę
+w:tak
+w:nie
+w:jeszcze
+w:koniec
+w:pomóż
+w:pić
+w:jeść
+w:bawić się
+w:bajka
+w:wesoły
+w:smutny
+w:zły
+w:boję się
+w:muu
+w:hau hau
+w:miau
+w:kwa kwa
+w:brum brum
+w:bęc
+w:am am
+w:pi pi
+w:be be
+w:kukuryku
+w:ihaha
+w:tu tu
+w:bum
+w:szszsz
+w:aaa
+w:ooo
+w:babcia
+w:dziadek
+w:pan
+w:nie chcę
+w:przerwa
+w:toaleta
+w:boli
+w:daj
+w:jeszcze raz
+w:stop
+w:patrz
+w:gotowe
+w:na ręce
+w:czekaj
+w:chodź
+w:nie wiem
+w:sok
+w:ciastko
+w:kanapka
+w:ser
+w:makaron
+w:ziemniaki
+w:marchewka
+w:herbata
+w:jogurt
+w:cukierek
+w:lody
+w:pomidor
+w:ogórek
+w:winogrona
+w:kurczak
+w:parówka
+w:ryż
+w:naleśnik
+w:kakao
+w:płatki
+w:kąpiel
+w:ubrać się
+w:umyć ręce
+w:szczotka do zębów
+w:nocnik
+w:ręka
+w:noga
+w:głowa
+w:oko
+w:ucho
+w:nos
+w:buzia
+w:brzuch
+w:włosy
+w:zmęczony
+w:głodny
+w:chce mi się pić
+w:spokojny
+w:zaskoczony
+w:fuj
+w:kocham
+w:płaczę
+w:śmieję się
+w:chory
+w:śpiący
+w:arbuz
+w:pizza
+w:frytki
+w:pierogi
+w:brokuł
+w:ciasto
+w:czekolada
+w:popcorn
+w:śniadanie
+w:obiad
+w:kolacja
+w:chrum chrum
+w:plum
+w:ding dong
+w:tik tak
+w:kum kum
+w:ćwir ćwir
+w:bzzz
+w:hu hu
+w:wrrr
+w:klap klap
+w:ups
+w:mniam
+w:ała
+w:hop
+w:e-o e-o
+w:puk puk
+w:brrr
+w:ha ha
+w:a psik
+w:plusk
+w:ty
+w:pani
+w:przyjaciel
+w:policjant
+w:strażak
+w:sprzedawca
+w:kucharz
+w:listonosz
+w:kolega
+w:brat
+w:siostra
+w:dzidziuś
+w:ciocia
+w:wujek
+w:lekarz
+w:my
+w:świnka
+w:kaczka
+w:owca
+w:miś
+w:królik
+w:lew
+w:książka
+w:na dwór
+w:huśtawka
+w:muzyka
+w:lalka
+w:balon
+w:bańki
+w:puzzle
+w:piasek
+w:kredki
+w:dinozaur
+w:robot
+w:bębenek
+w:kostka do gry
+w:latawiec
+w:rakieta
+w:trampolina
+w:chowanego
+w:berek
+w:zjeżdżalnia
+w:koło ratunkowe
+w:gitara
+w:tablet
+w:telewizor
+w:lampa
+w:talerz
+w:zabawki
+w:mydło
+w:ręcznik
+w:grzebień
+w:widelec
+w:szklanka
+w:komputer
+w:schody
+w:kosz
+w:nożyczki
+w:lodówka
+w:pralka
+w:telefon
+w:kwiatek
+w:koszulka
+w:sukienka
+w:szalik
+w:piżama
+w:kalosze
+w:przedszkole
+w:sklep
+w:park
+w:plac zabaw
+w:samochód
+w:babcia w domu
+w:basen
+w:łazienka
+w:kuchnia
+w:pokój
+w:iść
+w:biegać
+w:skakać
+w:siedzieć
+w:myć
+w:rysować
+w:czytać
+w:śpiewać
+w:tańczyć
+w:budować
+w:dać
+w:otworzyć
+w:zamknąć
+w:patrzeć
+w:słuchać
+w:czekać
+w:przytulić
+w:pomagać
+w:gotować
+w:pływać
+w:rzucać
+w:łapać
+w:pchać
+w:wycierać
+w:malować
+w:grać
+w:sprzątać
+w:ubierać
+w:lubię
+w:nie lubię
+w:głośno
+w:cicho
+w:zimno
+w:gorąco
+w:wstyd mi
+w:dumny
+w:nudzi mi się
+w:szczęśliwy
+w:zachwycony
+w:wściekły
+w:przestraszony
+w:zdziwiony
+w:obrzydzenie
+w:martwię się
+w:zdenerwowany
+w:podekscytowany
+w:rozczarowany
+w:samotny
+w:tęsknię
+w:zazdrosny
+w:obrażony
+w:zawstydzony
+w:ulga
+w:ciekawy
+w:odważny
+w:bezpieczny
+w:zakłopotany
+w:mam dość
+w:chcę się przytulić
+w:wdzięczny
+w:mogę?
+w:proszę
+w:dziękuję
+w:przepraszam
+w:cześć
+w:pa pa
+w:moja kolej
+w:twoja kolej
+w:zmień
+w:nie rozumiem
+w:powtórz
+w:zrób to
+w:on
+w:ona
+w:oni
+w:mój
+w:twój
+w:wszyscy
+w:czerwony
+w:niebieski
+w:zielony
+w:żółty
+w:pomarańczowy
+w:fioletowy
+w:czarny
+w:biały
+w:duży
+w:mały
+w:ciepły
+w:zimny
+w:mokry
+w:czysty
+w:brudny
+w:szybko
+w:wolno
+w:nowy
+w:ładny
+w:pyszny
+w:co?
+w:gdzie?
+w:kto?
+w:dlaczego?
+w:kiedy?
+w:ile?
+w:teraz
+w:potem
+w:dzisiaj
+w:jutro
+w:rano
+w:wieczór
+w:jeden
+w:dwa
+w:trzy
+w:dużo
+w:mało
+w:wszystko
+w:trochę
+w:bardzo
+w:czuję się
+w:jak się czujesz?
+w:już mi lepiej
+w:potrzebuję ciszy
+w:na górze
+w:na dole
+w:w środku
+w:obok
+w:tutaj
+w:tam

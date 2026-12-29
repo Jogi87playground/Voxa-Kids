@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User, Parent &amp; Therapist Guide · Aquarius Codex Voxa Kids v1.0.1</title>
+  <style>
+:root {
+  --bg: #FFF9F0;
+  --card: #FFFFFF;
+  --text: #2C241B;
+  --muted: #6B5E4F;
+  --accent: #E87D24;
+  --accent-soft: #FDE8CF;
+  --border: #E8D8C3;
+  --ok-bg: #EAF7EE;
+  --ok-border: #63B37A;
+  --warn-bg: #FFF4DC;
+  --warn-border: #E3A93B;
+  --calm-bg: #EEF2F0;
+  --calm-border: #7E9487;
+  --code-bg: #F4ECE1;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181A1B;
+    --card: #222527;
+    --text: #ECE7E0;
+    --muted: #B5ADA2;
+    --accent: #F29544;
+    --accent-soft: #3A2A1B;
+    --border: #383D40;
+    --ok-bg: #1D2E22;
+    --ok-border: #4C9460;
+    --warn-bg: #312817;
+    --warn-border: #C4902F;
+    --calm-bg: #202724;
+    --calm-border: #6A8073;
+    --code-bg: #2C3033;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+}
+.topbar {
+  background: var(--card);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand { font-weight: 700; font-size: 18px; }
+.brand small { color: var(--muted); font-weight: 500; font-size: 13px; margin-right: 6px; }
+.lang-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.lang-nav a {
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.lang-nav a.active, .lang-nav a:hover {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 22px 56px;
+}
+.hero {
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 24px;
+}
+.hero h1 { margin: 0 0 10px; font-size: 30px; line-height: 1.25; }
+.hero p.lead { margin: 0; font-size: 18px; color: var(--muted); }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.badge {
+  background: var(--accent-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.toc {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 24px;
+  margin-bottom: 26px;
+}
+.toc h2 { margin-top: 0; font-size: 19px; }
+.toc ol {
+  margin: 0;
+  padding-left: 20px;
+  columns: 2;
+  column-gap: 32px;
+}
+@media (max-width: 720px) { .toc ol { columns: 1; } }
+.toc a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.toc a:hover { text-decoration: underline; }
+section.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 28px;
+  margin-bottom: 22px;
+}
+section.card h2 {
+  margin-top: 0;
+  color: var(--accent);
+  border-bottom: 2px solid var(--accent-soft);
+  padding-bottom: 8px;
+  font-size: 23px;
+}
+section.card h3 { margin-top: 20px; margin-bottom: 8px; font-size: 18px; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 15px;
+}
+th, td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: var(--accent-soft); font-weight: 700; }
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+.scenario {
+  border: 2px solid var(--border);
+  border-left: 7px solid var(--accent);
+  border-radius: 14px;
+  padding: 18px 22px;
+  background: var(--bg);
+}
+.scenario.calm { border-left-color: var(--calm-border); background: var(--calm-bg); }
+.scenario h3 { margin-top: 0; font-size: 19px; }
+.callout {
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 14px 0;
+  border-left: 5px solid var(--accent);
+  background: var(--accent-soft);
+}
+.callout.ok { background: var(--ok-bg); border-left-color: var(--ok-border); }
+.callout.warn { background: var(--warn-bg); border-left-color: var(--warn-border); }
+code, pre {
+  font-family: Consolas, "Courier New", monospace;
+  background: var(--code-bg);
+  border-radius: 6px;
+}
+code { padding: 2px 6px; font-size: 14px; }
+pre { padding: 12px 16px; overflow-x: auto; font-size: 14px; }
+.lang-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  margin: 22px 0;
+}
+.lang-card {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+  transition: border-color 0.15s ease;
+}
+.lang-card:hover { border-color: var(--accent); }
+.lang-card .flag { font-size: 38px; display: block; margin-bottom: 8px; }
+.lang-card .title { font-size: 21px; font-weight: 700; display: block; }
+.lang-card .sub { color: var(--muted); font-size: 14px; margin-top: 6px; display: block; }
+footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 14px;
+}
+footer a { color: var(--accent); }
+@media print {
+  .topbar { position: static; }
+  body { background: #FFFFFF; color: #000000; font-size: 11pt; }
+  section.card, .hero, .scenario { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><small>Aquarius Codex</small>Voxa Kids <small>v1.0.1</small></div>
+    <nav class="lang-nav" aria-label="Language selection"><a href='index.html' class=''>🌐 Start</a><a href='poradnik_pl.html' class=''>🇵🇱 Polski</a><a href='guide_en.html' class='active'>🇬🇧 English</a><a href='rukovodstvo_ru.html' class=''>🇷🇺 Русский</a><a href='zhinan_zh.html' class=''>🇨🇳 中文</a></nav>
+  </header>
+  <main class="wrap">
+
+    <div class="hero">
+      <h1>User, Parent &amp; Therapist Guide · Voxa Kids</h1>
+      <p class="lead">Step-by-step handbook and 8 real-world therapy &amp; home learning scenarios — from first AAC symbols to world mathematics, social stories and Switch Access.</p>
+      <div class="badges">
+        <span class="badge">100% Offline &amp; GDPR Privacy</span>
+        <span class="badge">Errorless Learning (zero error sounds)</span>
+        <span class="badge">5 Therapeutic Profiles</span>
+        <span class="badge">Tiny Steps to Big Steps (Levels 1–5)</span>
+        <span class="badge">WCAG 2.3.1 Flash-Safe</span>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Clinical Disclaimer:</strong> Voxa Kids supports everyday communication and home practice between therapy sessions. It does not replace medical diagnosis or professional speech and language therapy.
+    </div>
+
+    <nav class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#start">First Launch, Modular Languages &amp; Caregiver PIN</a></li>
+        <li><a href="#modes">Installed Mode, Portable USB Mode &amp; Demo Mode</a></li>
+        <li><a href="#profiles">5 Therapeutic Profiles &amp; Child Intake Interview</a></li>
+        <li><a href="#modules">Complete Reference of All 13 Modules</a></li>
+        <li><a href="#scenarios">8 Practical Real-World Scenarios</a></li>
+        <li><a href="#shortcuts">Keyboard Shortcuts, CLI Flags &amp; Troubleshooting</a></li>
+        <li><a href="#community">Community, Support &amp; Licensing</a></li>
+      </ol>
+    </nav>
+
+    <section class="card" id="start">
+      <h2>1. First Launch, Modular Languages &amp; Caregiver PIN</h2>
+      <ol>
+        <li><strong>Language Welcome Screen:</strong> On first start, choose between <strong>Polski (PL)</strong>, <strong>English (EN)</strong>, <strong>Русский (RU)</strong> and <strong>中文 (ZH)</strong>.
+          <ul>
+            <li>The entire interface, exercises, social stories and built-in ~420 AAC cards switch to your chosen language immediately.</li>
+            <li>To keep the main installer lightweight, neural offline Piper voices for <strong>EN / RU / ZH</strong> (~63 MB each, e.g. <code>en_US-ljspeech-medium</code>) are downloaded on demand with one click, installed offline from a <code>.zip</code> pack in <em>Settings</em>, or skipped (using Windows SAPI system voices immediately).</li>
+          </ul>
+        </li>
+        <li><strong>Default Caregiver PIN is <code>1234</code>:</strong> Protects the Caregiver Panel and prevents accidental exit from full-screen Child Mode. Go to <strong>Settings → Security</strong> to set your own PIN and generate a <strong>One-Time PIN Recovery Code</strong> (<code>VOXA-XXXX-XXXX</code>).</li>
+        <li><strong>Add a Child Profile:</strong> Click <strong>+ Add child</strong> and complete the 17-question <em>“Get to know the child”</em> intake interview. Voxa Kids recommends safe sensory settings, pacing and tile counts automatically, explaining every suggestion.</li>
+      </ol>
+    </section>
+
+    <section class="card" id="modes">
+      <h2>2. Installed Mode, Portable USB Mode &amp; Demo Mode</h2>
+      <table>
+        <thead>
+          <tr><th>Mode</th><th>How to run</th><th>Where child data is stored</th><th>Best for</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Standard Installation</strong></td>
+            <td>Run <code>Aquarius_Codex_Voxa_Kids_v.…_Setup.exe</code> and launch from Desktop / Start Menu</td>
+            <td><code>%LOCALAPPDATA%\VoxaKids</code> (updates &amp; reinstalls never erase photos, recordings or progress)</td>
+            <td>Families at home on a laptop or Windows touch tablet</td>
+          </tr>
+          <tr>
+            <td><strong>Portable (USB stick)</strong></td>
+            <td>Unpack <code>portable.zip</code> (contains <code>portable.txt</code> next to <code>VoxaKids.exe</code>) or pass <code>--portable</code></td>
+            <td><code>data\</code> folder right next to <code>VoxaKids.exe</code> on the USB drive</td>
+            <td>Carrying the child's AAC board between home, grandparents and school</td>
+          </tr>
+          <tr>
+            <td><strong>Consultant DEMO</strong></td>
+            <td>Run <code>VoxaKids_Demo.bat</code> or <code>VoxaKids.exe --demo</code></td>
+            <td>Isolated <code>demo\</code> database pre-populated with 3 sample profiles and 14 days of history</td>
+            <td>Clinicians, workshops and presentations (never touches real family data)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="profiles">
+      <h2>3. Five Therapeutic Profiles</h2>
+      <table>
+        <thead>
+          <tr><th>Profile</th><th>Visual &amp; Grid Setup</th><th>Audio, Pacing &amp; Safety</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Autism Spectrum (ASD)</strong></td><td>Low-Stimulation muted palette, 6 tiles, pinned Core Vocabulary bar, fixed session ritual</td><td>No animations or loud cheers — maximum predictability</td></tr>
+          <tr><td><strong>Developmental Aphasia</strong></td><td>High contrast, 6 tiles, Fitzgerald Key part-of-speech colour coding</td><td>Slower speech rate (85%) and clear pauses</td></tr>
+          <tr><td><strong>Environmental Delay</strong></td><td>Warm colours, 8 tiles, prioritises recorded parent voice</td><td>Encouraging spoken praise and gentle rewards</td></tr>
+          <tr><td><strong>Calm / Neuro</strong></td><td>Greyscale palette, screen dimming, <strong>1 large tile</strong> per screen</td><td>Voice &amp; breath mic games locked until neurologist approval; 0 animations</td></tr>
+          <tr><td><strong>General / Enrichment</strong></td><td>Full colour palette, 12 tiles, all school &amp; logic exercises active</td><td>Standard pacing and spoken praise</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="modules">
+      <h2>4. Complete Reference of All 13 Modules</h2>
+      <table>
+        <thead>
+          <tr><th>Module</th><th>Capabilities &amp; “Tiny Steps to Big Steps” Progression</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>💬 AAC Communication Board</strong></td><td>~420 vocabulary cards across 5 levels &amp; 14 categories, 38 built-in offline SVG symbols, real home photos and recorded family voices. Pinned 6-word <em>Core Vocabulary</em> bar for Motor Planning + multi-word sentence strip.</td></tr>
+          <tr><td><strong>🔤 Syllable Path</strong></td><td>26 structured lessons across 5 stages (vowels with mouth-posture diagrams → sound words → open syllables → words → short sentences) + custom lesson creator.</td></tr>
+          <tr><td><strong>📖 Letters &amp; Reading (12 modes)</strong></td><td>Meet the letter, Find the letter, Uppercase &amp; lowercase match, First letter, What starts with…?, Last letter, Missing letter, Alphabet train order, Vowel or consonant, Build word from syllables, Sight-word reading, Sentence building (adapted for EN, PL, RU, and word/sentence reading in ZH).</td></tr>
+          <tr><td><strong>🧮 Maths &amp; 9 World Methods</strong></td><td>5 difficulty levels &amp; 10 modes (counting, comparing <code>&gt; = &lt;</code>, making 10, <code>+</code>, <code>−</code>, <code>×</code>, <code>÷</code>, interactive <strong>Soroban Studio</strong>, maths stories, World Tour). Visual step-by-step demonstrations from 9 cultures: <strong>Singapore</strong> (Ten-Frame &amp; CPA bar model), <strong>Japan</strong> (Soroban abacus), <strong>Korea</strong> (Chisanbop finger counting 0–99), <strong>Maya</strong> (dots, bars of 5 &amp; shell zero), <strong>Austria</strong> (shopkeeper counting-up subtraction), <strong>Japanese crossing lines</strong>, <strong>Gelosia lattice</strong>, <strong>Ancient Egypt</strong> (doubling) and <strong>Dutch/Singapore</strong> chunk division.</td></tr>
+          <tr><td><strong>✍️ Letter &amp; Digit Tracing</strong></td><td>5 graphomotor levels with touch or mouse: L1 wide pre-writing paths → L2 digits 0–9 → L3 simple uppercase → L4 full alphabet → L5 syllables &amp; words. Leaving the line never triggers an error; includes 1-tap stroke assist.</td></tr>
+          <tr><td><strong>🕒 Clock &amp; Shop Game</strong></td><td>5 life-skills levels: parts of the day, reading analogue clocks, interactive clock-hand setting, counting coins &amp; banknotes, paying exact prices on the counter, and calculating shopkeeper change.</td></tr>
+          <tr><td><strong>🧠 Patterns &amp; Logic</strong></td><td>Left-hemisphere left-to-right sequencing (5 levels): ABAB/AABB/ABC rhythms, <em>Odd one out</em> categorisation, 3-step temporal &amp; size ordering, functional analogies, and 2×2 / 3×3 <strong>Picture Sudoku</strong>.</td></tr>
+          <tr><td><strong>🎤 Voice Biofeedback &amp; Breath</strong></td><td>12 microphone-controlled games (phonation length, syllable rhythm, F0 pitch modulation, <code>sss</code> vs <code>zzz</code>, volume control, RAM-only Echo Parrot) + <strong>🌙 Put the Pet to Sleep</strong> nasal/oral breathing game + 4 mic-free calming exercises.</td></tr>
+          <tr><td><strong>👂 Speech Comprehension</strong></td><td><em>“Show me where is…”</em> receptive vocabulary practice with gentle hints after 2 misses + <em>Minimal Pairs</em> phonemic contrast training.</td></tr>
+          <tr><td><strong>📚 Social Stories (Offline)</strong></td><td>7 built-in graded stories (too loud, brushing teeth, schedule change, waiting for my turn, hairdresser, doctor visit, shopping) with optional comprehension check + custom story builder with family photos &amp; voice.</td></tr>
+          <tr><td><strong>📋 Daily Schedule / First–Then</strong></td><td>2-step <em>First–Then</em> board or 2–6 step visual schedule with a silent disappearing colour bar timer and direct activity launch.</td></tr>
+          <tr><td><strong>🏥 Clinic ↔ Home &amp; A4 Printouts</strong></td><td>Privacy-safe <code>.voxa</code> homework packages, 1-click hard-words review pack, pseudonymised PDF/CSV progress reports (<code>ID-001</code>), printable AAC cards, and <strong>300 DPI A4 Printable Worksheets</strong> (tracing, digits, world maths, clocks &amp; logic).</td></tr>
+          <tr><td><strong>🔘 1-Button Switch Access</strong></td><td>Automatic tile scanning (2.8 s / 1.8 s / 1.1 s, WCAG-safe &lt; 1 Hz) triggered by <code>Space</code> or <code>Enter</code> (USB/Bluetooth therapy switch), safely skipping PIN exit and STOP buttons.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="scenarios">
+      <h2>5. Eight Practical Real-World Scenarios</h2>
+      <div class="scenario-grid">
+
+        <div class="scenario">
+          <h3>Scenario 1: First AAC Words at Home — Non-Speaking Toddler or Beginner</h3>
+          <p><strong>Goal:</strong> Help a young child discover that touching a picture communicates a real need immediately.</p>
+          <ol>
+            <li>In <em>Child &amp; Profile</em>, select <strong>Level 1 (First words)</strong> and set screen density to <strong>2 or 4 tiles</strong>.</li>
+            <li>In <em>AAC Cards</em>, attach real photos of the child's favourite cup, snack and parents, and record a warm family voice on those tiles.</li>
+            <li>Create a dedicated <strong>Desktop shortcut for this child</strong> so launching opens their AAC board directly in full screen.</li>
+            <li><strong>Model without pressure (Aided Language Stimulation):</strong> Touch <code>I want</code> + <code>water</code> yourself as you hand over the drink. Never force the child's hand; celebrate every intentional tap by fulfilling the request right away.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenario 2: Autism Spectrum (ASD) — Predictability, Routines &amp; Preparing for Change</h3>
+          <p><strong>Goal:</strong> Reduce anxiety around transitions, new places (doctor, hairdresser) and mistakes during tasks.</p>
+          <ol>
+            <li>Enable the <strong>Session Ritual</strong> so every session begins and ends with the exact same calm greeting and “what comes after” message.</li>
+            <li>Build a <strong>First–Then</strong> visual plan (e.g. <em>First: Patterns &amp; Logic ➜ Then: Toy trains</em>) with a silent visual bar timer (no ticking, no alarm).</li>
+            <li>Before a haircut or check-up, read the matching <strong>Social Story</strong> together (or duplicate it to insert photos of your actual clinic).</li>
+            <li>Show the child the <strong>🔁 Start Over</strong> button: if they make a slip, they can restart the round cleanly on their own — aborted attempts never lower accuracy in reports.</li>
+          </ol>
+        </div>
+
+        <div class="scenario calm">
+          <h3>Scenario 3: Epilepsy, Photosensitivity or Sensory Overload (“Calm / Neuro” Profile)</h3>
+          <p><strong>Goal:</strong> Provide ultra-safe communication and regulation with zero visual or respiratory triggers.</p>
+          <ol>
+            <li>Select <strong>Calm / Neuro</strong> (or answer <em>yes</em> to seizures/light sensitivity in the intake interview): Voxa Kids activates a <strong>greyscale palette</strong>, screen dimming (e.g. 70%), <strong>1 tile per screen</strong>, zero animations, and locks voice/hyperventilation games.</li>
+            <li>Turn on Windows <em>Focus / Do Not Disturb</em> before starting, and set a clinician-approved <strong>Session Time Limit</strong> (e.g. 5 minutes).</li>
+            <li>When time expires or the parent taps <strong>■ STOP</strong>, the static <strong>“Quiet”</strong> screen appears with 4 crisis-need tiles (<em>Too loud, I need a break, It hurts, I want my caregiver</em>).</li>
+            <li>Mic-free calming exercises remain safely available; only enable microphone breath detection if explicitly cleared by the child's neurologist.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenario 4: Developmental Aphasia &amp; Speech Delay — Receptive Language to Syllables</h3>
+          <p><strong>Goal:</strong> Strengthen phonemic discrimination, syllable production and vocal control in 10–15 min daily sessions.</p>
+          <ol>
+            <li>Use the <strong>Aphasia</strong> profile (slower TTS rate 75–85%, high contrast, Fitzgerald colour borders).</li>
+            <li>Warm up with <strong>Speech Comprehension → Minimal Pairs</strong>, then run one stage of the <strong>Syllable Path</strong> using visual mouth-posture cues.</li>
+            <li>Finish with 3 minutes of <strong>Voice Biofeedback</strong>: <em>🎈 Balloon</em> (sustained vowels), <em>🐍 Snake &amp; Bee</em> (voiceless vs voiced fricatives) or <em>✈️ Airplane</em> (pitch contour).</li>
+            <li>Export a 1-click <strong>Hard Words <code>.voxa</code> Pack</strong> in <em>Clinic ↔ Home</em> for targeted home review.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenario 5: Preschool &amp; School Readiness — World Maths, Tracing, Clock &amp; Logic</h3>
+          <p><strong>Goal:</strong> Build handwriting, reading, number sense and everyday money/time skills step by step across Levels 1–5.</p>
+          <ol>
+            <li><strong>Graphomotor Tracing:</strong> Progress from L1 wide pre-writing curves to L2 digits, L3–L4 letters and L5 short words.</li>
+            <li><strong>World Calculation Methods:</strong> Let visual learners explore numbers through <strong>Singapore Ten-Frames</strong>, interactive <strong>Japanese Soroban</strong> beads, <strong>Korean Chisanbop</strong> two-hand counting (0–99), <strong>Maya</strong> dots &amp; 5-bars, <strong>Austrian counting-up</strong> subtraction (zero-borrowing free!), <strong>Japanese crossing lines</strong> and <strong>Gelosia</strong> multiplication grids.</li>
+            <li><strong>Life Skills &amp; Logic:</strong> Pair Austrian counting-up with the <strong>Shopkeeper Money Game</strong> and analogue clock setting, plus left-to-right pattern sequences and 3×3 <strong>Picture Sudoku</strong>.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenario 6: Cerebral Palsy or Motor Impairments — 1-Button Switch Access</h3>
+          <p><strong>Goal:</strong> Enable independent communication and learning using a single external USB/Bluetooth therapy switch.</p>
+          <ol>
+            <li>Connect any switch sending <code>Space</code> or <code>Enter</code>.</li>
+            <li>In <em>Child &amp; Profile</em>, set <strong>1-button Switch Access</strong> to <em>“very slow – every 2.8 s”</em> and keep 2–4 large tiles per page.</li>
+            <li>A high-contrast frame highlights active buttons top-to-bottom, left-to-right while automatically excluding the PIN exit button and emergency <code>■ STOP</code>. In Tracing, the switch can activate the 1-tap stroke helper.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenario 7: Clinic ↔ Home Collaboration &amp; Screen-Free Table Worksheets</h3>
+          <p><strong>Goal:</strong> Connect speech therapists, schools and parents without sending personal child data over email.</p>
+          <ol>
+            <li>Therapists export weekly homework as a single <code>.voxa</code> file (custom cards, syllable lessons, schedules, custom social stories — zero personal identifiers). Parents import it in one click.</li>
+            <li>Use <strong>🖨 Generate A4 Worksheet (PDF)…</strong> in <em>Clinic ↔ Home</em> to print 300 DPI pencil-and-paper sheets (tracing, digits &amp; ten-frames, Soroban/Maya/Gelosia maths, clocks &amp; coins, logic sequences) alongside laminated AAC cards.</li>
+            <li>Tick <em>Pseudonymise child's name (ID-001)</em> before exporting 30-day PDF or Excel CSV reports for clinic consultations.</li>
+          </ol>
+        </div>
+
+        <div class="scenario">
+          <h3>Scenario 8: Multilingual Families (PL / EN / RU / ZH), Offline Clinics &amp; Encrypted Backups</h3>
+          <p><strong>Goal:</strong> Run Voxa Kids in English, Russian or Chinese — even on air-gapped clinic PCs — and protect family media.</p>
+          <ol>
+            <li>Switch languages anytime in <em>Settings → Language</em>; download the ~63 MB neural Piper voice online or install a pre-built <code>voxa_lang_en.zip</code> / <code>ru.zip</code> / <code>zh.zip</code> pack from a USB stick offline.</li>
+            <li>Create monthly <strong>💾 Encrypted AES-256 ZIP Backups</strong> in <em>Settings</em> to safeguard custom family photos and voice recordings.</li>
+          </ol>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="card" id="shortcuts">
+      <h2>6. Keyboard Shortcuts, Command-Line Options &amp; FAQ</h2>
+      <table>
+        <thead>
+          <tr><th>Shortcut / Command</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>Ctrl + Shift + Q</code></td><td>Open Caregiver PIN dialog in Child Mode (same as top-right <em>✕ Close</em>)</td></tr>
+          <tr><td><code>Esc</code> / <code>Alt + F4</code></td><td>Blocked inside Child Mode so children cannot exit without PIN</td></tr>
+          <tr><td><code>Space</code> / <code>Enter</code></td><td>Activate highlighted tile when 1-button Switch Access is enabled</td></tr>
+          <tr><td><code>VoxaKids.exe --child="Name"</code></td><td>Boot straight into Child Mode for the specified child name or ID</td></tr>
+          <tr><td><code>VoxaKids.exe --portable</code></td><td>Store all data in local <code>data\</code> folder next to the executable</td></tr>
+          <tr><td><code>VoxaKids.exe --demo</code></td><td>Launch isolated consultant Demo Mode with 3 sample profiles</td></tr>
+        </tbody>
+      </table>
+      <h3>Quick Troubleshooting</h3>
+      <ul>
+        <li><strong>Forgotten PIN:</strong> Click the Recovery Code option in the PIN dialog and enter your saved <code>VOXA-XXXX-XXXX</code> code to set a new PIN without losing data.</li>
+        <li><strong>Microphone sensitivity:</strong> Open <em>Voice Games → Microphone Test</em> in a quiet room and lower the dB threshold to 5–6 dB for soft voices.</li>
+      </ul>
+    </section>
+
+
+    <section class="card" id="community">
+      <h2>🌐 Community &amp; Support</h2>
+      <ul>
+        <li>🌐 <strong>Website:</strong> <a href="https://aquariuscodex.com">https://aquariuscodex.com</a></li>
+        <li>🎵 <strong>TikTok:</strong> <a href="https://www.tiktok.com/@jogin87">https://www.tiktok.com/@jogin87</a></li>
+        <li>📘 <strong>Facebook:</strong> <a href="https://www.facebook.com/profile.php?id=100024754463985">https://www.facebook.com/profile.php?id=100024754463985</a></li>
+        <li>☕ <strong>Support (Ko-fi):</strong> <a href="https://ko-fi.com/jogin87">https://ko-fi.com/jogin87</a></li>
+        <li>✉️ <strong>Contact / Licensing:</strong> <code>contact@aquariuscodex.com</code></li>
+      </ul>
+    </section>
+
+    <footer>
+      <strong>License:</strong> Aquarius Codex | Voxa Kids — Source Available License (Free Home Use). Free for parents and caregivers at home; therapists, clinics, schools and any commercial use require written permission from the author (<code>contact@aquariuscodex.com</code>). Full text in <code>LICENSE</code> and <code>LICENCJA.txt</code>.
+    </footer>
+
+  </main>
+</body>
+</html>
