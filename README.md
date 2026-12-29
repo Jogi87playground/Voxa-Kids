@@ -7,6 +7,10 @@ Strona / Website: https://www.aquariuscodex.com/voxa-kids/
 
 ## Polski
 
+| Tryb Dziecka na Windows | Menu na Androidzie |
+|---|---|
+| ![Tryb Dziecka na Windows](docs/screenshots/windows_pl.jpg) | ![Menu na Androidzie](docs/screenshots/android_pl.jpg) |
+
 Tablica komunikacyjna AAC i ćwiczenia mowy, czytania i liczenia dla dzieci z autyzmem, afazją rozwojową, opóźnieniem mowy i dla tych, którym szkodzi nadmiar bodźców. Działa bez internetu, a dane dziecka zostają na urządzeniu.
 
 > Program uzupełnia terapię i komunikację między gabinetem a domem. Nie zastępuje diagnozy ani terapii logopedycznej.
@@ -25,6 +29,10 @@ Tablica komunikacyjna AAC i ćwiczenia mowy, czytania i liczenia dla dzieci z au
 
 ## English
 
+| Child Mode on Windows | Menu on Android |
+|---|---|
+| ![Child Mode on Windows](docs/screenshots/windows_en.jpg) | ![Menu on Android](docs/screenshots/android_en.jpg) |
+
 AAC communication board with speech, reading and maths practice for children with autism, developmental aphasia or speech delay, and for those who are easily overstimulated. It works offline and the child's data stays on the device.
 
 > The app supports therapy and communication between the clinic and home. It does not replace diagnosis or speech and language therapy.
@@ -37,6 +45,10 @@ AAC communication board with speech, reading and maths practice for children wit
 
 ## Русский
 
+| Режим ребёнка в Windows | Меню на Android |
+|---|---|
+| ![Режим ребёнка в Windows](docs/screenshots/windows_ru.jpg) | ![Меню на Android](docs/screenshots/android_ru.jpg) |
+
 Коммуникативная доска АДК и упражнения на речь, чтение и счёт для детей с аутизмом, афазией развития и задержкой речи. Работает без интернета, данные ребёнка остаются на устройстве. Программа не заменяет диагностику и занятия с логопедом.
 
 **Готовая программа:** [Windows и Android на Chomikuj.pl](https://chomikuj.pl/dev.jogin87/Aquarius+Codex+Voxa+Kids). **Из исходников:** `voxa_kids\start_voxa.bat` (Windows, Python 3.12).
@@ -44,6 +56,10 @@ AAC communication board with speech, reading and maths practice for children wit
 **Лицензия:** бесплатно для семей, дома. Специалистам и учреждениям нужно письменное разрешение автора. [Полный текст](voxa_kids/LICENSE_ru.txt).
 
 ## 中文
+
+| Windows 儿童模式 | Android 菜单 |
+|---|---|
+| ![Windows 儿童模式](docs/screenshots/windows_zh.jpg) | ![Android 菜单](docs/screenshots/android_zh.jpg) |
 
 为自闭症、发育性失语症及语言迟缓儿童设计的 AAC 沟通板，含语言、阅读和算术练习。可离线使用，孩子的数据保存在设备上。本程序不能替代诊断或言语治疗。
 
