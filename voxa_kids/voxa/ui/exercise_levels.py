@@ -5,20 +5,21 @@ from PySide6.QtWidgets import (QComboBox, QHBoxLayout, QHeaderView, QLabel, QPus
 
 from .. import progression as pg
 from .theme import muted
+from ..i18n import tr
 
 
 def status_text(ev):
     if ev["decision"] == "base":
-        return f"Zbieram wyniki: {ev['runs']} z {pg.LEVEL_RUNS} rund na tym poziomie"
+        return tr("Zbieram wyniki: {runs} z {level_runs} rund na tym poziomie", runs=ev['runs'], level_runs=pg.LEVEL_RUNS)
     if ev["decision"] == "up":
-        return f"⬆ Gotowe na: {pg.step_text(ev['track'], ev['target'])}"
+        return tr("⬆ Gotowe na: {x}", x=pg.step_text(ev['track'], ev['target']))
     if ev["decision"] == "down":
-        return f"⬇ Na razie za trudne, lepiej: {pg.step_text(ev['track'], ev['target'])}"
+        return tr("⬇ Na razie za trudne, lepiej: {x}", x=pg.step_text(ev['track'], ev['target']))
     if ev["decision"] == "top":
-        return "⭐ Najwyższy poziom opanowany"
+        return tr("⭐ Najwyższy poziom opanowany")
     if ev["accuracy"] <= pg.LEVEL_DOWN:
-        return "Jeszcze trudne, a to najłatwiejszy poziom: ćwiczcie razem"
-    return "Poziom w sam raz"
+        return tr("Jeszcze trudne, a to najłatwiejszy poziom: ćwiczcie razem")
+    return tr("Poziom w sam raz")
 
 
 class ExerciseLevels(QWidget):
@@ -31,24 +32,24 @@ class ExerciseLevels(QWidget):
         self.rows = []
         root = QVBoxLayout(self)
         head = QHBoxLayout()
-        head.addWidget(QLabel("<b>Jak zmienia się poziom:</b>"))
+        head.addWidget(QLabel(tr("<b>Jak zmienia się poziom:</b>")))
         self.mode = QComboBox()
         for key, name in pg.STEP_MODES.items():
-            self.mode.addItem(name, key)
+            self.mode.addItem(tr(name), key)
         self.mode.activated.connect(self._mode_picked)
         head.addWidget(self.mode)
         head.addStretch(1)
         root.addLayout(head)
         hint = QLabel(
-            f"Każde ćwiczenie ma własny poziom. Po {pg.LEVEL_RUNS} ukończonych rundach program sprawdza odpowiedzi "
-            f"dobre za pierwszym razem: od {pg.LEVEL_UP:.0%} dziecko jest gotowe na poziom wyżej, "
-            f"a przy {pg.LEVEL_DOWN:.0%} i mniej lepszy będzie poziom niżej. Sam program nie schodzi poniżej "
-            "poziomu ustawionego w zakładce ćwiczenia. Przyciskami ➖ ➕ zmienisz poziom ręcznie.")
+            tr("Każde ćwiczenie ma własny poziom. Po {level_runs} ukończonych rundach program sprawdza "
+                "odpowiedzi dobre za pierwszym razem: od {level_up} dziecko jest gotowe na poziom wyżej, a "
+                "przy {level_down} i mniej lepszy będzie poziom niżej. Sam program nie schodzi poniżej "
+                "poziomu ustawionego w zakładce ćwiczenia. Przyciskami ➖ ➕ zmienisz poziom ręcznie.", level_runs=pg.LEVEL_RUNS, level_up=f"{pg.LEVEL_UP:.0%}", level_down=f"{pg.LEVEL_DOWN:.0%}"))
         hint.setWordWrap(True)
         hint.setStyleSheet(f"color:{muted(True)};")
         root.addWidget(hint)
         self.table = QTableWidget(0, 5)
-        self.table.setHorizontalHeaderLabels(["Ćwiczenie", "Teraz", "Ostatnie rundy", "Co dalej", "Zmień"])
+        self.table.setHorizontalHeaderLabels([tr("Ćwiczenie"), tr("Teraz"), tr("Ostatnie rundy"), tr("Co dalej"), tr("Zmień")])
         hh = self.table.horizontalHeader()
         hh.setSectionResizeMode(QHeaderView.ResizeToContents)
         hh.setSectionResizeMode(3, QHeaderView.Stretch)
@@ -57,7 +58,7 @@ class ExerciseLevels(QWidget):
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.table.setSelectionMode(QTableWidget.NoSelection)
         root.addWidget(self.table, 1)
-        self.empty = QLabel("Tu pojawią się ćwiczenia, gdy dziecko ukończy pierwszą rundę.")
+        self.empty = QLabel(tr("Tu pojawią się ćwiczenia, gdy dziecko ukończy pierwszą rundę."))
         self.empty.setAlignment(Qt.AlignCenter)
         root.addWidget(self.empty, 1)
 
@@ -77,9 +78,9 @@ class ExerciseLevels(QWidget):
         for r, ev in enumerate(self.rows):
             proposal = mode != pg.FIXED and ev["decision"] in ("up", "down")
             waiting += proposal
-            acc = f"{ev['runs']} × · {ev['accuracy']:.0%} dobrze" if ev["runs"] else "–"
-            status = "Stały poziom" if mode == pg.FIXED else status_text(ev)
-            name = f"{pg.TRACKS[ev['track']].title} · {pg.mode_label(ev['track'], ev['mode'])}"
+            acc = tr("{runs} × · {accuracy} dobrze", runs=ev['runs'], accuracy=f"{ev['accuracy']:.0%}") if ev["runs"] else "–"
+            status = tr("Stały poziom") if mode == pg.FIXED else status_text(ev)
+            name = f"{tr(pg.TRACKS[ev['track']].title)} · {pg.mode_label(ev['track'], ev['mode'])}"
             for c, v in enumerate((name, pg.step_text(ev["track"], ev["step"]), acc, status)):
                 self.table.setItem(r, c, QTableWidgetItem(v))
             self.table.setCellWidget(r, 4, self._buttons(ev, proposal))
@@ -91,7 +92,7 @@ class ExerciseLevels(QWidget):
         host = QWidget()
         lay = QHBoxLayout(host)
         lay.setContentsMargins(4, 2, 4, 2)
-        for text, target, tip in (("➖", ev["lower"], "Poziom niżej"), ("➕", ev["higher"], "Poziom wyżej")):
+        for text, target, tip in (("➖", ev["lower"], tr("Poziom niżej")), ("➕", ev["higher"], tr("Poziom wyżej"))):
             b = QPushButton(text)
             b.setFixedWidth(44)
             b.setToolTip(tip)
@@ -99,7 +100,7 @@ class ExerciseLevels(QWidget):
             b.clicked.connect(lambda _=False, e=ev, t=target: self._set(e, t))
             lay.addWidget(b)
         if proposal:
-            b = QPushButton("✔ Zatwierdź")
+            b = QPushButton(tr("✔ Zatwierdź"))
             b.setStyleSheet("font-weight:bold;")
             b.clicked.connect(lambda _=False, e=ev: self._set(e, e["target"]))
             lay.addWidget(b)

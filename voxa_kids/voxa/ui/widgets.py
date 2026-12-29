@@ -337,7 +337,7 @@ class PinDialog(QDialog):
         e_pin1 = QLineEdit()
         e_pin1.setEchoMode(QLineEdit.Password)
         e_pin1.setMaxLength(8)
-        e_pin1.setPlaceholderText("4–8 cyfr")
+        e_pin1.setPlaceholderText(tr("4–8 cyfr"))
         e_pin2 = QLineEdit()
         e_pin2.setEchoMode(QLineEdit.Password)
         e_pin2.setMaxLength(8)

@@ -153,7 +153,7 @@ class BiofeedbackScreen(QWidget):
         self._last_restart = 0.0
         self._rewards_before = 0
         self._make_game()
-        self.title.setText(GAMES[game_key][0])
+        self.title.setText(tr(GAMES[game_key][0]))
         self.help_text.setText(help_html(game_key))
 
         # v1.1: cwiczenia wyciszajace bez mikrofonu (calm_*) oraz „sleep” przy blokadzie mikrofonu

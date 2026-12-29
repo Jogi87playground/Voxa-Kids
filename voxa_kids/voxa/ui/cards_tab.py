@@ -17,6 +17,7 @@ from ..speaker import abs_media
 from ..vocabulary import LEVELS
 from .symbol_dialog import SymbolDialog
 from .theme import muted
+from ..i18n import tr
 
 
 def _rel_to_data(path):
@@ -39,67 +40,67 @@ class CardsTab(QWidget):
 
         left = QWidget()
         ll = QVBoxLayout(left)
-        ll.addWidget(QLabel("Kategorie"))
+        ll.addWidget(QLabel(tr("Kategorie")))
         self.cat_list = QListWidget()
         self.cat_list.currentRowChanged.connect(lambda _: self.reload_cards())
         ll.addWidget(self.cat_list, 1)
-        b_cat = QPushButton("+ Nowa kategoria")
+        b_cat = QPushButton(tr("+ Nowa kategoria"))
         b_cat.clicked.connect(self._add_category)
         ll.addWidget(b_cat)
         split.addWidget(left)
 
         mid = QWidget()
         ml = QVBoxLayout(mid)
-        ml.addWidget(QLabel("Karty"))
+        ml.addWidget(QLabel(tr("Karty")))
         self.card_list = QListWidget()
         self.card_list.currentRowChanged.connect(self._card_selected)
         ml.addWidget(self.card_list, 1)
-        b_new = QPushButton("+ Nowa karta")
+        b_new = QPushButton(tr("+ Nowa karta"))
         b_new.clicked.connect(self._new_card)
         ml.addWidget(b_new)
-        b_quick = QPushButton("⚡ Szybko dodaj słowo (biblioteka symboli)")
+        b_quick = QPushButton(tr("⚡ Szybko dodaj słowo (biblioteka symboli)"))
         b_quick.setStyleSheet("font-weight:bold;")
         b_quick.clicked.connect(self._quick_add)
         ml.addWidget(b_quick)
         split.addWidget(mid)
 
-        right = QGroupBox("Edycja karty")
+        right = QGroupBox(tr("Edycja karty"))
         f = QFormLayout(right)
         self.c_label = QLineEdit()
-        self.c_label.setPlaceholderText("np. „mój kubek”, „Burek”, „pić”")
-        f.addRow("Słowo / zwrot:", self.c_label)
+        self.c_label.setPlaceholderText(tr("np. „mój kubek”, „Burek”, „pić”"))
+        f.addRow(tr("Słowo / zwrot:"), self.c_label)
         self.c_cat = QComboBox()
-        f.addRow("Kategoria:", self.c_cat)
+        f.addRow(tr("Kategoria:"), self.c_cat)
         self.c_level = QComboBox()
         for lvl, (name, _) in LEVELS.items():
-            self.c_level.addItem(f"{lvl} · {name}", lvl)
-        f.addRow("Poziom:", self.c_level)
+            self.c_level.addItem(f"{lvl} · {tr(name)}", lvl)
+        f.addRow(tr("Poziom:"), self.c_level)
         self.c_pos = QComboBox()
-        self.c_pos.addItem("automatycznie", None)
+        self.c_pos.addItem(tr("automatycznie"), None)
         for key, (name, col, _) in fitzgerald.POS.items():
-            self.c_pos.addItem(name, key)
-        self.c_pos.setToolTip("Część mowy dla Klucza Fitzgeralda (kolor ramki/tła karty).")
-        f.addRow("Część mowy:", self.c_pos)
+            self.c_pos.addItem(tr(name), key)
+        self.c_pos.setToolTip(tr("Część mowy dla Klucza Fitzgeralda (kolor ramki/tła karty)."))
+        f.addRow(tr("Część mowy:"), self.c_pos)
         self.c_emoji = QLineEdit()
         self.c_emoji.setMaxLength(8)
-        self.c_emoji.setPlaceholderText("emoji zastępcze, np. 🥤")
-        f.addRow("Symbol:", self.c_emoji)
+        self.c_emoji.setPlaceholderText(tr("emoji zastępcze, np. 🥤"))
+        f.addRow(tr("Symbol:"), self.c_emoji)
 
         ph_host = QWidget()
         ph_host.setFixedHeight(146)
         ph = QHBoxLayout(ph_host)
         ph.setContentsMargins(0, 0, 0, 0)
-        self.c_photo = QLabel("brak zdjęcia")
+        self.c_photo = QLabel(tr("brak zdjęcia"))
         self.c_photo.setFixedSize(140, 140)
         self.c_photo.setAlignment(Qt.AlignCenter)
         self.c_photo.setStyleSheet(f"border:1px dashed #aaa; color:{muted()};")
         ph.addWidget(self.c_photo)
         phb = QVBoxLayout()
-        b_ph = QPushButton("Wybierz zdjęcie…")
+        b_ph = QPushButton(tr("Wybierz zdjęcie…"))
         b_ph.clicked.connect(self._pick_photo)
-        b_phx = QPushButton("Usuń obrazek")
+        b_phx = QPushButton(tr("Usuń obrazek"))
         b_phx.clicked.connect(self._clear_photo)
-        b_ar = QPushButton("🖼 Biblioteka symboli…")
+        b_ar = QPushButton(tr("🖼 Biblioteka symboli…"))
         b_ar.clicked.connect(self._pick_symbol)
         phb.addWidget(b_ar)
         phb.addWidget(b_ph)
@@ -107,10 +108,10 @@ class CardsTab(QWidget):
         phb.addStretch(1)
         ph.addLayout(phb)
         ph.addStretch(1)
-        f.addRow("Zdjęcie:", ph_host)
+        f.addRow(tr("Zdjęcie:"), ph_host)
 
         rec = QHBoxLayout()
-        self.b_rec = QPushButton("● Nagraj głos")
+        self.b_rec = QPushButton(tr("● Nagraj głos"))
         self.b_rec.setCheckable(True)
         self.b_rec.toggled.connect(self._toggle_record)
         self.b_rec.setEnabled(audio_available())
@@ -118,28 +119,28 @@ class CardsTab(QWidget):
         self.rec_level.setRange(0, 100)
         self.rec_level.setTextVisible(False)
         self.rec_level.setFixedWidth(100)
-        self.b_play_rec = QPushButton("▶ Nagranie")
+        self.b_play_rec = QPushButton(tr("▶ Nagranie"))
         self.b_play_rec.clicked.connect(self._play_recording)
-        self.b_del_rec = QPushButton("Usuń nagranie")
+        self.b_del_rec = QPushButton(tr("Usuń nagranie"))
         self.b_del_rec.clicked.connect(self._delete_recording)
         for x in (self.b_rec, self.rec_level, self.b_play_rec, self.b_del_rec):
             rec.addWidget(x)
-        f.addRow("Głos opiekuna:", rec)
+        f.addRow(tr("Głos opiekuna:"), rec)
         self.rec_info = QLabel("" if audio_available() else
-                               "Nagrywanie niedostępne: zainstaluj pakiet sounddevice.")
+                               tr("Nagrywanie niedostępne: zainstaluj pakiet sounddevice."))
         self.rec_info.setStyleSheet(f"color:{muted()};")
         f.addRow("", self.rec_info)
-        b_tts = QPushButton("▶ Odsłuchaj lektora")
+        b_tts = QPushButton(tr("▶ Odsłuchaj lektora"))
         b_tts.clicked.connect(lambda: self.speaker.speak_text(self.c_label.text(), self._child_rate()))
         f.addRow("", b_tts)
-        self.c_only_child = QCheckBox("Karta tylko dla wybranego dziecka")
-        self.c_active = QCheckBox("Widoczna w Trybie Dziecka")
+        self.c_only_child = QCheckBox(tr("Karta tylko dla wybranego dziecka"))
+        self.c_active = QCheckBox(tr("Widoczna w Trybie Dziecka"))
         f.addRow("", self.c_only_child)
         f.addRow("", self.c_active)
         bb = QHBoxLayout()
-        b_save = QPushButton("💾 Zapisz kartę")
+        b_save = QPushButton(tr("💾 Zapisz kartę"))
         b_save.clicked.connect(self._save_card)
-        b_del = QPushButton("Usuń kartę")
+        b_del = QPushButton(tr("Usuń kartę"))
         b_del.clicked.connect(self._delete_card)
         bb.addWidget(b_save)
         bb.addStretch(1)
@@ -169,19 +170,19 @@ class CardsTab(QWidget):
         self.c_cat.clear()
         self._cats = self.db.list_categories()
         for c in self._cats:
-            self.cat_list.addItem(f"{c.get('emoji') or ''}  {c['name']}")
-            self.c_cat.addItem(c["name"], c["id"])
+            self.cat_list.addItem(f"{c.get('emoji') or ''}  {tr(c['name'])}")
+            self.c_cat.addItem(tr(c["name"]), c["id"])
         self.cat_list.blockSignals(False)
         self.cat_list.setCurrentRow(cur if 0 <= cur < len(self._cats) else 0)
 
     def _add_category(self):
-        name, ok = QInputDialog.getText(self, "Nowa kategoria", "Nazwa kategorii:")
+        name, ok = QInputDialog.getText(self, tr("Nowa kategoria"), tr("Nazwa kategorii:"))
         if ok and name.strip():
-            emoji, _ = QInputDialog.getText(self, "Nowa kategoria", "Emoji (opcjonalnie):")
+            emoji, _ = QInputDialog.getText(self, tr("Nowa kategoria"), tr("Emoji (opcjonalnie):"))
             try:
                 self.db.add_category(name.strip(), emoji.strip())
             except Exception as e:
-                QMessageBox.warning(self, APP_NAME, f"Nie udało się dodać kategorii: {e}")
+                QMessageBox.warning(self, APP_NAME, tr("Nie udało się dodać kategorii: {e}", e=e))
             self.reload_categories()
             self.cat_list.setCurrentRow(self.cat_list.count() - 1)
 
@@ -194,8 +195,8 @@ class CardsTab(QWidget):
             self._cards = self.db.list_cards(self._cats[row]["id"], self.child_id, include_inactive=True)
         for c in self._cards:
             marks = ("🎙" if c.get("audio_path") else "") + ("📷" if c.get("image_path") else "")
-            off = "" if c["active"] else "  (ukryta)"
-            it = QListWidgetItem(f"{c.get('emoji') or '⬜'}  {c['label']}  · P{c.get('level') or 1}  {marks}{off}")
+            off = "" if c["active"] else tr("  (ukryta)")
+            it = QListWidgetItem(f"{c.get('emoji') or '⬜'}  {tr(c['label'])}  · P{c.get('level') or 1}  {marks}{off}")
             self.card_list.addItem(it)
         self.card_list.blockSignals(False)
         idx = next((i for i, c in enumerate(self._cards) if c["id"] == select_id), 0)
@@ -221,13 +222,13 @@ class CardsTab(QWidget):
 
     def _fill_editor(self, card):
         self._edit = card
-        self.c_label.setText(card.get("label") or "")
+        self.c_label.setText(tr(card.get("label") or ""))
         self.c_emoji.setText(card.get("emoji") or "")
         self.c_level.setCurrentIndex(max(0, self.c_level.findData(int(card.get("level") or 1))))
         self.c_cat.setCurrentIndex(max(0, self.c_cat.findData(card.get("category_id"))))
         cat_name = next((c["name"] for c in self._cats if c["id"] == card.get("category_id")), None)
-        self.c_pos.setItemText(0, "automatycznie: " + fitzgerald.POS[fitzgerald.guess_pos(
-            card.get("label") or "", cat_name)][0])
+        self.c_pos.setItemText(0, tr("automatycznie: ") + tr(fitzgerald.POS[fitzgerald.guess_pos(
+            card.get("label") or "", cat_name)][0]))
         self.c_pos.setCurrentIndex(max(0, self.c_pos.findData(card.get("pos"))) if card.get("pos") else 0)
         self.c_only_child.setChecked(card.get("child_id") is not None)
         self.c_active.setChecked(bool(card.get("active", 1)))
@@ -241,7 +242,7 @@ class CardsTab(QWidget):
             self.c_photo.setPixmap(pm.scaled(136, 136, Qt.KeepAspectRatio, Qt.SmoothTransformation))
         else:
             self.c_photo.setPixmap(QPixmap())
-            self.c_photo.setText("brak zdjęcia")
+            self.c_photo.setText(tr("brak zdjęcia"))
 
     def _update_rec_buttons(self):
         has = bool(abs_media(self._edit.get("audio_path")))
@@ -249,13 +250,13 @@ class CardsTab(QWidget):
         self.b_del_rec.setEnabled(has)
 
     def _pick_photo(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Wybierz zdjęcie", "",
-                                              "Obrazy (*.png *.jpg *.jpeg *.bmp *.webp)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Wybierz zdjęcie"), "",
+                                              tr("Obrazy (*.png *.jpg *.jpeg *.bmp *.webp)"))
         if not path:
             return
         pm = QPixmap(path)
         if pm.isNull():
-            QMessageBox.warning(self, APP_NAME, "Nie można wczytać tego obrazu.")
+            QMessageBox.warning(self, APP_NAME, tr("Nie można wczytać tego obrazu."))
             return
         dst = os.path.join(PHOTOS_DIR, f"{uuid.uuid4().hex[:12]}.png")
         pm.scaled(600, 600, Qt.KeepAspectRatio, Qt.SmoothTransformation).save(dst, "PNG")
@@ -303,22 +304,22 @@ class CardsTab(QWidget):
                 self._recorder.start()
             except Exception as e:
                 self.b_rec.setChecked(False)
-                QMessageBox.warning(self, APP_NAME, f"Nie można uruchomić mikrofonu:\n{e}")
+                QMessageBox.warning(self, APP_NAME, tr("Nie można uruchomić mikrofonu:\n{e}", e=e))
                 return
-            self.b_rec.setText("■ Zatrzymaj")
-            self.rec_info.setText("Nagrywam… powiedz słowo ciepło i wyraźnie.")
+            self.b_rec.setText(tr("■ Zatrzymaj"))
+            self.rec_info.setText(tr("Nagrywam… powiedz słowo ciepło i wyraźnie."))
             self._level_timer.start()
         else:
             self._level_timer.stop()
             self.rec_level.setValue(0)
-            self.b_rec.setText("● Nagraj głos")
+            self.b_rec.setText(tr("● Nagraj głos"))
             dst = os.path.join(RECORDINGS_DIR, f"rec_{datetime.now():%Y%m%d_%H%M%S}_{uuid.uuid4().hex[:6]}.wav")
             if self._recorder.stop_and_save(dst):
                 self._edit["audio_path"] = _rel_to_data(dst)
-                self.rec_info.setText("Nagrano. Kliknij „Zapisz kartę”, aby zachować.")
+                self.rec_info.setText(tr("Nagrano. Kliknij „Zapisz kartę”, aby zachować."))
                 self.speaker.play_file(dst)
             else:
-                self.rec_info.setText("Nagranie zbyt ciche lub za krótkie. Spróbuj jeszcze raz.")
+                self.rec_info.setText(tr("Nagranie zbyt ciche lub za krótkie. Spróbuj jeszcze raz."))
             self._update_rec_buttons()
 
     def _play_recording(self):
@@ -329,13 +330,17 @@ class CardsTab(QWidget):
     def _delete_recording(self):
         self._edit["audio_path"] = None
         self._update_rec_buttons()
-        self.rec_info.setText("Nagranie zostanie usunięte z karty po zapisaniu.")
+        self.rec_info.setText(tr("Nagranie zostanie usunięte z karty po zapisaniu."))
 
     def _save_card(self):
         label = self.c_label.text().strip()
         if not label:
-            QMessageBox.information(self, APP_NAME, "Wpisz słowo lub zwrot dla karty.")
+            QMessageBox.information(self, APP_NAME, tr("Wpisz słowo lub zwrot dla karty."))
             return
+        # słowo z wbudowanego słownika pokazujemy przetłumaczone, ale w bazie zostaje klucz polski
+        orig = self._edit.get("label") or ""
+        if orig and label == tr(orig):
+            label = orig
         card = dict(self._edit)
         card.update(label=label, emoji=self.c_emoji.text().strip(),
                     category_id=self.c_cat.currentData(), level=self.c_level.currentData(),
@@ -351,9 +356,8 @@ class CardsTab(QWidget):
     def _delete_card(self):
         if not self._edit.get("id"):
             return
-        if QMessageBox.question(self, APP_NAME, f"Usunąć kartę „{self._edit['label']}”?\n"
-                                "Jej własne zdjęcie i nagranie zostaną skasowane z dysku "
-                                "(jeśli nie używa ich inna karta).") == QMessageBox.Yes:
+        if QMessageBox.question(self, APP_NAME, tr("Usunąć kartę „{label}”?\nJej własne zdjęcie i nagranie zostaną skasowane z dysku (jeśli nie "
+            "używa ich inna karta).", label=tr(self._edit['label']))) == QMessageBox.Yes:
             self.db.delete_card(self._edit["id"])
             self.reload_cards()
 

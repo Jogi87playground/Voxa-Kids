@@ -5,6 +5,7 @@ import subprocess
 import sys
 
 from .config import BASE_DIR, DATA_MODE, ICON_PATH
+from .i18n import tr
 
 
 def launch_command(child_id: int):
@@ -29,7 +30,7 @@ def safe_name(name: str) -> str:
 def create_desktop_shortcut(child: dict) -> str:
     """Tworzy plik .lnk na pulpicie (Windows). Zwraca jego ścieżkę."""
     if os.name != "nt":
-        raise RuntimeError("Skróty na pulpicie są dostępne tylko w systemie Windows.")
+        raise RuntimeError(tr("Skróty na pulpicie są dostępne tylko w systemie Windows."))
     target, args, workdir = launch_command(child["id"])
     lnk_name = f"Voxa Kids - {safe_name(child['name'])}.lnk"
 
@@ -49,5 +50,5 @@ def create_desktop_shortcut(child: dict) -> str:
     out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True,
                          timeout=30, creationflags=0x08000000)
     if out.returncode != 0:
-        raise RuntimeError(out.stderr.strip() or "PowerShell zwrócił błąd.")
+        raise RuntimeError(out.stderr.strip() or tr("PowerShell zwrócił błąd."))
     return out.stdout.strip()

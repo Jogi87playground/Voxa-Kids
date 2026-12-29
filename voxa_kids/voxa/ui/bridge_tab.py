@@ -35,13 +35,13 @@ def _checked(lw):
 def _filter_row(lw):
     row = QHBoxLayout()
     search = QLineEdit()
-    search.setPlaceholderText("Szukaj…")
+    search.setPlaceholderText(tr("Szukaj…"))
     search.textChanged.connect(lambda t: [lw.item(i).setHidden(t.lower() not in lw.item(i).text().lower())
                                           for i in range(lw.count())])
-    b_all = QPushButton("Zaznacz widoczne")
+    b_all = QPushButton(tr("Zaznacz widoczne"))
     b_all.clicked.connect(lambda: [lw.item(i).setCheckState(Qt.Checked) for i in range(lw.count())
                                    if not lw.item(i).isHidden()])
-    b_none = QPushButton("Odznacz")
+    b_none = QPushButton(tr("Odznacz"))
     b_none.clicked.connect(lambda: [lw.item(i).setCheckState(Qt.Unchecked) for i in range(lw.count())])
     row.addWidget(search, 1)
     row.addWidget(b_all)
@@ -59,54 +59,53 @@ class ExportDialog(QDialog):
     def __init__(self, db, child_id, parent=None):
         super().__init__(parent)
         self.db = db
-        self.setWindowTitle("Eksport paczki terapeutycznej (.voxa)")
+        self.setWindowTitle(tr("Eksport paczki terapeutycznej (.voxa)"))
         self.resize(900, 620)
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel("Wybierz, co wysłać. Paczka <b>nie zawiera</b> danych dziecka "
-                             "(imienia, dziennika, postępów)."))
+        lay.addWidget(QLabel(tr("Wybierz, co wysłać. Paczka <b>nie zawiera</b> danych dziecka (imienia, dziennika, postępów).")))
         tabs = QTabWidget()
-        cats = {c["id"]: c["name"] for c in db.list_categories()}
+        cats = {c["id"]: tr(c["name"]) for c in db.list_categories()}
         cards = db.list_cards(child_id=child_id, include_inactive=True)
         cards.sort(key=lambda c: (not _is_own(c), c["label"].lower()))
         w = QWidget()
         wl = QVBoxLayout(w)
-        self.cards = _checklist([(f"{'★ ' if _is_own(c) else ''}{c.get('emoji') or ''} {c['label']}  · "
+        self.cards = _checklist([(f"{'★ ' if _is_own(c) else ''}{c.get('emoji') or ''} {tr(c['label'])}  · "
                                   f"{cats.get(c.get('category_id'), '')}"
                                   f"{'  🎙' if c.get('audio_path') else ''}{'  📷' if c.get('image_path') else ''}",
                                   c["id"], c) for c in cards], _is_own)
         wl.addLayout(_filter_row(self.cards))
         wl.addWidget(self.cards, 1)
-        wl.addWidget(QLabel(f"<span style='color:{muted()}'>★ = karty własne (zdjęcie/nagranie/tylko dla dziecka) – "
-                            "zaznaczone domyślnie.</span>"))
-        tabs.addTab(w, "Karty")
+        wl.addWidget(QLabel(tr("<span style='color:{muted}'>★ = karty własne (zdjęcie/nagranie/tylko dla dziecka) – "
+            "zaznaczone domyślnie.</span>", muted=muted())))
+        tabs.addTab(w, tr("Karty"))
         lessons = db.list_lessons()
-        self.lessons = _checklist([(f"{'' if l['builtin'] else '★ '}{l['stage']} · {l['name']}", l["id"], l)
+        self.lessons = _checklist([(f"{'' if l['builtin'] else '★ '}{l['stage']} · {tr(l['name'])}", l["id"], l)
                                    for l in lessons], lambda l: not l["builtin"])
-        tabs.addTab(self.lessons, "Lekcje sylabowe")
+        tabs.addTab(self.lessons, tr("Lekcje sylabowe"))
         plans = db.list_schedules(child_id) if child_id else []
         self.plans = _checklist([(s["name"], s["id"], s) for s in plans])
-        tabs.addTab(self.plans, "Plany dnia")
+        tabs.addTab(self.plans, tr("Plany dnia"))
         stories = db.list_stories()
         self.stories = _checklist(
-            [(f"{'' if s.get('builtin') else '★ '}P{s.get('level', 1)} · {s.get('emoji') or '📖'} {s['title']}",
+            [(f"{'' if s.get('builtin') else '★ '}P{s.get('level', 1)} · {s.get('emoji') or '📖'} {tr(s['title']) if s.get('builtin') else s['title']}",
               s["id"], s) for s in stories],
             lambda s: not s.get("builtin"),
         )
-        tabs.addTab(self.stories, "Historyjki")
+        tabs.addTab(self.stories, tr("Historyjki"))
         lay.addWidget(tabs, 1)
         f = QFormLayout()
-        self.pairs = QCheckBox("Dołącz własne pary minimalne")
+        self.pairs = QCheckBox(tr("Dołącz własne pary minimalne"))
         self.pairs.setChecked(bool(db.get_json("comp_pairs", [])))
         f.addRow("", self.pairs)
-        self.title = QLineEdit(f"Zadanie domowe {datetime.now():%d.%m.%Y}")
-        f.addRow("Tytuł:", self.title)
+        self.title = QLineEdit(tr("Zadanie domowe {x}", x=f"{datetime.now():%d.%m.%Y}"))
+        f.addRow(tr("Tytuł:"), self.title)
         self.note = QPlainTextEdit()
-        self.note.setPlaceholderText("Notatka dla rodzica, np. „Codziennie 10 minut, najpierw lekcja P, potem żabka.”")
+        self.note.setPlaceholderText(tr("Notatka dla rodzica, np. „Codziennie 10 minut, najpierw lekcja P, potem żabka.”"))
         self.note.setMaximumHeight(80)
-        f.addRow("Notatka:", self.note)
+        f.addRow(tr("Notatka:"), self.note)
         lay.addLayout(f)
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        bb.button(QDialogButtonBox.Ok).setText("Zapisz paczkę…")
+        bb.button(QDialogButtonBox.Ok).setText(tr("Zapisz paczkę…"))
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
         lay.addWidget(bb)
@@ -117,22 +116,22 @@ class PecsDialog(QDialog):
         super().__init__(parent)
         self.db = db
         self.child = child
-        self.setWindowTitle("Drukuj karty AAC (PDF A4)")
+        self.setWindowTitle(tr("Drukuj karty AAC (PDF A4)"))
         self.resize(760, 640)
         lay = QVBoxLayout(self)
-        self.cats = {c["id"]: c["name"] for c in db.list_categories()}
+        self.cats = {c["id"]: tr(c["name"]) for c in db.list_categories()}
         flt = db.child_card_filter(child)
         self._cards = db.list_cards(child_id=child["id"], **flt)
         row = QHBoxLayout()
         self.cat = QComboBox()
-        self.cat.addItem("Wszystkie kategorie", None)
+        self.cat.addItem(tr("Wszystkie kategorie"), None)
         for cid, name in self.cats.items():
             self.cat.addItem(name, cid)
         self.cat.currentIndexChanged.connect(self._apply_cat)
-        row.addWidget(QLabel("Kategoria:"))
+        row.addWidget(QLabel(tr("Kategoria:")))
         row.addWidget(self.cat, 1)
         lay.addLayout(row)
-        self.list = _checklist([(f"{c.get('emoji') or ''} {c['label']}{'  📷' if c.get('image_path') else ''}",
+        self.list = _checklist([(f"{c.get('emoji') or ''} {tr(c['label'])}{'  📷' if c.get('image_path') else ''}",
                                  c["id"], c) for c in self._cards])
         lay.addLayout(_filter_row(self.list))
         lay.addWidget(self.list, 1)
@@ -140,22 +139,22 @@ class PecsDialog(QDialog):
         self.size = QComboBox()
         for s in pecs.SIZES_CM:
             cols, rows = pecs.layout(s)
-            self.size.addItem(f"{s} × {s} cm  ({cols * rows} na stronie)", s)
+            self.size.addItem(tr("{s} × {s} cm  ({x} na stronie)", s=s, x=cols * rows), s)
         self.size.setCurrentIndex(1)
-        f.addRow("Rozmiar karty:", self.size)
-        self.labels = QCheckBox("Podpis pod obrazkiem")
+        f.addRow(tr("Rozmiar karty:"), self.size)
+        self.labels = QCheckBox(tr("Podpis pod obrazkiem"))
         self.labels.setChecked(True)
         f.addRow("", self.labels)
         self.fitz = QComboBox()
         for k, n in fitzgerald.MODES.items():
-            self.fitz.addItem(n, k)
+            self.fitz.addItem(tr(n), k)
         self.fitz.setCurrentIndex(max(0, self.fitz.findData(child.get("fitzgerald") or "off")))
-        f.addRow("Klucz Fitzgeralda:", self.fitz)
+        f.addRow(tr("Klucz Fitzgeralda:"), self.fitz)
         lay.addLayout(f)
-        lay.addWidget(QLabel(f"<span style='color:{muted()}'>Wskazówka: wydrukuj w skali 100% („rzeczywisty rozmiar”), "
-                             "wytnij wzdłuż linii przerywanych i zalaminuj.</span>"))
+        lay.addWidget(QLabel(tr("<span style='color:{muted}'>Wskazówka: wydrukuj w skali 100% („rzeczywisty rozmiar”), "
+            "wytnij wzdłuż linii przerywanych i zalaminuj.</span>", muted=muted())))
         bb = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)
-        bb.button(QDialogButtonBox.Ok).setText("Zapisz PDF…")
+        bb.button(QDialogButtonBox.Ok).setText(tr("Zapisz PDF…"))
         bb.accepted.connect(self.accept)
         bb.rejected.connect(self.reject)
         lay.addWidget(bb)
@@ -212,18 +211,18 @@ class BridgeTab(QWidget):
         self.child_id = None
         lay = QVBoxLayout(self)
 
-        g1 = QGroupBox("Zadanie domowe (paczka .voxa)")
+        g1 = QGroupBox(tr("Zadanie domowe (paczka .voxa)"))
         l1 = QVBoxLayout(g1)
-        l1.addWidget(QLabel("Logopeda układa w gabinecie zestaw na tydzień (lekcje, własne karty ze zdjęciami "
-                            "i nagraniami, plan dnia) i wysyła rodzicowi jeden plik mailem. Rodzic klika "
-                            "„Importuj zadanie domowe”. Paczka nie zawiera danych dziecka."))
+        l1.addWidget(QLabel(tr("Logopeda układa w gabinecie zestaw na tydzień (lekcje, własne karty ze zdjęciami i "
+            "nagraniami, plan dnia) i wysyła rodzicowi jeden plik mailem. Rodzic klika „Importuj zadanie "
+            "domowe”. Paczka nie zawiera danych dziecka.")))
         r1 = QHBoxLayout()
-        b_exp = QPushButton("📤 Eksportuj paczkę…")
+        b_exp = QPushButton(tr("📤 Eksportuj paczkę…"))
         b_exp.clicked.connect(self._export)
-        b_hard = QPushButton("🎯 Paczka z trudnych słów…")
-        b_hard.setToolTip("Tworzy paczkę .voxa z kart słów, które sprawiały trudność w module Rozumienia mowy.")
+        b_hard = QPushButton(tr("🎯 Paczka z trudnych słów…"))
+        b_hard.setToolTip(tr("Tworzy paczkę .voxa z kart słów, które sprawiały trudność w module Rozumienia mowy."))
         b_hard.clicked.connect(self._export_hard_words)
-        b_imp = QPushButton("📥 Importuj zadanie domowe…")
+        b_imp = QPushButton(tr("📥 Importuj zadanie domowe…"))
         b_imp.setStyleSheet("font-weight:bold;")
         b_imp.clicked.connect(self._import)
         r1.addWidget(b_exp)
@@ -233,35 +232,35 @@ class BridgeTab(QWidget):
         l1.addLayout(r1)
         lay.addWidget(g1)
 
-        g2 = QGroupBox("Raport postępów dla terapeuty i poradni")
+        g2 = QGroupBox(tr("Raport postępów dla terapeuty i poradni"))
         l2_box = QVBoxLayout(g2)
         l2 = QHBoxLayout()
-        l2.addWidget(QLabel("Okres:"))
+        l2.addWidget(QLabel(tr("Okres:")))
         self.days = QSpinBox()
         self.days.setRange(7, 365)
         self.days.setValue(30)
-        self.days.setSuffix(" dni")
+        self.days.setSuffix(tr(" dni"))
         l2.addWidget(self.days)
-        b_pdf = QPushButton("📄 Raport PDF…")
+        b_pdf = QPushButton(tr("📄 Raport PDF…"))
         b_pdf.clicked.connect(lambda: self._report("pdf"))
-        b_csv = QPushButton("📊 Raport CSV (Excel)…")
+        b_csv = QPushButton(tr("📊 Raport CSV (Excel)…"))
         b_csv.clicked.connect(lambda: self._report("csv"))
         l2.addWidget(b_pdf)
         l2.addWidget(b_csv)
-        l2.addWidget(QLabel(f"<span style='color:{muted()}'>czas ćwiczeń, karty AAC, zaliczone poziomy i lekcje, "
-                            "średnia długość fonacji, rozumienie mowy</span>"), 1)
+        l2.addWidget(QLabel(tr("<span style='color:{muted}'>czas ćwiczeń, karty AAC, zaliczone poziomy i lekcje, średnia "
+            "długość fonacji, rozumienie mowy</span>", muted=muted())), 1)
         l2_box.addLayout(l2)
-        self.cb_pseudo = QCheckBox("Pseudonimizuj imię dziecka w eksporcie (np. ID-001 zamiast imienia – zalecane przy wysyłce)")
+        self.cb_pseudo = QCheckBox(tr("Pseudonimizuj imię dziecka w eksporcie (np. ID-001 zamiast imienia – zalecane przy wysyłce)"))
         l2_box.addWidget(self.cb_pseudo)
         lay.addWidget(g2)
 
-        g3 = QGroupBox("Karty AAC do druku (wymiana obrazkowa)")
+        g3 = QGroupBox(tr("Karty AAC do druku (wymiana obrazkowa)"))
         l3 = QHBoxLayout(g3)
-        b_pecs = QPushButton("🖨 Drukuj wybrane karty (PDF)…")
+        b_pecs = QPushButton(tr("🖨 Drukuj wybrane karty (PDF)…"))
         b_pecs.clicked.connect(self._pecs)
         l3.addWidget(b_pecs)
-        l3.addWidget(QLabel("Kafelki dziecka (zdjęcia, własne symbole, emoji) w siatce A4 z liniami cięcia "
-                            "– do zalaminowania. Tablica AAC cyfrowa i papierowa naraz."), 1)
+        l3.addWidget(QLabel(tr("Kafelki dziecka (zdjęcia, własne symbole, emoji) w siatce A4 z liniami cięcia – do "
+            "zalaminowania. Tablica AAC cyfrowa i papierowa naraz.")), 1)
         lay.addWidget(g3)
 
         g4 = QGroupBox(tr("Karty pracy A4 do druku (ćwiczenia przy stoliku bez ekranu)"))
@@ -289,9 +288,9 @@ class BridgeTab(QWidget):
         if not c:
             return
         path, _ = QFileDialog.getSaveFileName(
-            self, "Zapisz paczkę z trudnych słów",
+            self, tr("Zapisz paczkę z trudnych słów"),
             os.path.join(os.path.expanduser("~"), f"Trudne_slowa_{datetime.now():%Y-%m-%d}.voxa"),
-            "Paczka Voxa Kids (*.voxa)",
+            tr("Paczka Voxa Kids (*.voxa)"),
         )
         if not path:
             return
@@ -304,8 +303,7 @@ class BridgeTab(QWidget):
             return
         QMessageBox.information(
             self, APP_NAME,
-            f"Zapisano paczkę z trudnych słów ({res['cards']} kart):\n{path}\n\n"
-            f"Słowa: {', '.join(res['words'])}",
+            tr("Zapisano paczkę z trudnych słów ({cards} kart):\n{path}\n\nSłowa: {x}", cards=res['cards'], path=path, x=', '.join(tr(w) for w in res['words'])),
         )
 
     def _export(self):
@@ -315,11 +313,11 @@ class BridgeTab(QWidget):
         cards, lessons, plans = _checked(dlg.cards), _checked(dlg.lessons), _checked(dlg.plans)
         stories = _checked(dlg.stories)
         if not (cards or lessons or plans or stories or dlg.pairs.isChecked()):
-            QMessageBox.information(self, APP_NAME, "Nic nie zaznaczono.")
+            QMessageBox.information(self, APP_NAME, tr("Nic nie zaznaczono."))
             return
         name = safe_name(dlg.title.text()) or "zadanie"
-        path, _ = QFileDialog.getSaveFileName(self, "Zapisz paczkę", os.path.join(os.path.expanduser("~"),
-                                              f"{name}.voxa"), "Paczka Voxa Kids (*.voxa)")
+        path, _ = QFileDialog.getSaveFileName(self, tr("Zapisz paczkę"), os.path.join(os.path.expanduser("~"),
+                                              f"{name}.voxa"), tr("Paczka Voxa Kids (*.voxa)"))
         if not path:
             return
         if not path.lower().endswith(".voxa"):
@@ -329,18 +327,17 @@ class BridgeTab(QWidget):
                                        dlg.title.text().strip(), dlg.note.toPlainText().strip(),
                                        story_ids=stories)
         except Exception as e:
-            QMessageBox.warning(self, APP_NAME, f"Nie udało się zapisać paczki:\n{e}")
+            QMessageBox.warning(self, APP_NAME, tr("Nie udało się zapisać paczki:\n{e}", e=e))
             return
         size = os.path.getsize(path) / 1024 / 1024
-        st_info = f", historyjki: {n['stories']}" if n.get("stories") else ""
-        QMessageBox.information(self, APP_NAME, f"Zapisano paczkę ({size:.1f} MB):\n{path}\n\n"
-                                f"Karty: {n['cards']}, lekcje: {n['lessons']}, plany: {n['schedules']}, "
-                                f"pary: {n['pairs']}{st_info}.\nMożesz ją wysłać mailem jako załącznik.")
+        st_info = tr(", historyjki: {stories}", stories=n['stories']) if n.get("stories") else ""
+        QMessageBox.information(self, APP_NAME, tr("Zapisano paczkę ({size} MB):\n{path}\n\nKarty: {cards}, lekcje: {lessons}, plany: {schedules}, "
+            "pary: {pairs}{st_info}.\nMożesz ją wysłać mailem jako załącznik.", size=f"{size:.1f}", path=path, cards=n['cards'], lessons=n['lessons'], schedules=n['schedules'], pairs=n['pairs'], st_info=st_info))
 
     def _import(self):
         c = self._child()
-        path, _ = QFileDialog.getOpenFileName(self, "Importuj zadanie domowe", os.path.expanduser("~"),
-                                              "Paczka Voxa Kids (*.voxa *.zip)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Importuj zadanie domowe"), os.path.expanduser("~"),
+                                              tr("Paczka Voxa Kids (*.voxa *.zip)"))
         if not path:
             return
         try:
@@ -350,10 +347,10 @@ class BridgeTab(QWidget):
             QMessageBox.warning(self, APP_NAME, str(e))
             return
         box = QMessageBox(self)
-        box.setWindowTitle("Importuj zadanie domowe")
+        box.setWindowTitle(tr("Importuj zadanie domowe"))
         box.setText(package.describe(man))
-        box.setInformativeText(f"Zaimportować dla dziecka: {c['name'] if c else '–'}?")
-        only = QCheckBox("Karty widoczne tylko u tego dziecka")
+        box.setInformativeText(tr("Zaimportować dla dziecka: {x}?", x=c['name'] if c else '–'))
+        only = QCheckBox(tr("Karty widoczne tylko u tego dziecka"))
         only.setChecked(True)
         box.setCheckBox(only)
         box.setStandardButtons(QMessageBox.Yes | QMessageBox.No)
@@ -362,13 +359,12 @@ class BridgeTab(QWidget):
         try:
             s = package.import_package(self.db, path, self.child_id, only.isChecked())
         except Exception as e:
-            QMessageBox.warning(self, APP_NAME, f"Import nie powiódł się:\n{e}")
+            QMessageBox.warning(self, APP_NAME, tr("Import nie powiódł się:\n{e}", e=e))
             return
-        st_imp = f", historyjki {s['stories']}" if s.get("stories") else ""
-        QMessageBox.information(self, APP_NAME, f"Zaimportowano: karty {s['cards']} (pominięte duplikaty: "
-                                f"{s['skipped']}), lekcje {s['lessons']}, plany {s['schedules']}, "
-                                f"pary {s['pairs']}{st_imp}.\n\nLekcje znajdziesz w „Ścieżce sylabowej”, plany w "
-                                f"„Planie dnia”, karty w „Kartach AAC”.")
+        st_imp = tr(", historyjki {stories}", stories=s['stories']) if s.get("stories") else ""
+        QMessageBox.information(self, APP_NAME, tr("Zaimportowano: karty {cards} (pominięte duplikaty: {skipped}), lekcje {lessons}, plany "
+            "{schedules}, pary {pairs}{st_imp}.\n\nLekcje znajdziesz w „Ścieżce sylabowej”, plany w "
+            "„Planie dnia”, karty w „Kartach AAC”.", cards=s['cards'], skipped=s['skipped'], lessons=s['lessons'], schedules=s['schedules'], pairs=s['pairs'], st_imp=st_imp))
         w = self.window()
         if hasattr(w, "caregiver"):
             w.caregiver.reload_children(self.child_id)
@@ -384,13 +380,13 @@ class BridgeTab(QWidget):
         default = os.path.join(os.path.expanduser("~"),
                                f"Raport_{tag}_{datetime.now():%Y-%m-%d}.{kind}")
         filt = "PDF (*.pdf)" if kind == "pdf" else "CSV (*.csv)"
-        path, _ = QFileDialog.getSaveFileName(self, "Zapisz raport", default, filt)
+        path, _ = QFileDialog.getSaveFileName(self, tr("Zapisz raport"), default, filt)
         if not path:
             return
         try:
             (report.write_pdf if kind == "pdf" else report.write_csv)(rep, path)
         except Exception as e:
-            QMessageBox.warning(self, APP_NAME, f"Nie udało się zapisać raportu:\n{e}")
+            QMessageBox.warning(self, APP_NAME, tr("Nie udało się zapisać raportu:\n{e}", e=e))
             return
         self._open(path)
 
@@ -404,17 +400,17 @@ class BridgeTab(QWidget):
             return
         cards = dlg.selected_cards()
         if not cards:
-            QMessageBox.information(self, APP_NAME, "Zaznacz karty do druku.")
+            QMessageBox.information(self, APP_NAME, tr("Zaznacz karty do druku."))
             return
-        path, _ = QFileDialog.getSaveFileName(self, "Zapisz karty AAC", os.path.join(
+        path, _ = QFileDialog.getSaveFileName(self, tr("Zapisz karty AAC"), os.path.join(
             os.path.expanduser("~"), f"Karty_AAC_{safe_name(c['name'])}.pdf"), "PDF (*.pdf)")
         if not path:
             return
         try:
             pecs.render_pdf(cards, path, dlg.size.currentData(), dlg.labels.isChecked(), dlg.fitz.currentData(),
-                            bool(c.get("low_stim")), dlg.cats, f"Karty AAC – {c['name']}")
+                            bool(c.get("low_stim")), dlg.cats, tr("Karty AAC – {name}", name=c['name']))
         except Exception as e:
-            QMessageBox.warning(self, APP_NAME, f"Nie udało się zapisać PDF:\n{e}")
+            QMessageBox.warning(self, APP_NAME, tr("Nie udało się zapisać PDF:\n{e}", e=e))
             return
         self._open(path)
 
@@ -437,6 +433,6 @@ class BridgeTab(QWidget):
         try:
             worksheets.render_worksheet_pdf(kind, path, level=lvl, child_name=cname)
         except Exception as e:
-            QMessageBox.warning(self, APP_NAME, f"Nie udało się zapisać PDF:\n{e}")
+            QMessageBox.warning(self, APP_NAME, tr("Nie udało się zapisać PDF:\n{e}", e=e))
             return
         self._open(path)

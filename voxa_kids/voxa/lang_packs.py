@@ -23,6 +23,7 @@ import zipfile
 
 from . import i18n
 from .config import BASE_DIR, DATA_DIR, DEFAULT_VOICE, VOICES_DIR
+from .i18n import tr
 
 PIPER_CDN_BASE = "https://huggingface.co/rhasspy/piper-voices/resolve/main"
 MAX_MODULE_BYTES = 260 * 1024 * 1024   # bezpiecznik rozmiaru pobieranego modułu (260 MB)
@@ -143,22 +144,22 @@ def _download_stream(url: str, dst_path: str, on_progress=None, cancel_check=Non
         with opener(req, timeout=30) as resp:
             total = int(resp.headers.get("Content-Length") or 0)
             if total > MAX_MODULE_BYTES:
-                raise LangPackError("Plik modułu przekracza dopuszczalny rozmiar.")
+                raise LangPackError(tr("Plik modułu przekracza dopuszczalny rozmiar."))
             with open(tmp, "wb") as out:
                 while True:
                     if cancel_check and cancel_check():
-                        raise LangPackError("Pobieranie anulowane przez użytkownika.")
+                        raise LangPackError(tr("Pobieranie anulowane przez użytkownika."))
                     chunk = resp.read(CHUNK_SIZE)
                     if not chunk:
                         break
                     done += len(chunk)
                     if done > MAX_MODULE_BYTES:
-                        raise LangPackError("Przekroczono limit rozmiaru pobieranego modułu.")
+                        raise LangPackError(tr("Przekroczono limit rozmiaru pobieranego modułu."))
                     out.write(chunk)
                     if on_progress:
                         on_progress(done, total)
         if done < 200:
-            raise LangPackError("Pobrany plik jest niekompletny lub pusty.")
+            raise LangPackError(tr("Pobrany plik jest niekompletny lub pusty."))
         os.replace(tmp, dst_path)
     except Exception:
         if os.path.exists(tmp):
@@ -227,7 +228,7 @@ def download_language_module(code: str, voices_dir: str = None, data_dir: str = 
                     json.load(f)
             except ValueError as e:
                 os.remove(dst)
-                raise LangPackError("Pobrany plik konfiguracji głosu (.onnx.json) jest uszkodzony.") from e
+                raise LangPackError(tr("Pobrany plik konfiguracji głosu (.onnx.json) jest uszkodzony.")) from e
         saved.append(dst)
     return {"code": code, "voice": voice_name, "files": saved}
 
@@ -243,14 +244,14 @@ def install_offline_pack(zip_path: str, data_dir: str = None, voices_dir: str = 
     try:
         zf = zipfile.ZipFile(zip_path)
     except (zipfile.BadZipFile, OSError) as e:
-        raise LangPackError("Wybrany plik nie jest poprawnym archiwum ZIP modułu językowego.") from e
+        raise LangPackError(tr("Wybrany plik nie jest poprawnym archiwum ZIP modułu językowego.")) from e
 
     installed = []
     total_written = 0
     try:
         infos = zf.infolist()
         if len(infos) > 25:
-            raise LangPackError("Archiwum zawiera zbyt wiele plików.")
+            raise LangPackError(tr("Archiwum zawiera zbyt wiele plików."))
         for info in infos:
             if info.is_dir():
                 continue
@@ -264,7 +265,7 @@ def install_offline_pack(zip_path: str, data_dir: str = None, voices_dir: str = 
             else:
                 continue
             if info.file_size > MAX_MODULE_BYTES:
-                raise LangPackError("Plik w paczce jest za duży.")
+                raise LangPackError(tr("Plik w paczce jest za duży."))
             dst = os.path.join(target_dir, base)
             tmp = dst + ".part"
             with zf.open(info) as src, open(tmp, "wb") as out:
@@ -274,7 +275,7 @@ def install_offline_pack(zip_path: str, data_dir: str = None, voices_dir: str = 
                         break
                     total_written += len(chunk)
                     if total_written > MAX_MODULE_BYTES:
-                        raise LangPackError("Łączny rozmiar paczki przekracza dopuszczalny limit.")
+                        raise LangPackError(tr("Łączny rozmiar paczki przekracza dopuszczalny limit."))
                     out.write(chunk)
             if base.endswith(".json"):
                 try:
@@ -289,7 +290,7 @@ def install_offline_pack(zip_path: str, data_dir: str = None, voices_dir: str = 
         zf.close()
 
     if not installed:
-        raise LangPackError("W archiwum nie znaleziono plików językowych (.json) ani modelu głosu (.onnx).")
+        raise LangPackError(tr("W archiwum nie znaleziono plików językowych (.json) ani modelu głosu (.onnx)."))
     return {"files": installed}
 
 

@@ -146,7 +146,7 @@ class ScheduleScreen(QWidget):
             QPushButton:disabled {{ color:#bbb; border-color:#ddd; }}""")
         self.btn_close.setStyleSheet(close_button(p).styleSheet())
         self.timer.low_stim = is_low_stim(self.child)
-        self.title.setText(f"📋 {self.sch['name']}" if self.sch else "📋 Plan")
+        self.title.setText(f"📋 {self.sch['name']}" if self.sch else "📋 " + tr("Plan"))
         self.db.log(child_id, "session_start", {"module": "schedule", "label": self.sch and self.sch["name"]})
         self._render()
         self._enter_step()

@@ -8,6 +8,7 @@ import weakref
 import wave
 
 import numpy as np
+from .i18n import tr
 
 _log = logging.getLogger("voxa.audio")
 
@@ -78,7 +79,7 @@ class Recorder:
 
     def start(self):
         if sd is None:
-            raise RuntimeError("Brak modułu sounddevice – nie można nagrywać.")
+            raise RuntimeError(tr("Brak modułu sounddevice – nie można nagrywać."))
         self._chunks = []
 
         def cb(indata, frames, t, status):

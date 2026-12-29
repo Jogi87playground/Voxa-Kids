@@ -77,9 +77,9 @@ class StoriesPanel(QWidget):
         self.e_emoji.setPlaceholderText("📖")
         self.e_level = QComboBox()
         for lv in (1, 2, 3):
-            self.e_level.addItem(f"Poziom {lv}", lv)
+            self.e_level.addItem(tr("Poziom {lv}", lv=lv), lv)
         top_r.addWidget(self.e_title, 1)
-        top_r.addWidget(QLabel("Emoji:"))
+        top_r.addWidget(QLabel(tr("Emoji:")))
         top_r.addWidget(self.e_emoji)
         top_r.addWidget(self.e_level)
         f.addRow(tr("Tytuł:"), top_r)
@@ -124,7 +124,7 @@ class StoriesPanel(QWidget):
         self.b_play = QPushButton("▶")
         self.b_play.setMaximumWidth(40)
         self.b_play.clicked.connect(self._play_slide)
-        media_r.addWidget(QLabel("Emoji:"))
+        media_r.addWidget(QLabel(tr("Emoji:")))
         media_r.addWidget(self.e_sl_emoji)
         media_r.addWidget(self.b_photo)
         media_r.addWidget(self.b_sym)
@@ -133,8 +133,8 @@ class StoriesPanel(QWidget):
         f.addRow(tr("Obraz i głos:"), media_r)
 
         self.lbl_builtin_note = QLabel(
-            f"<span style='color:{muted(True)}'>Historyjka wbudowana jest chroniona przed nadpisaniem – "
-            "kliknij „📋 Kopiuj do edycji”, aby dostosować ją pod własne zdjęcia i głos rodzica.</span>"
+            tr("<span style='color:{x}'>Historyjka wbudowana jest chroniona przed nadpisaniem – kliknij „📋 "
+                "Kopiuj do edycji”, aby dostosować ją pod własne zdjęcia i głos rodzica.</span>", x=muted(True))
         )
         self.lbl_builtin_note.setWordWrap(True)
         f.addRow("", self.lbl_builtin_note)
@@ -155,7 +155,7 @@ class StoriesPanel(QWidget):
         rl = QVBoxLayout(right)
         rl.addWidget(QLabel("<b>" + tr("Ostatnio czytane") + "</b>"))
         self.table = QTableWidget(0, 3)
-        self.table.setHorizontalHeaderLabels(["Kiedy", "Historyjka", "Slajdy"])
+        self.table.setHorizontalHeaderLabels([tr("Kiedy"), tr("Historyjka"), tr("Slajdy")])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.verticalHeader().setVisible(False)
@@ -185,7 +185,7 @@ class StoriesPanel(QWidget):
         for st in self._stories:
             star = "★ " if not st.get("builtin") else ""
             title = tr(st["title"]) if st.get("builtin") else st["title"]
-            self.list.addItem(f"{star}P{st.get('level', 1)} · {st.get('emoji') or '📖'} {title}  ({len(st['slides'])} sl.)")
+            self.list.addItem(f"{star}P{st.get('level', 1)} · {st.get('emoji') or '📖'} {title}" + tr("  ({n} sl.)", n=len(st["slides"])))
         self.list.blockSignals(False)
         idx = next((i for i, s in enumerate(self._stories) if s["id"] == select_id), 0)
         if self._stories:
@@ -253,10 +253,10 @@ class StoriesPanel(QWidget):
     def _new_story(self):
         self.list.clearSelection()
         self.cur_story = {
-            "id": None, "title": "Nowa historyjka", "emoji": "📖", "level": 1, "builtin": 0,
+            "id": None, "title": tr("Nowa historyjka"), "emoji": "📖", "level": 1, "builtin": 0,
             "slides": [
-                {"emoji": "🙂", "text": "Pierwszy krok historyjki."},
-                {"emoji": "⭐", "text": "Drugi krok historyjki."},
+                {"emoji": "🙂", "text": tr("Pierwszy krok historyjki.")},
+                {"emoji": "⭐", "text": tr("Drugi krok historyjki.")},
             ],
             "question": None,
         }
@@ -273,7 +273,7 @@ class StoriesPanel(QWidget):
         ]
         self.list.clearSelection()
         self.cur_story = {
-            "id": None, "title": f"{base_title} (własna)", "emoji": self.cur_story.get("emoji") or "📖",
+            "id": None, "title": tr("{base_title} (własna)", base_title=base_title), "emoji": self.cur_story.get("emoji") or "📖",
             "level": int(self.cur_story.get("level") or 1), "builtin": 0,
             "slides": slides, "question": self.cur_story.get("question"),
         }
@@ -283,9 +283,9 @@ class StoriesPanel(QWidget):
         if not self.cur_story or self.cur_story.get("builtin"):
             return
         if len(self.cur_story["slides"]) >= 8:
-            QMessageBox.information(self, APP_NAME, "Historyjka ma najwyżej 8 slajdów (żeby nie męczyć dziecka).")
+            QMessageBox.information(self, APP_NAME, tr("Historyjka ma najwyżej 8 slajdów (żeby nie męczyć dziecka)."))
             return
-        self.cur_story["slides"].append({"emoji": "🙂", "text": "Kolejny spokojny krok."})
+        self.cur_story["slides"].append({"emoji": "🙂", "text": tr("Kolejny spokojny krok.")})
         self._refresh_slides_list(len(self.cur_story["slides"]) - 1)
 
     def _move_slide(self, d: int):
@@ -302,7 +302,7 @@ class StoriesPanel(QWidget):
             return
         r = self.slides_list.currentRow()
         if len(self.cur_story["slides"]) <= 2:
-            QMessageBox.information(self, APP_NAME, "Historyjka powinna mieć co najmniej 2 slajdy.")
+            QMessageBox.information(self, APP_NAME, tr("Historyjka powinna mieć co najmniej 2 slajdy."))
             return
         if 0 <= r < len(self.cur_story["slides"]):
             del self.cur_story["slides"][r]
@@ -314,8 +314,8 @@ class StoriesPanel(QWidget):
         r = self.slides_list.currentRow()
         if r < 0:
             return
-        path, _ = QFileDialog.getOpenFileName(self, "Zdjęcie do slajdu", "",
-                                              "Obrazy (*.png *.jpg *.jpeg *.bmp *.webp)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Zdjęcie do slajdu"), "",
+                                              tr("Obrazy (*.png *.jpg *.jpeg *.bmp *.webp)"))
         if not path:
             return
         pm = QPixmap(path)
@@ -354,7 +354,7 @@ class StoriesPanel(QWidget):
             except Exception as e:
                 self._rec_dst = None
                 self.b_rec.setChecked(False)
-                QMessageBox.warning(self, APP_NAME, f"Nie można uruchomić mikrofonu:\n{e}")
+                QMessageBox.warning(self, APP_NAME, tr("Nie można uruchomić mikrofonu:\n{e}", e=e))
         else:
             self.slides_list.setEnabled(True)
             self.list.setEnabled(True)
@@ -389,7 +389,7 @@ class StoriesPanel(QWidget):
         title = self.e_title.text().strip()
         slides = [s for s in self.cur_story["slides"] if (s.get("text") or "").strip()]
         if not title or len(slides) < 2:
-            QMessageBox.information(self, APP_NAME, "Podaj tytuł i co najmniej 2 slajdy z tekstem.")
+            QMessageBox.information(self, APP_NAME, tr("Podaj tytuł i co najmniej 2 slajdy z tekstem."))
             return None
         self.cur_story.update(
             title=title,
@@ -404,7 +404,7 @@ class StoriesPanel(QWidget):
     def _delete_story(self):
         if not self.cur_story or self.cur_story.get("builtin") or not self.cur_story.get("id"):
             return
-        if QMessageBox.question(self, APP_NAME, f"Usunąć historyjkę „{self.cur_story['title']}”?") == QMessageBox.Yes:
+        if QMessageBox.question(self, APP_NAME, tr("Usunąć historyjkę „{title}”?", title=self.cur_story['title'])) == QMessageBox.Yes:
             self.db.delete_story(self.cur_story["id"])
             self.reload()
 

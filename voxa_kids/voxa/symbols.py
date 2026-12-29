@@ -17,6 +17,7 @@ import unicodedata
 import zipfile
 
 from .config import ASSETS_DIR, DATA_DIR
+from .i18n import tr
 
 BUILTIN_DIR = os.path.join(ASSETS_DIR, "symbols")
 ALLOWED_EXT = (".svg", ".png", ".jpg", ".jpeg", ".webp", ".bmp")
@@ -227,10 +228,10 @@ def import_pack(src_path: str, data_dir: str = None) -> dict:
                 continue
             count += 1
             if count > MAX_PACK_FILES:
-                raise SymbolPackError("Paczka symboli zawiera za dużo plików.")
+                raise SymbolPackError(tr("Paczka symboli zawiera za dużo plików."))
             sz = os.path.getsize(p)
             if sz > MAX_PACK_FILE or total + sz > MAX_PACK_TOTAL:
-                raise SymbolPackError("Paczka symboli jest za duża.")
+                raise SymbolPackError(tr("Paczka symboli jest za duża."))
             data = open(p, "rb").read()
             ext = os.path.splitext(safe)[1].lstrip(".")
             if not _valid_bytes(ext, data):
@@ -248,13 +249,13 @@ def import_pack(src_path: str, data_dir: str = None) -> dict:
     try:
         zf = zipfile.ZipFile(src_path)
     except (zipfile.BadZipFile, OSError) as e:
-        raise SymbolPackError("To nie jest poprawny plik ZIP z symbolami.") from e
+        raise SymbolPackError(tr("To nie jest poprawny plik ZIP z symbolami.")) from e
     try:
         infos = zf.infolist()
         if len(infos) > MAX_PACK_FILES:
-            raise SymbolPackError("Paczka symboli zawiera za dużo plików.")
+            raise SymbolPackError(tr("Paczka symboli zawiera za dużo plików."))
         if any(i.file_size > MAX_PACK_FILE for i in infos) or sum(i.file_size for i in infos) > MAX_PACK_TOTAL:
-            raise SymbolPackError("Paczka symboli jest za duża.")
+            raise SymbolPackError(tr("Paczka symboli jest za duża."))
         total = 0
         for info in infos:
             if info.is_dir():
@@ -278,7 +279,7 @@ def import_pack(src_path: str, data_dir: str = None) -> dict:
             with zf.open(info) as src:
                 data = src.read(MAX_PACK_FILE + 1)
             if len(data) > MAX_PACK_FILE or total + len(data) > MAX_PACK_TOTAL:
-                raise SymbolPackError("Paczka symboli jest za duża.")
+                raise SymbolPackError(tr("Paczka symboli jest za duża."))
             ext = os.path.splitext(safe)[1].lstrip(".")
             if not _valid_bytes(ext, data):
                 skipped += 1

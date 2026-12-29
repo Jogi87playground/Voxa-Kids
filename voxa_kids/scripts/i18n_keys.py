@@ -119,6 +119,33 @@ def data_keys():
         if hint:
             keys.add(hint)
     keys |= set(intake.TR_EXTRA)
+    # v1.0.2: Panel Opiekuna – listy i opisy zapisane w danych
+    from voxa import fitzgerald, progression, rewards
+    from voxa.bridge.report import DISCLAIMER as REPORT_DISCLAIMER
+    from voxa.config import PACES
+    from voxa.modules.biofeedback import games_breath
+    from voxa.modules.biofeedback.analyzer import KINDS as SOUND_KINDS
+    from voxa.modules.biofeedback.catalog import GAME_HELP, GAMES
+    from voxa.modules.comprehension.data import PROMPT_NAMES
+    from voxa.modules.schedule.panel import KINDS as PLAN_KINDS
+    from voxa.modules.syllables.data import BUILTIN_LESSONS, STAGES
+    from voxa.ui.log_tab import EVENT_NAMES
+    from voxa.ui.support_tab import LINKS
+    keys |= {p["description"] for p in PROFILES.values()} | {p["name"] for p in PACES.values()}
+    keys |= {REPORT_DISCLAIMER} | set(EVENT_NAMES.values()) | set(PLAN_KINDS.values()) | set(PROMPT_NAMES.values())
+    keys |= {v[0] for v in fitzgerald.POS.values()} | set(fitzgerald.MODES.values())
+    keys |= {v[0] for v in rewards.REWARDS.values()}
+    keys |= set(progression.STEP_MODES.values()) | {t.title for t in progression.TRACKS.values()}
+    for name, desc in GAMES.values():
+        keys |= {name, desc}
+    for h in GAME_HELP.values():
+        keys |= set(h.values())
+    keys |= {v[1] for v in games_breath.PETS.values()} | {v[2] for v in games_breath.PACES.values()}
+    keys |= set(games_breath.MODES.values()) | {v for v in SOUND_KINDS.values() if v}
+    for name, desc in STAGES.values():
+        keys |= {name, desc}
+    keys |= {les[1] for les in BUILTIN_LESSONS}
+    keys |= {link[1] for link in LINKS}
     return keys
 
 

@@ -72,10 +72,10 @@ class ReadingPanel(QWidget):
         b_save = QPushButton(tr("💾 Zapisz ustawienia"))
         b_save.clicked.connect(self.save)
         f.addRow("", b_save)
-        note = QLabel(f"<span style='color:{muted(True)}'>Litery idą w kolejności jak w elementarzu: najpierw "
-                      "samogłoski i łatwe spółgłoski. Możesz też ćwiczyć osobno polskie znaki (ą, ć, ę, ł, ń, ó, ś, ź, ż) "
-                      "oraz litery wizualnie podobne (b–d–p–g, m–n, l–ł). Lektor czyta nazwę litery; głoskę najlepiej "
-                      "pokazać dziecku samemu.</span>")
+        note = QLabel(tr("<span style='color:{x}'>Litery idą w kolejności jak w elementarzu: najpierw samogłoski i "
+            "łatwe spółgłoski. Możesz też ćwiczyć osobno polskie znaki (ą, ć, ę, ł, ń, ó, ś, ź, ż) oraz "
+            "litery wizualnie podobne (b–d–p–g, m–n, l–ł). Lektor czyta nazwę litery; głoskę najlepiej "
+            "pokazać dziecku samemu.</span>", x=muted(True)))
         note.setWordWrap(True)
         f.addRow(note)
         mid.addWidget(s)
@@ -83,9 +83,9 @@ class ReadingPanel(QWidget):
         root.addLayout(mid, 4)
 
         right = QVBoxLayout()
-        right.addWidget(QLabel("<b>Historia</b> (za pierwszym razem / wszystkie próby)"))
+        right.addWidget(QLabel(tr("<b>Historia</b> (za pierwszym razem / wszystkie próby)")))
         self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(["Kiedy", "Ćwiczenie", "Wynik", "Trudne"])
+        self.table.setHorizontalHeaderLabels([tr("Kiedy"), tr("Ćwiczenie"), tr("Wynik"), tr("Trudne")])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.verticalHeader().setVisible(False)
@@ -123,7 +123,7 @@ class ReadingPanel(QWidget):
         for r, row in enumerate(rows):
             p = json.loads(row["payload"])
             hard = sorted({str(i["target"]) for i in p.get("items", []) if not i.get("ok")})
-            vals = [row["ts"].replace("T", " ")[:16], p.get("label", ""),
+            vals = [row["ts"].replace("T", " ")[:16], tr(p.get("label", "")),
                     f"{p.get('correct_first', 0)} / {p.get('trials', 0)}", ", ".join(hard[:6]) or "–"]
             for c, v in enumerate(vals):
                 self.table.setItem(r, c, QTableWidgetItem(str(v)))

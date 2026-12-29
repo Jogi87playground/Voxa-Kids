@@ -10,6 +10,7 @@ from .data import PROMPT_NAMES, all_pairs
 from .screen import MODES, comp_settings
 from ...progression import base_changed, track_note
 from ...ui.theme import muted
+from ...i18n import tr
 
 
 class ComprehensionPanel(QWidget):
@@ -22,69 +23,68 @@ class ComprehensionPanel(QWidget):
         root = QHBoxLayout(self)
         left = QVBoxLayout()
 
-        g = QGroupBox("Uruchom w Trybie Dziecka")
+        g = QGroupBox(tr("Uruchom w Trybie Dziecka"))
         gl = QVBoxLayout(g)
         for key, name in MODES.items():
-            b = QPushButton(name)
+            b = QPushButton(tr(name))
             b.setMinimumHeight(52)
             b.setStyleSheet("font-size:17px; font-weight:bold; text-align:left; padding-left:14px;")
             b.clicked.connect(lambda _=False, k=key: (self.save(), self.startGame.emit(k)))
             gl.addWidget(b)
-        gl.addWidget(QLabel(f"<span style='color:{muted(True)}'>Lektor mówi słowo, dziecko dotyka obrazka. "
-                            "Bez dźwięków błędu: po pomyłce polecenie jest powtarzane, po drugiej "
-                            "właściwa karta zostaje podświetlona.</span>"))
+        gl.addWidget(QLabel(tr("<span style='color:{x}'>Lektor mówi słowo, dziecko dotyka obrazka. Bez dźwięków błędu: po "
+            "pomyłce polecenie jest powtarzane, po drugiej właściwa karta zostaje podświetlona.</span>", x=muted(True))))
         left.addWidget(g)
 
-        s = QGroupBox("Ustawienia dla tego dziecka")
+        s = QGroupBox(tr("Ustawienia dla tego dziecka"))
         f = QFormLayout(s)
         self.choices = QSpinBox()
         self.choices.setRange(2, 4)
-        self.choices.setSuffix(" karty do wyboru")
-        f.addRow("„Pokaż, gdzie jest…”:", self.choices)
+        self.choices.setSuffix(tr(" karty do wyboru"))
+        f.addRow(tr("„Pokaż, gdzie jest…”:"), self.choices)
         self.step_note = QLabel()
         self.step_note.setWordWrap(True)
         f.addRow("", self.step_note)
         self.trials = QSpinBox()
         self.trials.setRange(3, 30)
-        self.trials.setSuffix(" prób")
-        f.addRow("Długość ćwiczenia:", self.trials)
+        self.trials.setSuffix(tr(" prób"))
+        f.addRow(tr("Długość ćwiczenia:"), self.trials)
         self.prompt = QComboBox()
         for k, n in PROMPT_NAMES.items():
-            self.prompt.addItem(n, k)
-        f.addRow("Polecenie lektora:", self.prompt)
-        self.labels = QCheckBox("Pokazuj podpisy pod obrazkami (ułatwienie dla czytających)")
+            self.prompt.addItem(tr(n), k)
+        f.addRow(tr("Polecenie lektora:"), self.prompt)
+        self.labels = QCheckBox(tr("Pokazuj podpisy pod obrazkami (ułatwienie dla czytających)"))
         f.addRow("", self.labels)
-        self.only_img = QCheckBox("Tylko karty ze zdjęciem lub piktogramem (bez emoji)")
+        self.only_img = QCheckBox(tr("Tylko karty ze zdjęciem lub piktogramem (bez emoji)"))
         f.addRow("", self.only_img)
         self.cats = QListWidget()
         self.cats.setMaximumHeight(150)
-        f.addRow("Kategorie słów:", self.cats)
-        b_save = QPushButton("💾 Zapisz ustawienia")
+        f.addRow(tr("Kategorie słów:"), self.cats)
+        b_save = QPushButton(tr("💾 Zapisz ustawienia"))
         b_save.clicked.connect(self.save)
         f.addRow("", b_save)
         left.addWidget(s)
         root.addLayout(left, 5)
 
-        mid = QGroupBox("Pary minimalne (słuch fonematyczny)")
+        mid = QGroupBox(tr("Pary minimalne (słuch fonematyczny)"))
         ml = QVBoxLayout(mid)
         self.pairs = QListWidget()
         ml.addWidget(self.pairs, 1)
         row = QHBoxLayout()
-        b_add = QPushButton("+ Własna para")
+        b_add = QPushButton(tr("+ Własna para"))
         b_add.clicked.connect(self._add_pair)
-        b_del = QPushButton("Usuń własną parę")
+        b_del = QPushButton(tr("Usuń własną parę"))
         b_del.clicked.connect(self._del_pair)
         row.addWidget(b_add)
         row.addWidget(b_del)
         ml.addLayout(row)
-        ml.addWidget(QLabel(f"<span style='color:{muted()}'>Zaznacz pary do ćwiczenia. Obrazek pochodzi z karty "
-                            "o tej samej nazwie (zdjęcie/symbol), a gdy jej brak – z emoji.</span>"))
+        ml.addWidget(QLabel(tr("<span style='color:{muted}'>Zaznacz pary do ćwiczenia. Obrazek pochodzi z karty o tej samej "
+            "nazwie (zdjęcie/symbol), a gdy jej brak – z emoji.</span>", muted=muted())))
         root.addWidget(mid, 4)
 
         right = QVBoxLayout()
-        right.addWidget(QLabel("<b>Historia</b> (za pierwszym razem / wszystkie próby)"))
+        right.addWidget(QLabel(tr("<b>Historia</b> (za pierwszym razem / wszystkie próby)")))
         self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(["Kiedy", "Ćwiczenie", "Wynik", "Trudne słowa"])
+        self.table.setHorizontalHeaderLabels([tr("Kiedy"), tr("Ćwiczenie"), tr("Wynik"), tr("Trudne słowa")])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.verticalHeader().setVisible(False)
@@ -103,7 +103,7 @@ class ComprehensionPanel(QWidget):
         self.only_img.setChecked(bool(cfg["only_images"]))
         self.cats.clear()
         for c in self.db.list_categories():
-            it = QListWidgetItem(f"{c.get('emoji') or ''} {c['name']}")
+            it = QListWidgetItem(f"{c.get('emoji') or ''} {tr(c['name'])}")
             it.setData(Qt.UserRole, c["name"])
             it.setFlags(it.flags() | Qt.ItemIsUserCheckable)
             it.setCheckState(Qt.Checked if c["name"] in (cfg["categories"] or []) else Qt.Unchecked)
@@ -118,7 +118,7 @@ class ComprehensionPanel(QWidget):
         for p in all_pairs(self.db.get_json("comp_pairs", [])):
             key = f"{p['a']['label']}|{p['b']['label']}"
             it = QListWidgetItem(f"{p['a']['emoji']} {p['a']['label']}  –  {p['b']['emoji']} {p['b']['label']}"
-                                 f"   ({p.get('contrast') or 'własna'})" + ("  ✎" if p["custom"] else ""))
+                                 f"   ({p.get('contrast') or tr('własna')})" + ("  ✎" if p["custom"] else ""))
             it.setData(Qt.UserRole, key)
             it.setData(Qt.UserRole + 1, p["custom"])
             it.setFlags(it.flags() | Qt.ItemIsUserCheckable)
@@ -139,15 +139,15 @@ class ComprehensionPanel(QWidget):
             "show_labels": self.labels.isChecked(), "only_images": self.only_img.isChecked()})
 
     def _add_pair(self):
-        a, ok = QInputDialog.getText(self, "Własna para", "Pierwsze słowo (np. „koza”):")
+        a, ok = QInputDialog.getText(self, tr("Własna para"), tr("Pierwsze słowo (np. „koza”):"))
         if not ok or not a.strip():
             return
-        b, ok = QInputDialog.getText(self, "Własna para", "Drugie słowo (np. „kosa”):")
+        b, ok = QInputDialog.getText(self, tr("Własna para"), tr("Drugie słowo (np. „kosa”):"))
         if not ok or not b.strip():
             return
-        ea, _ = QInputDialog.getText(self, "Własna para", f"Emoji dla „{a.strip()}” (opcjonalnie):")
-        eb, _ = QInputDialog.getText(self, "Własna para", f"Emoji dla „{b.strip()}” (opcjonalnie):")
-        con, _ = QInputDialog.getText(self, "Własna para", "Kontrast głosek (np. „z – s”, opcjonalnie):")
+        ea, _ = QInputDialog.getText(self, tr("Własna para"), tr("Emoji dla „{x}” (opcjonalnie):", x=a.strip()))
+        eb, _ = QInputDialog.getText(self, tr("Własna para"), tr("Emoji dla „{x}” (opcjonalnie):", x=b.strip()))
+        con, _ = QInputDialog.getText(self, tr("Własna para"), tr("Kontrast głosek (np. „z – s”, opcjonalnie):"))
         custom = self.db.get_json("comp_pairs", []) or []
         custom.append({"contrast": con.strip(), "a": {"label": a.strip(), "emoji": ea.strip() or "⬜"},
                        "b": {"label": b.strip(), "emoji": eb.strip() or "⬜"}})
@@ -158,7 +158,7 @@ class ComprehensionPanel(QWidget):
     def _del_pair(self):
         it = self.pairs.currentItem()
         if not it or not it.data(Qt.UserRole + 1):
-            QMessageBox.information(self, "Pary minimalne", "Zaznacz własną parę (oznaczoną ✎).")
+            QMessageBox.information(self, tr("Pary minimalne"), tr("Zaznacz własną parę (oznaczoną ✎)."))
             return
         key = it.data(Qt.UserRole)
         existing = self.db.get_json("comp_pairs", []) or []
@@ -187,7 +187,7 @@ class ComprehensionPanel(QWidget):
         for r, row in enumerate(rows):
             p = json.loads(row["payload"])
             hard = sorted({i["target"] for i in p.get("items", []) if not i.get("ok")})
-            vals = [row["ts"].replace("T", " ")[:16], p.get("label", ""),
-                    f"{p.get('correct_first', 0)} / {p.get('trials', 0)}", ", ".join(hard[:6]) or "–"]
+            vals = [row["ts"].replace("T", " ")[:16], tr(p.get("label", "")),
+                    f"{p.get('correct_first', 0)} / {p.get('trials', 0)}", ", ".join(tr(h) for h in hard[:6]) or "–"]
             for c, v in enumerate(vals):
                 self.table.setItem(r, c, QTableWidgetItem(str(v)))

@@ -14,6 +14,7 @@ import sqlite3
 import tempfile
 import zipfile
 from datetime import datetime
+from ..i18n import tr
 
 try:
     import pyzipper
@@ -43,7 +44,7 @@ def backup_name(now=None):
 def create_backup(db, dest_path, password: str = None):
     """Tworzy kopię. Zwraca ścieżkę pliku."""
     if password and pyzipper is None:
-        raise BackupError("Kopia z hasłem wymaga pakietu pyzipper.")
+        raise BackupError(tr("Kopia z hasłem wymaga pakietu pyzipper."))
     tmpdir = tempfile.mkdtemp(prefix="voxa_bak_")
     try:
         snap = os.path.join(tmpdir, "voxa.db")
@@ -91,7 +92,7 @@ def _open(path, password):
                 zf.setpassword(password.encode("utf-8"))
         return zf
     except (zipfile.BadZipFile, OSError) as e:
-        raise BackupError("To nie jest poprawny plik kopii zapasowej.") from e
+        raise BackupError(tr("To nie jest poprawny plik kopii zapasowej.")) from e
 
 
 def is_encrypted(path) -> bool:
@@ -124,7 +125,7 @@ def _safe_target(stage: str, name: str) -> str:
     except ValueError:            # różne dyski / napędy – z definicji poza katalogiem
         inside = False
     if not inside or target == root:
-        raise BackupError("Kopia zapasowa zawiera niedozwoloną ścieżkę pliku.")
+        raise BackupError(tr("Kopia zapasowa zawiera niedozwoloną ścieżkę pliku."))
     return target
 
 
@@ -135,12 +136,12 @@ def stage_restore(path, data_dir, password: str = None):
     try:
         infos = zf.infolist()
         if len(infos) > MAX_ENTRIES:
-            raise BackupError("Kopia zawiera za dużo plików.")
+            raise BackupError(tr("Kopia zawiera za dużo plików."))
         if any(i.file_size > MAX_FILE for i in infos) or sum(i.file_size for i in infos) > MAX_TOTAL:
-            raise BackupError("Kopia jest za duża po rozpakowaniu.")
+            raise BackupError(tr("Kopia jest za duża po rozpakowaniu."))
         names = [i.filename for i in infos]
         if "voxa.db" not in names:
-            raise BackupError("W pliku nie ma bazy voxa.db – to nie jest kopia Voxa Kids.")
+            raise BackupError(tr("W pliku nie ma bazy voxa.db – to nie jest kopia Voxa Kids."))
         shutil.rmtree(stage, ignore_errors=True)
         os.makedirs(stage)
         total = 0
@@ -157,11 +158,11 @@ def stage_restore(path, data_dir, password: str = None):
                         written += len(chunk)
                         total += len(chunk)
                         if written > MAX_FILE or total > MAX_TOTAL:
-                            raise BackupError("Kopia jest za duża po rozpakowaniu.")
+                            raise BackupError(tr("Kopia jest za duża po rozpakowaniu."))
                         out.write(chunk)
     except RuntimeError as e:   # złe hasło
         shutil.rmtree(stage, ignore_errors=True)
-        raise BackupError("Nieprawidłowe hasło do kopii zapasowej." if "password" in str(e).lower() or
+        raise BackupError(tr("Nieprawidłowe hasło do kopii zapasowej.") if "password" in str(e).lower() or
                           "Bad password" in str(e) else str(e)) from e
     except BackupError:
         shutil.rmtree(stage, ignore_errors=True)
@@ -177,7 +178,7 @@ def stage_restore(path, data_dir, password: str = None):
         ok, has = False, 0
     if not ok or not has:
         shutil.rmtree(stage, ignore_errors=True)
-        raise BackupError("Baza w kopii jest uszkodzona.")
+        raise BackupError(tr("Baza w kopii jest uszkodzona."))
     with open(os.path.join(data_dir, MARKER), "w", encoding="utf-8") as f:
         json.dump({"source": os.path.basename(path), "staged": datetime.now().isoformat(timespec="seconds")}, f)
     return stage

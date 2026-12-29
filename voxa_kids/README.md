@@ -166,8 +166,10 @@ od razu Tryb Dziecka właściwego profilu (bez PIN-u na wejściu, wyjście jak z
   w folderze danych użytkownika (`lang\` w folderze danych) mają pierwszeństwo.
 - Język wybiera się w **Ustawienia → Język programu**; zmiana działa po ponownym uruchomieniu.
 - Przetłumaczone: wszystko, co widzi dziecko (Tryb Dziecka, „Cisza”, rytuał, „Rozumienie mowy”,
-  „Litery i czytanie”), zakładki i przyciski Panelu Opiekuna oraz cały wywiad. Pozostałe opisy
-  w panelu są jeszcze po polsku. Karty AAC i lekcje sylabowe zostają w języku, w którym je zapisano.
+  „Litery i czytanie”) oraz cały Panel Opiekuna: zakładki, opisy, podpowiedzi, komunikaty, wywiad
+  i raport PDF. Po polsku zostają treści związane z polską wymową (lekcje sylabowe, pary minimalne)
+  oraz własne karty i lekcje, które zostają w języku, w którym je zapisano. Tłumaczenia to wersja
+  robocza – teksty terapeutyczne powinien sprawdzić logopeda, dla którego to język ojczysty.
 - „Litery i czytanie” ma treści dla każdego języka: alfabet angielski (26 liter) i rosyjski (33),
   słowa z sylabami i zdania. Chiński nie ma alfabetu, więc działa tam czytanie słów i układanie zdań.
 - Głos lektora dla języka (`en_US-ljspeech-medium`, `ru_RU-denis-medium`)

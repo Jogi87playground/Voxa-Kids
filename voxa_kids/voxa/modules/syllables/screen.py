@@ -136,7 +136,7 @@ class LessonScreen(QWidget):
         self.btn_close.setStyleSheet(close_button(p).styleSheet())
         self.mouth.low_stim = self.low
         style_restart(self.b_restart, p, self.low)
-        self.title.setText(f"🔤 {self.lesson['name']}")
+        self.title.setText(f"🔤 {tr(self.lesson['name'])}")
         self.idx = 0
         self.stars = 0
         self.sounds = 0

@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QCheckBox, QHBoxLayout, QHeaderView, QLabel, QLis
 from ..vocabulary import LEVELS
 from .exercise_levels import ExerciseLevels
 from .theme import muted
+from ..i18n import tr
 
 ADVANCE_RATIO = 0.8  # sugerowany próg zaliczenia poziomu
 
@@ -26,10 +27,10 @@ class LevelsTab(QWidget):
         self.inner = QTabWidget()
         outer.addWidget(self.inner)
         words_page = QWidget()
-        self.inner.addTab(words_page, "Słownik (karty AAC)")
+        self.inner.addTab(words_page, tr("Słownik (karty AAC)"))
         self.exercises = ExerciseLevels(db)
         self.exercises.countChanged.connect(self._exercise_count)
-        self.inner.addTab(self.exercises, "Ćwiczenia")
+        self.inner.addTab(self.exercises, tr("Ćwiczenia"))
         root = QVBoxLayout(words_page)
         head = QHBoxLayout()
         self.h_level = QLabel()
@@ -39,9 +40,9 @@ class LevelsTab(QWidget):
         head.addWidget(self.h_level)
         head.addSpacing(20)
         head.addWidget(self.h_total, 1)
-        self.b_down = QPushButton("⬇ Poziom niżej")
+        self.b_down = QPushButton(tr("⬇ Poziom niżej"))
         self.b_down.clicked.connect(lambda: self._change_level(-1))
-        self.b_up = QPushButton("⬆ Przejdź na poziom wyżej")
+        self.b_up = QPushButton(tr("⬆ Przejdź na poziom wyżej"))
         self.b_up.setStyleSheet("font-weight:bold; padding:8px 14px;")
         self.b_up.clicked.connect(lambda: self._change_level(1))
         head.addWidget(self.b_down)
@@ -50,7 +51,7 @@ class LevelsTab(QWidget):
 
         body = QHBoxLayout()
         left = QVBoxLayout()
-        left.addWidget(QLabel("<b>Poziomy</b>"))
+        left.addWidget(QLabel(tr("<b>Poziomy</b>")))
         self.levels = QListWidget()
         self.levels.setMaximumWidth(330)
         self.levels.currentRowChanged.connect(lambda _: self._load_words())
@@ -67,19 +68,19 @@ class LevelsTab(QWidget):
         self.w_title = QLabel()
         self.w_title.setStyleSheet("font-weight:bold;")
         self.w_bar = QProgressBar()
-        self.w_bar.setFormat("%v / %m zaliczonych")
+        self.w_bar.setFormat(tr("%v / %m zaliczonych"))
         top.addWidget(self.w_title)
         top.addWidget(self.w_bar, 1)
-        b_all = QPushButton("Zalicz wszystkie")
+        b_all = QPushButton(tr("Zalicz wszystkie"))
         b_all.clicked.connect(lambda: self._mark_all(True))
-        b_none = QPushButton("Odznacz wszystkie")
+        b_none = QPushButton(tr("Odznacz wszystkie"))
         b_none.clicked.connect(lambda: self._mark_all(False))
         top.addWidget(b_all)
         top.addWidget(b_none)
         right.addLayout(top)
         self.table = QTableWidget(0, 5)
-        self.table.setHorizontalHeaderLabels(["Zaliczone", "Słowo", "Kategoria", "Ćwiczone (dotknięcia)",
-                                              "Data zaliczenia"])
+        self.table.setHorizontalHeaderLabels([tr("Zaliczone"), tr("Słowo"), tr("Kategoria"), tr("Ćwiczone (dotknięcia)"),
+                                              tr("Data zaliczenia")])
         hh = self.table.horizontalHeader()
         hh.setSectionResizeMode(QHeaderView.ResizeToContents)
         hh.setSectionResizeMode(1, QHeaderView.Stretch)
@@ -87,9 +88,9 @@ class LevelsTab(QWidget):
         self.table.setEditTriggers(QTableWidget.NoEditTriggers)
         self.table.setSelectionMode(QTableWidget.NoSelection)
         right.addWidget(self.table, 1)
-        hint = QLabel("Zaznacz słowo jako zaliczone, gdy dziecko rozumie je i używa (wskazuje, wybiera "
-                      "kartę albo mówi) w kilku różnych sytuacjach. Zaliczone słowa tworzą zasób dziecka. "
-                      f"Po zaliczeniu ok. {int(ADVANCE_RATIO * 100)}% słów poziomu warto odblokować następny.")
+        hint = QLabel(tr("Zaznacz słowo jako zaliczone, gdy dziecko rozumie je i używa (wskazuje, wybiera kartę albo "
+            "mówi) w kilku różnych sytuacjach. Zaliczone słowa tworzą zasób dziecka. Po zaliczeniu ok. "
+            "{x}% słów poziomu warto odblokować następny.", x=int(ADVANCE_RATIO * 100)))
         hint.setWordWrap(True)
         hint.setStyleSheet(f"color:{muted()};")
         right.addWidget(hint)
@@ -102,16 +103,15 @@ class LevelsTab(QWidget):
         self.refresh(select_current=True)
 
     def _exercise_count(self, n):
-        self.inner.setTabText(1, f"Ćwiczenia (propozycje: {n})" if n else "Ćwiczenia")
+        self.inner.setTabText(1, tr("Ćwiczenia (propozycje: {n})", n=n) if n else tr("Ćwiczenia"))
 
     def _set_total(self, cur, summ):
         """Zasób słów i podpowiedź, że poziom słownika jest już opanowany (zatwierdza zawsze opiekun)."""
         done, total = summ.get(cur, (0, 0))
         ready = bool(total) and done / total >= ADVANCE_RATIO and cur < max(LEVELS)
         self.h_total.setText(
-            f"Zasób słów dziecka: <b>{sum(d for d, _ in summ.values())}</b> zaliczonych z "
-            f"{sum(t for _, t in summ.values())}" +
-            (f" · <b>✅ Dziecko jest gotowe na poziom {cur + 1}</b>" if ready else ""))
+            tr("Zasób słów dziecka: <b>{x}</b> zaliczonych z {x2}", x=sum(d for d, _ in summ.values()), x2=sum(t for _, t in summ.values())) +
+            (tr(" · <b>✅ Dziecko jest gotowe na poziom {x}</b>", x=cur + 1) if ready else ""))
 
     def refresh(self, select_current=False):
         if not self.child_id:
@@ -126,7 +126,7 @@ class LevelsTab(QWidget):
         for lvl, (name, _) in LEVELS.items():
             done, total = summ.get(lvl, (0, 0))
             mark = "▶ " if lvl == cur else ("🔓 " if lvl < cur else "🔒 ")
-            it = QListWidgetItem(f"{mark}Poziom {lvl} · {name}\n      {done}/{total} zaliczonych")
+            it = QListWidgetItem(tr("{mark}Poziom {lvl} · {name}\n      {done}/{total} zaliczonych", mark=mark, lvl=lvl, name=tr(name), done=done, total=total))
             if lvl == cur:
                 f = it.font()
                 f.setBold(True)
@@ -134,7 +134,7 @@ class LevelsTab(QWidget):
             self.levels.addItem(it)
         self.levels.blockSignals(False)
         self.levels.setCurrentRow(cur - 1 if select_current or row < 0 else row)
-        self.h_level.setText(f"<b>{child['name']}</b> · poziom {cur}: {LEVELS[cur][0]}")
+        self.h_level.setText(tr("<b>{name}</b> · poziom {cur}: {x}", name=child['name'], cur=cur, x=tr(LEVELS[cur][0])))
         self._set_total(cur, summ)
         self.b_up.setEnabled(cur < max(LEVELS))
         self.b_down.setEnabled(cur > 1)
@@ -147,9 +147,9 @@ class LevelsTab(QWidget):
         if not self.child_id or self.levels.currentRow() < 0:
             return
         lvl = self._sel_level()
-        self.l_desc.setText(f"<b>Poziom {lvl}: {LEVELS[lvl][0]}</b><br>{LEVELS[lvl][1]}")
+        self.l_desc.setText(tr("<b>Poziom {lvl}: {x}</b><br>{x2}", lvl=lvl, x=tr(LEVELS[lvl][0]), x2=tr(LEVELS[lvl][1])))
         self._rows = self.db.level_words(self.child_id, lvl)
-        self.w_title.setText(f"Słowa poziomu {lvl}")
+        self.w_title.setText(tr("Słowa poziomu {lvl}", lvl=lvl))
         self.table.clearContents()
         self.table.setRowCount(len(self._rows))
         for r, w in enumerate(self._rows):
@@ -162,7 +162,7 @@ class LevelsTab(QWidget):
             hl.setAlignment(Qt.AlignCenter)
             hl.addWidget(cb)
             self.table.setCellWidget(r, 0, host)
-            vals = [f"{w.get('emoji') or '⬜'}  {w['label']}", w.get("category") or "",
+            vals = [f"{w.get('emoji') or '⬜'}  {tr(w['label'])}", tr(w.get("category") or ""),
                     str(w["practiced"] or 0), (w.get("mastered_at") or "").replace("T", " ")[:16]]
             for c, v in enumerate(vals, start=1):
                 self.table.setItem(r, c, QTableWidgetItem(v))
@@ -199,7 +199,7 @@ class LevelsTab(QWidget):
             if it is not None:
                 done, total = summ.get(lvl, (0, 0))
                 mark = "▶ " if lvl == cur else ("🔓 " if lvl < cur else "🔒 ")
-                it.setText(f"{mark}Poziom {lvl} · {name}\n      {done}/{total} zaliczonych")
+                it.setText(tr("{mark}Poziom {lvl} · {name}\n      {done}/{total} zaliczonych", mark=mark, lvl=lvl, name=tr(name), done=done, total=total))
         self._set_total(cur, summ)
 
     def _refresh_list_counts(self):
@@ -227,10 +227,9 @@ class LevelsTab(QWidget):
             ratio = done / total if total else 1.0
             if ratio < ADVANCE_RATIO:
                 q = QMessageBox.question(
-                    self, "Poziom wyżej",
-                    f"Na poziomie {cur} zaliczono {done} z {total} słów ({ratio:.0%}). "
-                    f"Zalecane jest ok. {int(ADVANCE_RATIO * 100)}%.\n\n"
-                    f"Czy mimo to odblokować poziom {new}? Słowa z poprzednich poziomów zostają.")
+                    self, tr("Poziom wyżej"),
+                    tr("Na poziomie {cur} zaliczono {done} z {total} słów ({ratio}). Zalecane jest ok. {x}%.\n\nCzy "
+                        "mimo to odblokować poziom {new}? Słowa z poprzednich poziomów zostają.", cur=cur, done=done, total=total, ratio=f"{ratio:.0%}", x=int(ADVANCE_RATIO * 100), new=new))
                 if q != QMessageBox.Yes:
                     return
         self.db.update_child(self.child_id, current_level=new)

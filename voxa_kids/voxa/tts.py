@@ -17,6 +17,7 @@ import sys
 import threading
 
 from .config import BASE_DIR, DEFAULT_VOICE, TTS_CACHE_DIR
+from .i18n import tr
 
 _log = logging.getLogger("voxa.tts")
 
@@ -90,9 +91,9 @@ class TTSEngine:
         if b == "piper":
             return f"Piper TTS – {os.path.basename(self.model_path)}"
         if b == "sapi":
-            why = "brak programu lektora" if piper_command() is None else "brak modelu głosu"
-            return f"Windows SAPI (zastępczo: {why})"
-        return "Brak lektora – zainstaluj piper-tts i pobierz model głosu"
+            why = tr("brak programu lektora") if piper_command() is None else tr("brak modelu głosu")
+            return tr("Windows SAPI (zastępczo: {why})", why=why)
+        return tr("Brak lektora – zainstaluj piper-tts i pobierz model głosu")
 
     def set_model(self, path):
         with self._lock:

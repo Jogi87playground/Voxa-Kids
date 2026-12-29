@@ -15,6 +15,7 @@ import zipfile
 from datetime import datetime
 
 from .. import APP_NAME, APP_VERSION
+from ..i18n import tr
 
 FORMAT = "voxa-package"
 VERSION = 1
@@ -158,7 +159,7 @@ def _read_entry(zf, name, limit=MAX_FILE):
     with zf.open(name) as src:
         data = src.read(limit + 1)
     if len(data) > limit:
-        raise PackageError("Paczka jest za duża.")
+        raise PackageError(tr("Paczka jest za duża."))
     return data
 
 
@@ -166,21 +167,21 @@ def read_manifest(path):
     try:
         zf = zipfile.ZipFile(path)
     except (zipfile.BadZipFile, OSError) as e:
-        raise PackageError("To nie jest poprawna paczka .voxa (uszkodzony plik ZIP).") from e
+        raise PackageError(tr("To nie jest poprawna paczka .voxa (uszkodzony plik ZIP).")) from e
     try:
         infos = zf.infolist()
         if len(infos) > MAX_ENTRIES:
-            raise PackageError("Paczka ma za dużo plików.")
+            raise PackageError(tr("Paczka ma za dużo plików."))
         if sum(i.file_size for i in infos) > MAX_TOTAL or any(i.file_size > MAX_FILE for i in infos):
-            raise PackageError("Paczka jest za duża.")
+            raise PackageError(tr("Paczka jest za duża."))
         try:
             man = json.loads(_read_entry(zf, "manifest.json", MAX_FILE).decode("utf-8"))
         except (KeyError, ValueError) as e:
-            raise PackageError("W paczce brakuje poprawnego pliku manifest.json.") from e
+            raise PackageError(tr("W paczce brakuje poprawnego pliku manifest.json.")) from e
         if man.get("format") != FORMAT:
-            raise PackageError("To nie jest paczka Voxa Kids.")
+            raise PackageError(tr("To nie jest paczka Voxa Kids."))
         if int(man.get("version", 0)) > VERSION:
-            raise PackageError("Paczka pochodzi z nowszej wersji Voxa Kids. Zaktualizuj program.")
+            raise PackageError(tr("Paczka pochodzi z nowszej wersji Voxa Kids. Zaktualizuj program."))
         return zf, man
     except Exception:
         zf.close()
@@ -188,12 +189,12 @@ def read_manifest(path):
 
 
 def describe(man) -> str:
-    parts = [f"karty: {len(man.get('cards', []))}", f"lekcje: {len(man.get('lessons', []))}",
-             f"plany: {len(man.get('schedules', []))}", f"pary minimalne: {len(man.get('pairs', []))}"]
+    parts = [tr("karty: {cards}", cards=len(man.get('cards', []))), tr("lekcje: {lessons}", lessons=len(man.get('lessons', []))),
+             tr("plany: {schedules}", schedules=len(man.get('schedules', []))), tr("pary minimalne: {pairs}", pairs=len(man.get('pairs', [])))]
     if man.get("stories"):
-        parts.append(f"historyjki: {len(man['stories'])}")
-    head = man.get("title") or "Zadanie domowe"
-    note = f"\n\nNotatka od terapeuty:\n{man['note']}" if man.get("note") else ""
+        parts.append(tr("historyjki: {n}", n=len(man['stories'])))
+    head = man.get("title") or tr("Zadanie domowe")
+    note = tr("\n\nNotatka od terapeuty:\n{note}", note=man['note']) if man.get("note") else ""
     return f"{head}\n({man.get('created', '')[:10]}, {man.get('app', '')})\n" + ", ".join(parts) + note
 
 
@@ -220,7 +221,7 @@ def import_package(db, path, child_id=None, only_for_child=True):
             data = _read_entry(zf, name, MAX_FILE)
             total_read += len(data)
             if total_read > MAX_TOTAL:
-                raise PackageError("Paczka jest za duża.")
+                raise PackageError(tr("Paczka jest za duża."))
             ext = name.rsplit(".", 1)[1]
             head = data[:256].lstrip()
             if ext == "svg":
@@ -269,9 +270,9 @@ def import_package(db, path, child_id=None, only_for_child=True):
         existing = {l["name"] for l in db.list_lessons()}
         lesson_ids = []
         for les in man.get("lessons", []):
-            name = str(les.get("name") or "Lekcja")[:80]
+            name = str(les.get("name") or tr("Lekcja"))[:80]
             while name in existing:
-                name += " (zadanie domowe)"
+                name += tr(" (zadanie domowe)")
             existing.add(name)
             items = []
             for it in les.get("items", []):
@@ -294,9 +295,9 @@ def import_package(db, path, child_id=None, only_for_child=True):
         story_ids = []
         stories_imported = 0
         for st_in in man.get("stories", []):
-            title_s = str(st_in.get("title") or "Historyjka")[:100]
+            title_s = str(st_in.get("title") or tr("Historyjka"))[:100]
             while title_s in existing_stories:
-                title_s += " (zadanie domowe)"
+                title_s += tr(" (zadanie domowe)")
             existing_stories.add(title_s)
             slides = []
             for sl in (st_in.get("slides") or [])[:8]:
@@ -384,7 +385,7 @@ def import_package(db, path, child_id=None, only_for_child=True):
                 step["action"] = act
                 steps.append(step)
             if steps:
-                db.save_schedule({"child_id": child_id, "name": str(sch.get("name") or "Plan")[:80],
+                db.save_schedule({"child_id": child_id, "name": str(sch.get("name") or tr("Plan"))[:80],
                                   "kind": "first_then" if sch.get("kind") == "first_then" and len(steps) == 2 else "day",
                                   "steps": steps})
                 summary["schedules"] += 1
@@ -409,8 +410,7 @@ def import_package(db, path, child_id=None, only_for_child=True):
         zf.close()
     if child_id:
         db.log(child_id, "package_imported", {"label": man.get("title") or os.path.basename(path), **summary})
-    db.log_audit("package_imported", f"Zaimportowano paczkę: {man.get('title') or os.path.basename(path)} "
-                 f"(karty: {summary['cards']}, lekcje: {summary['lessons']})")
+    db.log_audit("package_imported", tr("Zaimportowano paczkę: {title} (karty: {cards}, lekcje: {lessons})", title=man.get('title') or os.path.basename(path), cards=summary['cards'], lessons=summary['lessons']))
     return summary
 
 
@@ -420,7 +420,7 @@ def export_hard_words_package(db, child_id, path, days=30, now=None):
     rep = report.build_report(db, child_id, days=days, now=now, pseudonymize=True)
     hard_words = [w for w, _n in rep.get("comp_hard", [])]
     if not hard_words:
-        raise PackageError("Brak zapisanych trudnych słów z modułu Rozumienia mowy w wybranym okresie.")
+        raise PackageError(tr("Brak zapisanych trudnych słów z modułu Rozumienia mowy w wybranym okresie."))
     cards = db.list_cards(child_id=child_id, include_inactive=True)
     by_lbl = {}
     for c in cards:
@@ -429,11 +429,11 @@ def export_hard_words_package(db, child_id, path, days=30, now=None):
             by_lbl[k] = c["id"]
     card_ids = [by_lbl[w.strip().lower()] for w in hard_words if w.strip().lower() in by_lbl]
     if not card_ids:
-        raise PackageError("Nie znaleziono pasujących kart AAC dla trudnych słów z raportu.")
+        raise PackageError(tr("Nie znaleziono pasujących kart AAC dla trudnych słów z raportu."))
     stamp = (now or datetime.now()).strftime("%d.%m.%Y")
-    title = f"Powtórka trudnych słów ({stamp})"
-    note = ("Automatycznie wygenerowany zestaw słów sprawiających trudność w Rozumieniu mowy: "
-            + ", ".join(hard_words) + ". Paczka nie zawiera danych osobowych dziecka.")
+    title = tr("Powtórka trudnych słów ({stamp})", stamp=stamp)
+    note = (tr("Automatycznie wygenerowany zestaw słów sprawiających trudność w Rozumieniu mowy: ")
+            + ", ".join(hard_words) + tr(". Paczka nie zawiera danych osobowych dziecka."))
     counts = export_package(db, path, card_ids=card_ids, title=title, note=note)
     counts["words"] = hard_words
     return counts

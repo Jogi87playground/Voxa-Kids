@@ -11,6 +11,7 @@ from .security import PinResult, hash_pin, verify_pin  # noqa: F401  (hash_pin: 
 from .vocabulary import CATEGORIES, VOCAB_VERSION, iter_vocab
 from .modules.stories.data import BUILTIN_STORIES, STORY_VERSION
 from .modules.syllables.data import BUILTIN_LESSONS, SYLLABLE_VERSION
+from .i18n import tr
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS settings (
@@ -481,7 +482,7 @@ class Database:
 
     def set_pin(self, pin: str):
         if not security.valid_new_pin(pin):
-            raise ValueError("PIN musi mieć od 4 do 8 cyfr.")
+            raise ValueError(tr("PIN musi mieć od 4 do 8 cyfr."))
         self.set_setting("pin_hash", hash_pin(pin))
         self.log_audit("pin_changed", "Zmieniono PIN opiekuna")
 
@@ -507,7 +508,7 @@ class Database:
         if self.pin_locked_seconds() > 0:
             return False
         if not security.valid_new_pin(new_pin or ""):
-            raise ValueError("PIN musi mieć od 4 do 8 cyfr.")
+            raise ValueError(tr("PIN musi mieć od 4 do 8 cyfr."))
         stored = self.get_setting("pin_recovery_hash")
         if not stored or not security.verify_recovery_code(code or "", stored):
             fails = int(self.get_setting("pin_fails", "0") or 0) + 1

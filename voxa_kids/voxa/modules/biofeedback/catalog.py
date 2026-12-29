@@ -3,6 +3,7 @@ from .games import GAME_CLASSES as _BASE, GAMES
 from .games_breath import BREATH_CLASSES
 from .games_calm import CALM_CLASSES
 from .games_extra import EXTRA_CLASSES
+from ...i18n import tr
 
 GAME_CLASSES = {**_BASE, **EXTRA_CLASSES, **BREATH_CLASSES, **CALM_CLASSES}
 GAMES["sleep"] = ("🌙 Usypianie misia",
@@ -126,8 +127,6 @@ GAME_HELP = {
 def help_html(key: str) -> str:
     name, desc = GAMES[key]
     hp = GAME_HELP.get(key, {})
-    return (f"<h2 style='margin:0'>{name}</h2>"
-            f"<p style='font-size:20px'><b>Jak grać:</b> {hp.get('how', desc)}</p>"
-            f"<p><b>Co ćwiczy:</b> {hp.get('trains', '')}</p>"
-            f"<p><b>Wskazówka dla dorosłego:</b> {hp.get('tip', '')}</p>"
-            "<p style='opacity:0.75'>Każda próba się liczy. Nie ma porażek ani dźwięków błędu.</p>")
+    return (tr("<h2 style='margin:0'>{name}</h2><p style='font-size:20px'><b>Jak grać:</b> "
+        "{how}</p><p><b>Co ćwiczy:</b> {trains}</p><p><b>Wskazówka dla dorosłego:</b> {tip}</p><p "
+        "style='opacity:0.75'>Każda próba się liczy. Nie ma porażek ani dźwięków błędu.</p>", name=tr(name), how=tr(hp.get('how', desc)), trains=tr(hp.get('trains', '')), tip=tr(hp.get('tip', ''))))

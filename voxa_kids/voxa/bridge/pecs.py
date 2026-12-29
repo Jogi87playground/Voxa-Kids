@@ -12,6 +12,7 @@ from PySide6.QtGui import (QColor, QFont, QImage, QPageLayout, QPageSize, QPaint
 
 from .. import APP_NAME, APP_VERSION, fitzgerald, symbols
 from ..speaker import abs_media
+from ..i18n import tr
 
 DPI = 300
 MM = DPI / 25.4
@@ -50,7 +51,7 @@ def render_pdf(cards, path, size_cm=5, labels=True, fitz_mode="off", low_stim=Fa
     w.setPageSize(QPageSize(QPageSize.A4))
     w.setPageMargins(QMarginsF(0, 0, 0, 0), QPageLayout.Millimeter)
     w.setResolution(DPI)
-    w.setTitle(title or "Karty AAC do druku")
+    w.setTitle(title or tr("Karty AAC do druku"))
     w.setCreator(f"{APP_NAME} {APP_VERSION}")
     p = QPainter(w)
     p.setRenderHint(QPainter.Antialiasing)
@@ -81,7 +82,7 @@ def render_pdf(cards, path, size_cm=5, labels=True, fitz_mode="off", low_stim=Fa
         f.setPixelSize(int(2.6 * MM))
         p.setFont(f)
         p.setPen(QColor("#777"))
-        foot = f"{title or 'Karty AAC'} · {APP_NAME} · strona {page + 1}/{pages} · wytnij wzdłuż linii przerywanych"
+        foot = tr("{x} · {app_name} · strona {x2}/{pages} · wytnij wzdłuż linii przerywanych", x=title or tr("Karty AAC"), app_name=APP_NAME, x2=page + 1, pages=pages)
         p.drawText(QRectF(10 * MM, 297 * MM - 16 * MM, 190 * MM, 12 * MM), Qt.AlignCenter | Qt.TextWordWrap, foot)
     p.end()
     return pages
@@ -109,8 +110,8 @@ def _draw_card(p, card, cell, labels, fitz_mode, low_stim, category):
     if img is None:
         img = emoji_image(card.get("emoji") or "⬜", 512)
     s = img.size().scaled(inner.size().toSize(), Qt.KeepAspectRatio)
-    tr = QRectF(inner.center().x() - s.width() / 2, inner.center().y() - s.height() / 2, s.width(), s.height())
-    p.drawImage(tr, img)
+    text_rect = QRectF(inner.center().x() - s.width() / 2, inner.center().y() - s.height() / 2, s.width(), s.height())
+    p.drawImage(text_rect, img)
     if labels:
         f = QFont("Segoe UI")
         f.setBold(True)

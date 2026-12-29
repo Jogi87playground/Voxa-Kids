@@ -14,6 +14,7 @@ from .. import APP_NAME, APP_VERSION
 from ..config import PROFILES, THERAPY_NOTE
 from .. import intake
 from ..vocabulary import LEVELS
+from ..i18n import tr
 
 DISCLAIMER = ("Raport wygenerowany lokalnie przez Voxa Kids. Program uzupełnia terapię i komunikację między "
               "gabinetem a domem; nie zastępuje diagnozy ani terapii logopedycznej. Dane liczbowe opisują "
@@ -141,8 +142,8 @@ def build_report(db, child_id, days=30, now=None, pseudonymize=False):
     display_child = f"ID-{int(child_id):03d}" if pseudonymize else child["name"]
     return {
         "child": display_child, "pseudonymized": bool(pseudonymize),
-        "profile": PROFILES.get(child["profile"], {}).get("name", child["profile"]),
-        "level": level, "level_name": LEVELS.get(level, ("", ""))[0],
+        "profile": tr(PROFILES.get(child["profile"], {}).get("name", child["profile"])),
+        "level": level, "level_name": tr(LEVELS.get(level, ("", ""))[0]),
         "from": since.date().isoformat(), "to": now.date().isoformat(), "days": days,
         "generated": now.strftime("%Y-%m-%d %H:%M"),
         "active_days": len([d for d in daily if d["minutes"] or d["taps"] or d["games"] or d["lessons"]
@@ -152,11 +153,11 @@ def build_report(db, child_id, days=30, now=None, pseudonymize=False):
         "total_minutes": round(sum(secs.values()) / 60, 1),
         "taps": sum(taps.values()), "sentences": sum(d["sentences"] for d in daily),
         "top_cards": taps.most_common(10),
-        "words_mastered": sorted(k for k, v in mastered.items() if v),
+        "words_mastered": sorted(tr(k) for k, v in mastered.items() if v),
         "levels": {lv: summ.get(lv, (0, 0)) for lv in sorted(LEVELS)},
         "lesson_sessions": len(lesson_runs),
         "lesson_finished": sum(1 for p in lesson_runs if p.get("finished")),
-        "lessons_mastered": sorted(k for k, v in lessons_m.items() if v),
+        "lessons_mastered": sorted(tr(k) for k, v in lessons_m.items() if v),
         "bio_sessions": len(bio), "bio_games": games.most_common(),
         "mean_phonation_s": round(sum(durs) / len(durs), 2) if durs else 0.0,
         "longest_phonation_s": round(max((float(p.get("longest_s", 0)) for p in bio), default=0.0), 2),
@@ -204,20 +205,20 @@ def build_report(db, child_id, days=30, now=None, pseudonymize=False):
 def write_csv(rep, path):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f, delimiter=";")
-        w.writerow([f"{APP_NAME} – raport postępów", rep["child"]])
-        w.writerow(["Okres", f"{rep['from']} – {rep['to']}"])
+        w.writerow([tr("{app_name} – raport postępów", app_name=APP_NAME), rep["child"]])
+        w.writerow([tr("Okres"), f"{rep['from']} – {rep['to']}"])
         w.writerow([])
-        w.writerow(["Podsumowanie", "Wartość"])
+        w.writerow([tr("Podsumowanie"), tr("Wartość")])
         for k, v in summary_rows(rep):
             w.writerow([k, v])
         w.writerow([])
-        w.writerow(["Dzień", "Minuty ćwiczeń", "Dotknięcia kart", "Zdania", "Gry głosowe", "Lekcje sylabowe",
-                    "Rozumienie (dobrze/próby)", "Czytanie (dobrze/próby)", "Matematyka (dobrze/próby)"])
+        w.writerow([tr("Dzień"), tr("Minuty ćwiczeń"), tr("Dotknięcia kart"), tr("Zdania"), tr("Gry głosowe"), tr("Lekcje sylabowe"),
+                    tr("Rozumienie (dobrze/próby)"), tr("Czytanie (dobrze/próby)"), tr("Matematyka (dobrze/próby)")])
         for d in rep["daily"]:
             w.writerow([d["day"], str(d["minutes"]).replace(".", ","), d["taps"], d["sentences"], d["games"],
                         d["lessons"], d["comp"], d.get("reading", ""), d.get("math", "")])
         w.writerow([])
-        w.writerow(["Najczęściej używane karty AAC", "Liczba"])
+        w.writerow([tr("Najczęściej używane karty AAC"), tr("Liczba")])
         for label, n in rep["top_cards"]:
             w.writerow([label, n])
     return path
@@ -226,44 +227,44 @@ def write_csv(rep, path):
 def summary_rows(rep):
     acc = f"{rep['comp_accuracy']}% ({rep['comp_correct']}/{rep['comp_trials']})" if rep["comp_trials"] else "–"
     return [
-        ("Profil", rep["profile"]),
-        ("Poziom słownika", f"{rep['level']} · {rep['level_name']}"),
-        ("Dni aktywne", rep["active_days"]),
-        ("Łączny czas ćwiczeń (min)", str(rep["total_minutes"]).replace(".", ",")),
-        ("Dotknięcia kart AAC", rep["taps"]),
-        ("Wypowiedziane zdania", rep["sentences"]),
-        ("Słowa zaliczone w okresie", len(rep["words_mastered"])),
-        ("Lekcje sylabowe (sesje / ukończone)", f"{rep['lesson_sessions']} / {rep['lesson_finished']}"),
-        ("Lekcje zaliczone w okresie", len(rep["lessons_mastered"])),
-        ("Gry głosowe (sesje)", rep["bio_sessions"]),
-        ("Średnia długość dźwięku/fonacji (s)", str(rep["mean_phonation_s"]).replace(".", ",")),
-        ("Najdłuższa fonacja (s)", str(rep["longest_phonation_s"]).replace(".", ",")),
-        ("Średnia wysokość głosu F0 (Hz)", rep["f0_mean"] or "–"),
-        ("Rozumienie mowy – za pierwszym razem", acc),
-        ("Litery i czytanie (sesje, za pierwszym razem)",
+        (tr("Profil"), rep["profile"]),
+        (tr("Poziom słownika"), f"{rep['level']} · {rep['level_name']}"),
+        (tr("Dni aktywne"), rep["active_days"]),
+        (tr("Łączny czas ćwiczeń (min)"), str(rep["total_minutes"]).replace(".", ",")),
+        (tr("Dotknięcia kart AAC"), rep["taps"]),
+        (tr("Wypowiedziane zdania"), rep["sentences"]),
+        (tr("Słowa zaliczone w okresie"), len(rep["words_mastered"])),
+        (tr("Lekcje sylabowe (sesje / ukończone)"), f"{rep['lesson_sessions']} / {rep['lesson_finished']}"),
+        (tr("Lekcje zaliczone w okresie"), len(rep["lessons_mastered"])),
+        (tr("Gry głosowe (sesje)"), rep["bio_sessions"]),
+        (tr("Średnia długość dźwięku/fonacji (s)"), str(rep["mean_phonation_s"]).replace(".", ",")),
+        (tr("Najdłuższa fonacja (s)"), str(rep["longest_phonation_s"]).replace(".", ",")),
+        (tr("Średnia wysokość głosu F0 (Hz)"), rep["f0_mean"] or "–"),
+        (tr("Rozumienie mowy – za pierwszym razem"), acc),
+        (tr("Litery i czytanie (sesje, za pierwszym razem)"),
          f"{rep.get('reading_sessions', 0)} · {rep.get('reading_correct', 0)}/{rep.get('reading_trials', 0)}"
          if rep.get("reading_trials") else "–"),
-        ("Matematyka i metody świata (sesje, za pierwszym razem)",
+        (tr("Matematyka i metody świata (sesje, za pierwszym razem)"),
          f"{rep.get('math_sessions', 0)} · {rep.get('math_correct', 0)}/{rep.get('math_trials', 0)}"
          if rep.get("math_trials") else "–"),
-        ("Pisanie po śladzie (sesje, samodzielnie)",
+        (tr("Pisanie po śladzie (sesje, samodzielnie)"),
          f"{rep.get('tracing_sessions', 0)} · {rep.get('tracing_correct', 0)}/{rep.get('tracing_trials', 0)}"
          if rep.get("tracing_trials") else "–"),
-        ("Zegar i sklepik (sesje, za pierwszym razem)",
+        (tr("Zegar i sklepik (sesje, za pierwszym razem)"),
          f"{rep.get('life_sessions', 0)} · {rep.get('life_correct', 0)}/{rep.get('life_trials', 0)}"
          if rep.get("life_trials") else "–"),
-        ("Szeregi i logika (sesje, za pierwszym razem)",
+        (tr("Szeregi i logika (sesje, za pierwszym razem)"),
          f"{rep.get('logic_sessions', 0)} · {rep.get('logic_correct', 0)}/{rep.get('logic_trials', 0)}"
          if rep.get("logic_trials") else "–"),
-        ("Historyjki społeczne (sesje / ukończone)",
+        (tr("Historyjki społeczne (sesje / ukończone)"),
          f"{rep.get('story_sessions', 0)} / {rep.get('story_finished', 0)}"
          if rep.get("story_sessions") else "–"),
-        ("Plan dnia – odhaczone kroki", f"{rep['plan_steps_done']} / {rep['plan_steps']}" if rep["plan_steps"] else "–"),
-        ("Długość sesji (ustawiona)", f"{rep['session_minutes']} min" if rep.get("session_minutes") else "bez limitu"),
-        ("Gry głosowe", "dozwolone" if rep.get("voice_games", True) else "zablokowane w profilu"),
-        ("Ćwiczenia zaczęte od nowa przez dziecko (w tym po pomyłce)",
+        (tr("Plan dnia – odhaczone kroki"), f"{rep['plan_steps_done']} / {rep['plan_steps']}" if rep["plan_steps"] else "–"),
+        (tr("Długość sesji (ustawiona)"), tr("{session_minutes} min", session_minutes=rep['session_minutes']) if rep.get("session_minutes") else tr("bez limitu")),
+        (tr("Gry głosowe"), tr("dozwolone") if rep.get("voice_games", True) else tr("zablokowane w profilu")),
+        (tr("Ćwiczenia zaczęte od nowa przez dziecko (w tym po pomyłce)"),
          f"{rep.get('restarts', 0)} ({rep.get('restarts_after_mistake', 0)})" if rep.get("restarts") else "–"),
-        ("Sesje zakończone: limit czasu / STOP", f"{rep.get('ended_by_limit', 0)} / {rep.get('ended_by_stop', 0)}"),
+        (tr("Sesje zakończone: limit czasu / STOP"), f"{rep.get('ended_by_limit', 0)} / {rep.get('ended_by_stop', 0)}"),
     ]
 
 
@@ -274,52 +275,53 @@ def to_html(rep):
            "td,th{border:1px solid #bbb;padding:3px 6px} th{background:#FDE7C2;text-align:left}"
            ".muted{color:#666;font-size:8pt}")
     out = [f"<html><head><style>{css}</style></head><body>",
-           f"<h1>Raport postępów – {e(rep['child'])}</h1>",
-           f"<p>Okres: <b>{rep['from']} – {rep['to']}</b> ({rep['days']} dni) · wygenerowano {e(rep['generated'])}"
-           f" · {APP_NAME} {APP_VERSION}</p>",
-           "<h2>Podsumowanie</h2><table>"]
+           tr("<h1>Raport postępów – {x}</h1>", x=e(rep['child'])),
+           tr("<p>Okres: <b>{start} – {to}</b> ({days} dni) · wygenerowano {x} · {app_name} "
+               "{app_version}</p>", start=rep['from'], to=rep['to'], days=rep['days'], x=e(rep['generated']), app_name=APP_NAME, app_version=APP_VERSION),
+           tr("<h2>Podsumowanie</h2><table>")]
     out += [f"<tr><td>{e(str(k))}</td><td><b>{e(str(v))}</b></td></tr>" for k, v in summary_rows(rep)]
     out.append("</table>")
-    out.append("<h2>Poziomy słownika (zaliczone / wszystkie słowa)</h2><table><tr>")
-    out += [f"<th>P{lv} {e(LEVELS[lv][0])}</th>" for lv in rep["levels"]]
+    out.append(tr("<h2>Poziomy słownika (zaliczone / wszystkie słowa)</h2><table><tr>"))
+    out += [f"<th>P{lv} {e(tr(LEVELS[lv][0]))}</th>" for lv in rep["levels"]]
     out.append("</tr><tr>")
     out += [f"<td>{d} / {t}</td>" for d, t in rep["levels"].values()]
     out.append("</tr></table>")
     if rep["top_cards"]:
-        out.append("<h2>Najczęściej używane karty AAC</h2><p>" +
-                   ", ".join(f"{e(l)} ({n})" for l, n in rep["top_cards"]) + "</p>")
+        out.append(tr("<h2>Najczęściej używane karty AAC</h2><p>") +
+                   ", ".join(f"{e(tr(l))} ({n})" for l, n in rep["top_cards"]) + "</p>")
     if rep["words_mastered"]:
-        out.append("<h2>Słowa zaliczone w tym okresie</h2><p>" + e(", ".join(rep["words_mastered"])) + "</p>")
+        out.append(tr("<h2>Słowa zaliczone w tym okresie</h2><p>") + e(", ".join(rep["words_mastered"])) + "</p>")
     if rep["lessons_mastered"]:
-        out.append("<h2>Lekcje sylabowe zaliczone</h2><p>" + e(", ".join(rep["lessons_mastered"])) + "</p>")
+        out.append(tr("<h2>Lekcje sylabowe zaliczone</h2><p>") + e(", ".join(rep["lessons_mastered"])) + "</p>")
     if rep["bio_games"]:
-        out.append("<h2>Gry głosowe</h2><p>" + ", ".join(f"{e(str(g))}: {n}×" for g, n in rep["bio_games"]) + "</p>")
+        out.append(tr("<h2>Gry głosowe</h2><p>") + ", ".join(f"{e(tr(str(g)))}: {n}×" for g, n in rep["bio_games"]) + "</p>")
     if rep["comp_hard"]:
-        out.append("<h2>Rozumienie mowy – słowa sprawiające trudność</h2><p>" +
-                   ", ".join(f"{e(str(w))} ({n})" for w, n in rep["comp_hard"]) + "</p>")
+        out.append(tr("<h2>Rozumienie mowy – słowa sprawiające trudność</h2><p>") +
+                   ", ".join(f"{e(tr(str(w)))} ({n})" for w, n in rep["comp_hard"]) + "</p>")
     if rep.get("math_methods"):
         from ..modules.math.data import METHOD_META
-        m_txt = ", ".join(f"{METHOD_META.get(m, {}).get('country', m)} ({n}×)" for m, n in rep["math_methods"])
-        out.append(f"<h2>Poznane metody liczenia ze świata</h2><p>{e(m_txt)}</p>")
+        m_txt = ", ".join(f"{tr(METHOD_META.get(m, {}).get('country', m))} ({n}×)" for m, n in rep["math_methods"])
+        out.append(tr("<h2>Poznane metody liczenia ze świata</h2><p>{x}</p>", x=e(m_txt)))
     if rep.get("calm_needs"):
-        out.append("<h2>Komunikaty z ekranu „Cisza”</h2><p>" +
-                   ", ".join(f"{e(str(w))} ({n}×)" for w, n in rep["calm_needs"]) + "</p>")
-    out.append("<h2>Dzień po dniu</h2><table><tr><th>Dzień</th><th>Minuty</th><th>Karty</th><th>Zdania</th>"
-               "<th>Gry</th><th>Lekcje</th><th>Rozumienie</th><th>Czytanie</th><th>Matematyka</th></tr>")
+        out.append(tr("<h2>Komunikaty z ekranu „Cisza”</h2><p>") +
+                   ", ".join(f"{e(tr(str(w)))} ({n}×)" for w, n in rep["calm_needs"]) + "</p>")
+    out.append(tr("<h2>Dzień po "
+        "dniu</h2><table><tr><th>Dzień</th><th>Minuty</th><th>Karty</th><th>Zdania</th><th>Gry</th><t"
+        "h>Lekcje</th><th>Rozumienie</th><th>Czytanie</th><th>Matematyka</th></tr>"))
     for d in rep["daily"]:
         out.append(f"<tr><td>{d['day']}</td><td>{d['minutes']}</td><td>{d['taps']}</td><td>{d['sentences']}</td>"
                    f"<td>{d['games']}</td><td>{d['lessons']}</td><td>{d['comp']}</td>"
                    f"<td>{d.get('reading', '')}</td><td>{d.get('math', '')}</td></tr>")
     if not rep["daily"]:
-        out.append("<tr><td colspan='9'>Brak zapisanych ćwiczeń w tym okresie.</td></tr>")
+        out.append(tr("<tr><td colspan='9'>Brak zapisanych ćwiczeń w tym okresie.</td></tr>"))
     out.append("</table>")
     if rep.get("intake"):
-        out.append(f"<h2>Wywiad „Poznajmy dziecko” ({e(rep.get('intake_at') or '')})</h2><table>")
+        out.append(tr("<h2>Wywiad „Poznajmy dziecko” ({intake_at})</h2><table>", intake_at=e(rep.get('intake_at') or '')))
         out += [f"<tr><td>{e(q)}</td><td>{e(a)}</td></tr>" for q, a in rep["intake"]]
         out.append("</table>")
-    out.append(f"<h2>Ważne dla rodzica</h2><p>{e(THERAPY_NOTE)}</p>")
-    out.append("<h2>Uwagi terapeuty / rodzica</h2><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>")
-    out.append(f"<p class='muted'>{e(DISCLAIMER)}</p></body></html>")
+    out.append(tr("<h2>Ważne dla rodzica</h2><p>{x}</p>", x=e(tr(THERAPY_NOTE))))
+    out.append(tr("<h2>Uwagi terapeuty / rodzica</h2><p>&nbsp;</p><p>&nbsp;</p><p>&nbsp;</p>"))
+    out.append(f"<p class='muted'>{e(tr(DISCLAIMER))}</p></body></html>")
     return "".join(out)
 
 
@@ -331,7 +333,7 @@ def write_pdf(rep, path):
     w.setPageSize(QPageSize(QPageSize.A4))
     w.setPageMargins(QMarginsF(15, 15, 15, 15), QPageLayout.Millimeter)
     w.setResolution(150)
-    w.setTitle(f"Raport postępów – {rep['child']}")
+    w.setTitle(tr("Raport postępów – {child}", child=rep['child']))
     w.setCreator(f"{APP_NAME} {APP_VERSION}")
     doc = QTextDocument()
     doc.setHtml(to_html(rep))

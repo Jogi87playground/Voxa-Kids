@@ -14,6 +14,7 @@ from ...config import DATA_DIR, RECORDINGS_DIR
 from ...speaker import abs_media
 from .data import CONSONANTS, STAGES, VOWELS, parts, spoken
 from ...ui.theme import muted
+from ...i18n import tr
 
 
 class SyllablePanel(QWidget):
@@ -33,25 +34,25 @@ class SyllablePanel(QWidget):
         # ----- lewa: lista lekcji -----
         left = QWidget()
         ll = QVBoxLayout(left)
-        ll.addWidget(QLabel("<b>Lekcje</b> (etapy od najłatwiejszego)"))
+        ll.addWidget(QLabel(tr("<b>Lekcje</b> (etapy od najłatwiejszego)")))
         self.tree = QTreeWidget()
-        self.tree.setHeaderLabels(["Lekcja", "Postęp"])
+        self.tree.setHeaderLabels([tr("Lekcja"), tr("Postęp")])
         self.tree.setColumnWidth(0, 230)
         self.tree.currentItemChanged.connect(self._selected)
         ll.addWidget(self.tree, 1)
-        self.b_run = QPushButton("▶  Uruchom lekcję w Trybie Dziecka")
+        self.b_run = QPushButton(tr("▶  Uruchom lekcję w Trybie Dziecka"))
         self.b_run.setStyleSheet("background:#F28C38; color:white; font-weight:bold; padding:10px; "
                                  "border-radius:8px; font-size:14px;")
         self.b_run.clicked.connect(lambda: self.lesson and self.lesson.get("id") and
                                    self.startLesson.emit(self.lesson["id"]))
         ll.addWidget(self.b_run)
-        self.b_master = QPushButton("✓ Zalicz lekcję")
+        self.b_master = QPushButton(tr("✓ Zalicz lekcję"))
         self.b_master.clicked.connect(self._toggle_master)
         ll.addWidget(self.b_master)
         row = QHBoxLayout()
-        b_new = QPushButton("+ Nowa lekcja")
+        b_new = QPushButton(tr("+ Nowa lekcja"))
         b_new.clicked.connect(self._new)
-        b_dup = QPushButton("Duplikuj")
+        b_dup = QPushButton(tr("Duplikuj"))
         b_dup.clicked.connect(self._duplicate)
         row.addWidget(b_new)
         row.addWidget(b_dup)
@@ -59,15 +60,15 @@ class SyllablePanel(QWidget):
         split.addWidget(left)
 
         # ----- prawa: kreator -----
-        right = QGroupBox("Kreator lekcji")
+        right = QGroupBox(tr("Kreator lekcji"))
         f = QFormLayout(right)
         self.e_name = QLineEdit()
-        f.addRow("Nazwa:", self.e_name)
+        f.addRow(tr("Nazwa:"), self.e_name)
         self.e_stage = QComboBox()
         for k, (n, _) in STAGES.items():
-            self.e_stage.addItem(f"{k} · {n}", k)
+            self.e_stage.addItem(f"{k} · {tr(n)}", k)
         self.e_stage.currentIndexChanged.connect(self._stage_desc)
-        f.addRow("Etap:", self.e_stage)
+        f.addRow(tr("Etap:"), self.e_stage)
         self.stage_desc = QLabel()
         self.stage_desc.setWordWrap(True)
         self.stage_desc.setStyleSheet(f"color:{muted()};")
@@ -81,12 +82,12 @@ class SyllablePanel(QWidget):
         side = QVBoxLayout()
         self._rec_lock_widgets = [self.tree, self.items]
         for text, fn in (("▲", lambda: self._move(-1)), ("▼", lambda: self._move(1)),
-                         ("Usuń", self._remove_item), ("▶ Odsłuchaj", self._preview)):
+                         (tr("Usuń"), self._remove_item), (tr("▶ Odsłuchaj"), self._preview)):
             b = QPushButton(text)
             b.clicked.connect(fn)
             side.addWidget(b)
             self._rec_lock_widgets.append(b)
-        self.b_rec = QPushButton("● Nagraj głos")
+        self.b_rec = QPushButton(tr("● Nagraj głos"))
         self.b_rec.setCheckable(True)
         self.b_rec.setEnabled(audio_available())
         self.b_rec.toggled.connect(self._toggle_rec)
@@ -98,20 +99,20 @@ class SyllablePanel(QWidget):
         side.addWidget(self.rec_level)
         side.addStretch(1)
         il.addLayout(side)
-        f.addRow("Elementy:", il)
+        f.addRow(tr("Elementy:"), il)
 
         add = QHBoxLayout()
         self.e_item = QLineEdit()
-        self.e_item.setPlaceholderText("np. ma-ma, ko-tek, To ma-ma.  (myślnik dzieli sylaby)")
+        self.e_item.setPlaceholderText(tr("np. ma-ma, ko-tek, To ma-ma.  (myślnik dzieli sylaby)"))
         self.e_item.returnPressed.connect(self._add_item)
-        b_add = QPushButton("Dodaj")
+        b_add = QPushButton(tr("Dodaj"))
         b_add.clicked.connect(self._add_item)
         self._rec_lock_widgets.append(b_add)
         add.addWidget(self.e_item, 1)
         add.addWidget(b_add)
-        f.addRow("Nowy element:", add)
+        f.addRow(tr("Nowy element:"), add)
 
-        gen = QGroupBox("Generator sylab otwartych")
+        gen = QGroupBox(tr("Generator sylab otwartych"))
         gl = QGridLayout(gen)
         self.cons_boxes = {}
         for i, c in enumerate(CONSONANTS):
@@ -126,24 +127,24 @@ class SyllablePanel(QWidget):
             cb.setStyleSheet("color:#C0392B; font-weight:bold;")
             self.vow_boxes[v] = cb
             gl.addWidget(cb, r, i)
-        b_gen = QPushButton("Dodaj sylaby do lekcji")
+        b_gen = QPushButton(tr("Dodaj sylaby do lekcji"))
         b_gen.clicked.connect(self._generate)
         self._rec_lock_widgets.append(b_gen)
         gl.addWidget(b_gen, r, 7, 1, 5)
         f.addRow(gen)
 
         bb = QHBoxLayout()
-        b_save = QPushButton("💾 Zapisz lekcję")
+        b_save = QPushButton(tr("💾 Zapisz lekcję"))
         b_save.clicked.connect(self._save)
-        self.b_del = QPushButton("Usuń lekcję")
+        self.b_del = QPushButton(tr("Usuń lekcję"))
         self.b_del.clicked.connect(self._delete)
         bb.addWidget(b_save)
         bb.addStretch(1)
         bb.addWidget(self.b_del)
         f.addRow(bb)
-        self.info = QLabel("Lektor czyta element wolno, sylaba po sylabie, a potem całość. "
-                           "Nagranie opiekuna zastępuje lektora. W Trybie Dziecka mikrofon czeka "
-                           "na dowolny dźwięk i nagradza każdą próbę; nie ocenia poprawności.")
+        self.info = QLabel(tr("Lektor czyta element wolno, sylaba po sylabie, a potem całość. Nagranie opiekuna zastępuje "
+            "lektora. W Trybie Dziecka mikrofon czeka na dowolny dźwięk i nagradza każdą próbę; nie "
+            "ocenia poprawności."))
         self.info.setWordWrap(True)
         self.info.setStyleSheet(f"color:{muted()};")
         f.addRow(self.info)
@@ -170,7 +171,7 @@ class SyllablePanel(QWidget):
         for stage, (name, _) in STAGES.items():
             lessons = self.db.list_lessons(stage)
             done = sum(1 for l in lessons if prog.get(l["id"], {}).get("mastered"))
-            top = QTreeWidgetItem([f"Etap {stage}: {name}", f"{done}/{len(lessons)}"])
+            top = QTreeWidgetItem([tr("Etap {stage}: {name}", stage=stage, name=tr(name)), f"{done}/{len(lessons)}"])
             f = top.font(0)
             f.setBold(True)
             top.setFont(0, f)
@@ -180,7 +181,7 @@ class SyllablePanel(QWidget):
                 p = prog.get(l["id"], {})
                 mark = "✓ " if p.get("mastered") else ""
                 runs = p.get("runs", 0)
-                it = QTreeWidgetItem([f"{mark}{l['name']}", f"{runs}× ćwiczona" if runs else ""])
+                it = QTreeWidgetItem([f"{mark}{tr(l['name'])}", tr("{runs}× ćwiczona", runs=runs) if runs else ""])
                 it.setData(0, Qt.UserRole, l["id"])
                 top.addChild(it)
                 if l["id"] == cur_id:
@@ -201,17 +202,17 @@ class SyllablePanel(QWidget):
 
     def _fill(self):
         l = self.lesson
-        self.e_name.setText(l.get("name", ""))
+        self.e_name.setText(tr(l.get("name", "")))
         self.e_stage.setCurrentIndex(max(0, self.e_stage.findData(l.get("stage", 1))))
         self._stage_desc()
         self._refresh_items()
         self.b_del.setEnabled(bool(l.get("id")) and not l.get("builtin"))
         prog = self.db.lesson_progress(self.child_id).get(l.get("id"), {}) if self.child_id else {}
-        self.b_master.setText("↺ Cofnij zaliczenie" if prog.get("mastered") else "✓ Zalicz lekcję")
+        self.b_master.setText(tr("↺ Cofnij zaliczenie") if prog.get("mastered") else tr("✓ Zalicz lekcję"))
         self.b_run.setEnabled(bool(l.get("id")))
 
     def _stage_desc(self):
-        self.stage_desc.setText(STAGES[self.e_stage.currentData()][1])
+        self.stage_desc.setText(tr(STAGES[self.e_stage.currentData()][1]))
 
     def _refresh_items(self, row=None):
         self.items.blockSignals(True)
@@ -225,7 +226,7 @@ class SyllablePanel(QWidget):
 
     # ---------- edycja ----------
     def _new(self):
-        self.lesson = {"id": None, "name": "Moja lekcja", "stage": self.e_stage.currentData() or 3,
+        self.lesson = {"id": None, "name": tr("Moja lekcja"), "stage": self.e_stage.currentData() or 3,
                        "items": []}
         self._fill()
         self.e_name.setFocus()
@@ -234,7 +235,7 @@ class SyllablePanel(QWidget):
     def _duplicate(self):
         if not self.lesson:
             return
-        self.lesson = {"id": None, "name": self.lesson["name"] + " (kopia)", "stage": self.lesson["stage"],
+        self.lesson = {"id": None, "name": tr(self.lesson["name"]) + tr(" (kopia)"), "stage": self.lesson["stage"],
                        "items": [dict(i) for i in self.lesson["items"]]}
         self._fill()
 
@@ -252,7 +253,7 @@ class SyllablePanel(QWidget):
         cons = [c for c, cb in self.cons_boxes.items() if cb.isChecked()]
         vows = [v for v, cb in self.vow_boxes.items() if cb.isChecked()]
         if not cons or not vows:
-            QMessageBox.information(self, "Generator", "Zaznacz co najmniej jedną spółgłoskę i samogłoskę.")
+            QMessageBox.information(self, tr("Generator"), tr("Zaznacz co najmniej jedną spółgłoskę i samogłoskę."))
             return
         for c in cons:
             for v in vows:
@@ -300,13 +301,13 @@ class SyllablePanel(QWidget):
         if on:
             if not self.lesson or not (0 <= r < len(self.lesson["items"])):
                 self.b_rec.setChecked(False)
-                QMessageBox.information(self, "Nagrywanie", "Najpierw zaznacz element lekcji.")
+                QMessageBox.information(self, tr("Nagrywanie"), tr("Najpierw zaznacz element lekcji."))
                 return
             try:
                 self._rec.start()
             except Exception as e:
                 self.b_rec.setChecked(False)
-                QMessageBox.warning(self, "Nagrywanie", str(e))
+                QMessageBox.warning(self, tr("Nagrywanie"), str(e))
                 return
             self._rec_row = r
             self._set_rec_lock(True)
@@ -315,7 +316,7 @@ class SyllablePanel(QWidget):
         else:
             self._rt.stop()
             self.rec_level.setValue(0)
-            self.b_rec.setText("● Nagraj głos")
+            self.b_rec.setText(tr("● Nagraj głos"))
             self._set_rec_lock(False)
             if not hasattr(self, "_rec_row"):
                 return
@@ -337,7 +338,7 @@ class SyllablePanel(QWidget):
             return
         name = self.e_name.text().strip()
         if not name or not self.lesson["items"]:
-            QMessageBox.information(self, "Lekcja", "Lekcja musi mieć nazwę i co najmniej jeden element.")
+            QMessageBox.information(self, tr("Lekcja"), tr("Lekcja musi mieć nazwę i co najmniej jeden element."))
             return
         self.lesson["name"] = name
         self.lesson["stage"] = self.e_stage.currentData()
@@ -346,7 +347,7 @@ class SyllablePanel(QWidget):
 
     def _delete(self):
         if self.lesson and self.lesson.get("id") and not self.lesson.get("builtin"):
-            if QMessageBox.question(self, "Lekcja", f"Usunąć lekcję „{self.lesson['name']}”?") == QMessageBox.Yes:
+            if QMessageBox.question(self, tr("Lekcja"), tr("Usunąć lekcję „{name}”?", name=self.lesson['name'])) == QMessageBox.Yes:
                 self.db.delete_lesson(self.lesson["id"])
                 self.lesson = None
                 self.reload()

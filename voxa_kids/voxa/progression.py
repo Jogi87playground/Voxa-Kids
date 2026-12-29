@@ -11,6 +11,7 @@ import sqlite3
 from dataclasses import dataclass, field
 
 from .exercise_log import accuracy
+from .i18n import tr
 
 WINDOW = 5          # ile ostatnich biegów bierzemy pod uwagę
 MIN_RUNS = 2        # bez tych danych nie zmieniamy nic
@@ -119,11 +120,11 @@ def mode_label(track, mode):
         from .modules.reading.data import MODES
     else:
         from .modules.comprehension.screen import MODES
-    return MODES.get(mode, mode)
+    return tr(MODES.get(mode, mode))
 
 
 def step_text(track, step):
-    return f"poziom {step}" if TRACKS[track].field == "level" else f"{step} odpowiedzi do wyboru"
+    return tr("poziom {step}", step=step) if TRACKS[track].field == "level" else tr("{step} odpowiedzi do wyboru", step=step)
 
 
 def _state(db, child_id):
@@ -264,5 +265,5 @@ def track_note(db, child_id, track):
     base = base_step(db, child_id, track)
     diff = [f"{mode_label(track, m)} – {step_text(track, s)}" for m in TRACKS[track].ladders
             if (s := current_step(db, child_id, track, m)) != base]
-    return ("Dziecko jest już na innym poziomie: " + "; ".join(diff) +
-            ". Zmienisz to w zakładce „Poziomy i postępy”.") if diff else ""
+    return (tr("Dziecko jest już na innym poziomie: ") + "; ".join(diff) +
+            tr(". Zmienisz to w zakładce „Poziomy i postępy”.")) if diff else ""

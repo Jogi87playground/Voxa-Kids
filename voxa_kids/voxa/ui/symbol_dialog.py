@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (QComboBox, QDialog, QFileDialog, QHBoxLayout, QLa
 from .. import APP_NAME, symbols
 from ..vocabulary import LEVELS
 from .theme import muted
+from ..i18n import tr
 
 
 class SymbolDialog(QDialog):
@@ -14,37 +15,37 @@ class SymbolDialog(QDialog):
 
     def __init__(self, term="", categories=None, category_id=None, level=1, quick_add=False, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Szybko dodaj słowo z biblioteki symboli" if quick_add else "Biblioteka symboli AAC")
+        self.setWindowTitle(tr("Szybko dodaj słowo z biblioteki symboli") if quick_add else tr("Biblioteka symboli AAC"))
         self.resize(820, 620)
         self.picked = None
         self.quick = quick_add
 
         lay = QVBoxLayout(self)
         row = QHBoxLayout()
-        row.addWidget(QLabel("Szukaj symbolu:"))
+        row.addWidget(QLabel(tr("Szukaj symbolu:")))
         self.edit = QLineEdit(term)
-        self.edit.setPlaceholderText("np. mama, pić, piłka, wesoły… (działa w 100% offline)")
+        self.edit.setPlaceholderText(tr("np. mama, pić, piłka, wesoły… (działa w 100% offline)"))
         self.edit.setStyleSheet("font-size:18px; padding:4px;")
         self.edit.textChanged.connect(self.refresh)
         row.addWidget(self.edit, 1)
-        b_imp = QPushButton("📥 Importuj paczkę (.zip)…")
-        b_imp.setToolTip("Dodaj własne piktogramy SVG/PNG w pliku ZIP do biblioteki symboli.")
+        b_imp = QPushButton(tr("📥 Importuj paczkę (.zip)…"))
+        b_imp.setToolTip(tr("Dodaj własne piktogramy SVG/PNG w pliku ZIP do biblioteki symboli."))
         b_imp.clicked.connect(self._import_pack)
         row.addWidget(b_imp)
         lay.addLayout(row)
 
         if quick_add:
             r2 = QHBoxLayout()
-            r2.addWidget(QLabel("Kategoria:"))
+            r2.addWidget(QLabel(tr("Kategoria:")))
             self.cat = QComboBox()
             for c in categories or []:
-                self.cat.addItem(f"{c.get('emoji') or ''} {c['name']}", c["id"])
+                self.cat.addItem(f"{c.get('emoji') or ''} {tr(c['name'])}", c["id"])
             self.cat.setCurrentIndex(max(0, self.cat.findData(category_id)))
             r2.addWidget(self.cat, 1)
-            r2.addWidget(QLabel("Poziom:"))
+            r2.addWidget(QLabel(tr("Poziom:")))
             self.lvl = QComboBox()
             for k, (name, _) in LEVELS.items():
-                self.lvl.addItem(f"{k} · {name}", k)
+                self.lvl.addItem(f"{k} · {tr(name)}", k)
             self.lvl.setCurrentIndex(max(0, self.lvl.findData(level)))
             r2.addWidget(self.lvl)
             lay.addLayout(r2)
@@ -64,15 +65,15 @@ class SymbolDialog(QDialog):
         lay.addWidget(self.grid, 1)
 
         foot = QHBoxLayout()
-        info = QLabel("Własna biblioteka symboli Aquarius Codex (100% offline, bez zewnętrznych licencji NC). "
-                      "Możesz dodawać własne zestawy SVG/PNG w folderze media\\symbols.")
+        info = QLabel(tr("Własna biblioteka symboli Aquarius Codex (100% offline, bez zewnętrznych licencji NC). "
+            "Możesz dodawać własne zestawy SVG/PNG w folderze media\\symbols."))
         info.setWordWrap(True)
         info.setStyleSheet(f"color:{muted()}; font-size:11px;")
         foot.addWidget(info, 1)
-        self.b_ok = QPushButton("➕ Dodaj kartę" if quick_add else "✔ Użyj symbolu")
+        self.b_ok = QPushButton(tr("➕ Dodaj kartę") if quick_add else tr("✔ Użyj symbolu"))
         self.b_ok.setStyleSheet("font-weight:bold; padding:8px 16px;")
         self.b_ok.clicked.connect(self.accept_pick)
-        b_cancel = QPushButton("Anuluj")
+        b_cancel = QPushButton(tr("Anuluj"))
         b_cancel.clicked.connect(self.reject)
         foot.addWidget(self.b_ok)
         foot.addWidget(b_cancel)
@@ -85,7 +86,7 @@ class SymbolDialog(QDialog):
         results = symbols.search(term, limit=120)
         self.grid.clear()
         for entry in results:
-            it = QListWidgetItem(entry["label"])
+            it = QListWidgetItem(tr(entry["label"]))
             pm = symbols.load_pixmap(entry["path"], size=128)
             if pm is not None:
                 it.setIcon(QIcon(pm))
@@ -94,14 +95,13 @@ class SymbolDialog(QDialog):
             self.grid.addItem(it)
         if results:
             self.grid.setCurrentRow(0)
-            self.status.setText(f"Dostępne symbole: {len(results)}. Kliknij symbol i „{self.b_ok.text()}” "
-                                "(albo kliknij dwukrotnie).")
+            self.status.setText(tr("Dostępne symbole: {n}. Kliknij symbol i „{x}” (albo kliknij dwukrotnie).", n=len(results), x=self.b_ok.text()))
         else:
-            self.status.setText("Brak pasujących symboli w bibliotece. Możesz użyć własnego zdjęcia albo "
-                                "zaimportować paczkę symboli (.zip).")
+            self.status.setText(tr("Brak pasujących symboli w bibliotece. Możesz użyć własnego zdjęcia albo zaimportować paczkę "
+                "symboli (.zip)."))
 
     def _import_pack(self):
-        path, _ = QFileDialog.getOpenFileName(self, "Importuj paczkę symboli", "", "Archiwum ZIP (*.zip)")
+        path, _ = QFileDialog.getOpenFileName(self, tr("Importuj paczkę symboli"), "", tr("Archiwum ZIP (*.zip)"))
         if not path:
             return
         try:
@@ -109,8 +109,7 @@ class SymbolDialog(QDialog):
         except Exception as e:
             QMessageBox.warning(self, APP_NAME, str(e))
             return
-        QMessageBox.information(self, APP_NAME, f"Zaimportowano symboli: {res['added']} "
-                                f"(pominięto: {res['skipped']}).")
+        QMessageBox.information(self, APP_NAME, tr("Zaimportowano symboli: {added} (pominięto: {skipped}).", added=res['added'], skipped=res['skipped']))
         self.refresh()
 
     def accept_pick(self):

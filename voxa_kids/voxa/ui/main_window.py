@@ -135,16 +135,16 @@ class MainWindow(QMainWindow):
 
     def _start_game_session(self, child_id, game_key):
         if not game_allowed(self.db.get_child(child_id), game_key):
-            QMessageBox.information(self, APP_NAME, "Gry głosowe są zablokowane w profilu tego dziecka.")
+            QMessageBox.information(self, APP_NAME, tr("Gry głosowe są zablokowane w profilu tego dziecka."))
             return
         if game_key == "sleep" and self.db.get_setting(f"breath_safety_ack:{child_id}") != "1":
             from ..modules.biofeedback.games_breath import BREATH_SAFETY_HTML
             box = QMessageBox(self)
-            box.setWindowTitle(f"{APP_NAME} · Zasady bezpieczeństwa")
+            box.setWindowTitle(tr("{app_name} · Zasady bezpieczeństwa", app_name=APP_NAME))
             box.setTextFormat(Qt.RichText)
             box.setText(BREATH_SAFETY_HTML)
-            b_ok = box.addButton("Rozumiem zasady – rozpocznij", QMessageBox.AcceptRole)
-            box.addButton("Anuluj", QMessageBox.RejectRole)
+            b_ok = box.addButton(tr("Rozumiem zasady – rozpocznij"), QMessageBox.AcceptRole)
+            box.addButton(tr("Anuluj"), QMessageBox.RejectRole)
             box.exec()
             if box.clickedButton() is not b_ok:
                 return

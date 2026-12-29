@@ -100,11 +100,11 @@ class MathPanel(QWidget):
         f.addRow("", b_save)
 
         note = QLabel(
-            f"<span style='color:{muted(True)}'>Dlaczego metody z różnych kultur? Dziecko, któremu nie "
-            "pasuje szkolny słupek, często od razu rozumie japońskie linie, singapurską ramkę dziesiątkową, "
-            "kropki i kreski Majów albo austriackie dopełnianie „jak w sklepie”. Trzy odległe kultury "
-            "(Majowie, Japonia – Soroban, Korea – Chisanbop) niezależnie odkryły grupowanie po 5, które "
-            "chroni dziecko przed przeciążeniem pamięci roboczej.</span>"
+            tr("<span style='color:{x}'>Dlaczego metody z różnych kultur? Dziecko, któremu nie pasuje "
+                "szkolny słupek, często od razu rozumie japońskie linie, singapurską ramkę dziesiątkową, "
+                "kropki i kreski Majów albo austriackie dopełnianie „jak w sklepie”. Trzy odległe kultury "
+                "(Majowie, Japonia – Soroban, Korea – Chisanbop) niezależnie odkryły grupowanie po 5, które "
+                "chroni dziecko przed przeciążeniem pamięci roboczej.</span>", x=muted(True))
         )
         note.setWordWrap(True)
         f.addRow(note)
@@ -114,9 +114,9 @@ class MathPanel(QWidget):
 
         # --- Kolumna 3: historia sesji matematycznych ---
         right = QVBoxLayout()
-        right.addWidget(QLabel("<b>Historia</b> (za pierwszym razem / wszystkie próby)"))
+        right.addWidget(QLabel(tr("<b>Historia</b> (za pierwszym razem / wszystkie próby)")))
         self.table = QTableWidget(0, 5)
-        self.table.setHorizontalHeaderLabels(["Kiedy", "Ćwiczenie", "Poziom", "Wynik", "Metody"])
+        self.table.setHorizontalHeaderLabels([tr("Kiedy"), tr("Ćwiczenie"), tr("Poziom"), tr("Wynik"), tr("Metody")])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.verticalHeader().setVisible(False)
@@ -185,7 +185,7 @@ class MathPanel(QWidget):
                       for m in (p.get("methods_used") or [])]
             vals = [
                 row["ts"].replace("T", " ")[:16],
-                p.get("label", ""),
+                tr(p.get("label", "")),
                 f"P{p.get('level', '?')}",
                 f"{p.get('correct_first', 0)} / {p.get('trials', 0)}",
                 ", ".join(m_used[:3]) or "–",

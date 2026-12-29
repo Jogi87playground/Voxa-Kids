@@ -76,9 +76,9 @@ class LogicPanel(QWidget):
         f.addRow("", b_save)
 
         note = QLabel(
-            f"<span style='color:{muted(True)}'>Porządkowanie od lewej do prawej, kontynuowanie rytmów, "
-            "wykluczanie elementu spoza zbioru oraz historyjki przyczynowo-skutkowe budują fundament pod "
-            "składnię zdania, czytanie i myślenie matematyczne.</span>"
+            tr("<span style='color:{x}'>Porządkowanie od lewej do prawej, kontynuowanie rytmów, wykluczanie "
+                "elementu spoza zbioru oraz historyjki przyczynowo-skutkowe budują fundament pod składnię "
+                "zdania, czytanie i myślenie matematyczne.</span>", x=muted(True))
         )
         note.setWordWrap(True)
         f.addRow(note)
@@ -87,9 +87,9 @@ class LogicPanel(QWidget):
         root.addLayout(mid, 4)
 
         right = QVBoxLayout()
-        right.addWidget(QLabel("<b>Historia</b> (za pierwszym razem / wszystkie próby)"))
+        right.addWidget(QLabel(tr("<b>Historia</b> (za pierwszym razem / wszystkie próby)")))
         self.table = QTableWidget(0, 4)
-        self.table.setHorizontalHeaderLabels(["Kiedy", "Ćwiczenie", "Poziom", "Wynik"])
+        self.table.setHorizontalHeaderLabels([tr("Kiedy"), tr("Ćwiczenie"), tr("Poziom"), tr("Wynik")])
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.verticalHeader().setVisible(False)
@@ -137,7 +137,7 @@ class LogicPanel(QWidget):
         self.table.setRowCount(len(rows))
         for r, row in enumerate(rows):
             p = json.loads(row["payload"])
-            vals = [row["ts"].replace("T", " ")[:16], p.get("label", ""),
+            vals = [row["ts"].replace("T", " ")[:16], tr(p.get("label", "")),
                     f"P{p.get('level', '?')}", f"{p.get('correct_first', 0)} / {p.get('trials', 0)}"]
             for c, v in enumerate(vals):
                 self.table.setItem(r, c, QTableWidgetItem(str(v)))

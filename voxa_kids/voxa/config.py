@@ -169,9 +169,10 @@ for _d in (DATA_DIR, PHOTOS_DIR, RECORDINGS_DIR, TTS_CACHE_DIR, VOICES_DIR):
 
 
 def data_location_text() -> str:
-    mode = {"demo": "Tryb DEMO (odizolowany folder przykładowy)",
-            "portable": "Portable (dane obok programu)", "install": "Instalacja (dane w profilu użytkownika)",
-            "env": "Folder z VOXA_DATA_DIR"}[DATA_MODE]
+    from .i18n import tr   # import tutaj: i18n importuje ten moduł
+    mode = {"demo": tr("Tryb DEMO (odizolowany folder przykładowy)"),
+            "portable": tr("Portable (dane obok programu)"), "install": tr("Instalacja (dane w profilu użytkownika)"),
+            "env": tr("Folder z VOXA_DATA_DIR")}[DATA_MODE]
     return f"{mode}: {DATA_DIR}"
 
 

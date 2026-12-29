@@ -38,70 +38,70 @@ class SchedulePanel(QWidget):
 
         left = QWidget()
         ll = QVBoxLayout(left)
-        ll.addWidget(QLabel("<b>Plany tego dziecka</b>"))
+        ll.addWidget(QLabel(tr("<b>Plany tego dziecka</b>")))
         self.list = QListWidget()
         self.list.currentRowChanged.connect(self._selected)
         ll.addWidget(self.list, 1)
-        self.b_run = QPushButton("▶  Uruchom plan w Trybie Dziecka")
+        self.b_run = QPushButton(tr("▶  Uruchom plan w Trybie Dziecka"))
         self.b_run.setStyleSheet("background:#F28C38; color:white; font-weight:bold; padding:10px; "
                                  "border-radius:8px; font-size:14px;")
         self.b_run.clicked.connect(self._run)
         ll.addWidget(self.b_run)
         r = QHBoxLayout()
-        b_new = QPushButton("+ Nowy plan")
+        b_new = QPushButton(tr("+ Nowy plan"))
         b_new.clicked.connect(self._new)
-        b_preset = QPushButton("Szablon: lekcja → żabka")
+        b_preset = QPushButton(tr("Szablon: lekcja → żabka"))
         b_preset.clicked.connect(self._preset)
         r.addWidget(b_new)
         r.addWidget(b_preset)
         ll.addLayout(r)
         split.addWidget(left)
 
-        right = QGroupBox("Edycja planu")
+        right = QGroupBox(tr("Edycja planu"))
         f = QFormLayout(right)
         self.e_name = QLineEdit()
-        f.addRow("Nazwa:", self.e_name)
+        f.addRow(tr("Nazwa:"), self.e_name)
         self.e_kind = QComboBox()
         for k, n in KINDS.items():
-            self.e_kind.addItem(n, k)
-        f.addRow("Rodzaj:", self.e_kind)
+            self.e_kind.addItem(tr(n), k)
+        f.addRow(tr("Rodzaj:"), self.e_kind)
         sl = QHBoxLayout()
         self.steps = QListWidget()
         self.steps.setMinimumHeight(170)
         self.steps.currentRowChanged.connect(self._step_selected)
         sl.addWidget(self.steps, 1)
         side = QVBoxLayout()
-        for text, fn in (("+ Karta AAC…", self._add_card), ("+ Lekcja sylabowa…", self._add_lesson),
-                         ("+ Gra głosowa…", self._add_game), ("+ Rozumienie mowy…", self._add_comp),
-                         ("+ Litery i czytanie…", self._add_reading), ("+ Matematyka…", self._add_math),
-                         ("+ Pisanie po śladzie…", self._add_tracing), ("+ Zegar i sklepik…", self._add_life),
-                         ("+ Szeregi i logika…", self._add_logic), ("+ Historyjka społeczna…", self._add_story),
-                         ("+ Tablica AAC", self._add_aac), ("+ Własny krok…", self._add_custom)):
+        for text, fn in ((tr("+ Karta AAC…"), self._add_card), (tr("+ Lekcja sylabowa…"), self._add_lesson),
+                         (tr("+ Gra głosowa…"), self._add_game), (tr("+ Rozumienie mowy…"), self._add_comp),
+                         (tr("+ Litery i czytanie…"), self._add_reading), (tr("+ Matematyka…"), self._add_math),
+                         (tr("+ Pisanie po śladzie…"), self._add_tracing), (tr("+ Zegar i sklepik…"), self._add_life),
+                         (tr("+ Szeregi i logika…"), self._add_logic), (tr("+ Historyjka społeczna…"), self._add_story),
+                         (tr("+ Tablica AAC"), self._add_aac), (tr("+ Własny krok…"), self._add_custom)):
             b = QPushButton(text)
             b.clicked.connect(fn)
             side.addWidget(b)
         side.addSpacing(8)
-        for text, fn in (("▲", lambda: self._move(-1)), ("▼", lambda: self._move(1)), ("Usuń krok", self._remove)):
+        for text, fn in (("▲", lambda: self._move(-1)), ("▼", lambda: self._move(1)), (tr("Usuń krok"), self._remove)):
             b = QPushButton(text)
             b.clicked.connect(fn)
             side.addWidget(b)
         side.addStretch(1)
         sl.addLayout(side)
-        f.addRow("Kroki:", sl)
+        f.addRow(tr("Kroki:"), sl)
         self.e_min = QDoubleSpinBox()
         self.e_min.setRange(0, 60)
         self.e_min.setSingleStep(1)
-        self.e_min.setSuffix(" min")
-        self.e_min.setSpecialValueText("bez timera")
+        self.e_min.setSuffix(tr(" min"))
+        self.e_min.setSpecialValueText(tr("bez timera"))
         self.e_min.valueChanged.connect(self._minutes_changed)
-        f.addRow("Cichy timer kroku:", self.e_min)
-        f.addRow("", QLabel(f"<span style='color:{muted()}'>Timer to znikający kolorowy pasek – bez dźwięku i "
-                            "bez alarmu. Krok z aktywnością ma w Trybie Dziecka przycisk „▶ Zacznij”; po "
-                            "powrocie przyciskiem „📋 Wróć do planu” odhacza się sam.</span>"))
+        f.addRow(tr("Cichy timer kroku:"), self.e_min)
+        f.addRow("", QLabel(tr("<span style='color:{muted}'>Timer to znikający kolorowy pasek – bez dźwięku i bez alarmu. "
+            "Krok z aktywnością ma w Trybie Dziecka przycisk „▶ Zacznij”; po powrocie przyciskiem „📋 "
+            "Wróć do planu” odhacza się sam.</span>", muted=muted())))
         bb = QHBoxLayout()
-        b_save = QPushButton("💾 Zapisz plan")
+        b_save = QPushButton(tr("💾 Zapisz plan"))
         b_save.clicked.connect(self._save)
-        b_del = QPushButton("Usuń plan")
+        b_del = QPushButton(tr("Usuń plan"))
         b_del.clicked.connect(self._delete)
         bb.addWidget(b_save)
         bb.addStretch(1)
@@ -121,7 +121,7 @@ class SchedulePanel(QWidget):
         self.list.clear()
         for s in self._plans:
             self.list.addItem(("➜ " if s["kind"] == "first_then" else "📋 ") + s["name"] +
-                              f"  ({len(s['steps'])} kr.)")
+                              tr("  ({n} kr.)", n=len(s['steps'])))
         self.list.blockSignals(False)
         idx = next((i for i, s in enumerate(self._plans) if s["id"] == select_id), 0)
         if self._plans:
@@ -144,9 +144,9 @@ class SchedulePanel(QWidget):
         self.steps.blockSignals(True)
         self.steps.clear()
         for s in self.sch["steps"]:
-            t = f" · ⏱ {s['minutes']:g} min" if s.get("minutes") else ""
+            t = tr(" · ⏱ {minutes} min", minutes=f"{s['minutes']:g}") if s.get("minutes") else ""
             a = " · ▶" if s.get("action") else ""
-            self.steps.addItem(f"{s.get('emoji') or '⬜'}  {s['label']}{a}{t}")
+            self.steps.addItem(f"{s.get('emoji') or '⬜'}  {tr(s['label'])}{a}{t}")
         self.steps.blockSignals(False)
         if self.sch["steps"]:
             self.steps.setCurrentRow(row if row is not None and 0 <= row < len(self.sch["steps"])
@@ -167,7 +167,7 @@ class SchedulePanel(QWidget):
 
     def _new(self):
         self.list.clearSelection()
-        self.sch = {"id": None, "child_id": self.child_id, "name": "Najpierw – Potem", "kind": "first_then",
+        self.sch = {"id": None, "child_id": self.child_id, "name": tr("Najpierw – Potem"), "kind": "first_then",
                     "steps": []}
         self._fill()
 
@@ -177,13 +177,13 @@ class SchedulePanel(QWidget):
         child = self.db.get_child(self.child_id) if self.child_id else None
         steps = []
         if les:
-            steps.append({"label": "lekcja", "emoji": "🔤", "action": {"type": "lesson", "id": les["id"]}})
+            steps.append({"label": tr("lekcja"), "emoji": "🔤", "action": {"type": "lesson", "id": les["id"]}})
         if game_allowed(child, "frog"):
-            steps.append({"label": "żabka", "emoji": "🐸", "action": {"type": "game", "key": "frog"}})
-            name = "Najpierw lekcja, potem żabka"
+            steps.append({"label": tr("żabka"), "emoji": "🐸", "action": {"type": "game", "key": "frog"}})
+            name = tr("Najpierw lekcja, potem żabka")
         else:
-            steps.append({"label": "odpoczynek", "emoji": "🌿"})
-            name = "Najpierw lekcja, potem odpoczynek"
+            steps.append({"label": tr("odpoczynek"), "emoji": "🌿"})
+            name = tr("Najpierw lekcja, potem odpoczynek")
         self.sch = {"id": None, "child_id": self.child_id, "name": name,
                     "kind": "first_then", "steps": steps}
         self._fill()
@@ -191,16 +191,15 @@ class SchedulePanel(QWidget):
     def _append(self, step):
         limit = 2 if self.e_kind.currentData() == "first_then" else MAX_STEPS
         if len(self.sch["steps"]) >= limit:
-            QMessageBox.information(self, "Plan", f"Ten rodzaj planu ma najwyżej {limit} kroki. "
-                                    "Zmień rodzaj na „Plan dnia”, aby dodać więcej.")
+            QMessageBox.information(self, tr("Plan"), tr("Ten rodzaj planu ma najwyżej {limit} kroki. Zmień rodzaj na „Plan dnia”, aby dodać więcej.", limit=limit))
             return
         self.sch["steps"].append(step)
         self._refresh_steps()
 
     def _add_card(self):
         cards = self.db.list_cards(child_id=self.child_id)
-        labels = [f"{c.get('emoji') or ''} {c['label']}" for c in cards]
-        it, ok = QInputDialog.getItem(self, "Karta AAC", "Wybierz kartę (możesz pisać, by szukać):", labels, 0, True)
+        labels = [f"{c.get('emoji') or ''} {tr(c['label'])}" for c in cards]
+        it, ok = QInputDialog.getItem(self, tr("Karta AAC"), tr("Wybierz kartę (możesz pisać, by szukać):"), labels, 0, True)
         if ok and it in labels:
             c = cards[labels.index(it)]
             self._append({"label": c["label"], "emoji": c.get("emoji"), "image_path": c.get("image_path"),
@@ -208,8 +207,8 @@ class SchedulePanel(QWidget):
 
     def _add_lesson(self):
         lessons = self.db.list_lessons()
-        names = [f"{l['stage']} · {l['name']}" for l in lessons]
-        it, ok = QInputDialog.getItem(self, "Lekcja sylabowa", "Lekcja:", names, 0, False)
+        names = [f"{l['stage']} · {tr(l['name'])}" for l in lessons]
+        it, ok = QInputDialog.getItem(self, tr("Lekcja sylabowa"), tr("Lekcja:"), names, 0, False)
         if ok and it in names:
             l = lessons[names.index(it)]
             self._append({"label": l["name"], "emoji": "🔤", "action": {"type": "lesson", "id": l["id"]}})
@@ -219,13 +218,13 @@ class SchedulePanel(QWidget):
         keys = [k for k in GAMES if game_allowed(child, k)]
         if not keys:
             QMessageBox.information(
-                self, "Gra głosowa",
-                "Gry głosowe są zablokowane w profilu tego dziecka.\n"
-                "Możesz je odblokować w zakładce „Dziecko i profil”.",
+                self, tr("Gra głosowa"),
+                tr("Gry głosowe są zablokowane w profilu tego dziecka.\nMożesz je odblokować w zakładce „Dziecko "
+                    "i profil”."),
             )
             return
-        names = [GAMES[k][0] for k in keys]
-        it, ok = QInputDialog.getItem(self, "Gra głosowa", "Gra:", names, 0, False)
+        names = [tr(GAMES[k][0]) for k in keys]
+        it, ok = QInputDialog.getItem(self, tr("Gra głosowa"), tr("Gra:"), names, 0, False)
         if ok and it in names:
             k = keys[names.index(it)]
             label = it.split(" ", 1)[1] if " " in it else it
@@ -233,51 +232,51 @@ class SchedulePanel(QWidget):
 
     def _add_comp(self):
         keys = list(COMP_MODES)
-        names = [COMP_MODES[k] for k in keys]
-        it, ok = QInputDialog.getItem(self, "Rozumienie mowy", "Ćwiczenie:", names, 0, False)
+        names = [tr(COMP_MODES[k]) for k in keys]
+        it, ok = QInputDialog.getItem(self, tr("Rozumienie mowy"), tr("Ćwiczenie:"), names, 0, False)
         if ok and it in names:
             k = keys[names.index(it)]
-            self._append({"label": "słuchanie", "emoji": _emoji_of(it), "action": {"type": "comp", "mode": k}})
+            self._append({"label": tr("słuchanie"), "emoji": _emoji_of(it), "action": {"type": "comp", "mode": k}})
 
     def _add_reading(self):
         keys = list(READING_MODES)
-        names = [READING_MODES[k] for k in keys]
-        it, ok = QInputDialog.getItem(self, "Litery i czytanie", "Ćwiczenie:", names, 0, False)
+        names = [tr(READING_MODES[k]) for k in keys]
+        it, ok = QInputDialog.getItem(self, tr("Litery i czytanie"), tr("Ćwiczenie:"), names, 0, False)
         if ok and it in names:
             k = keys[names.index(it)]
-            self._append({"label": "litery", "emoji": _emoji_of(it), "action": {"type": "reading", "mode": k}})
+            self._append({"label": tr("litery"), "emoji": _emoji_of(it), "action": {"type": "reading", "mode": k}})
 
     def _add_math(self):
         keys = list(MATH_MODES)
-        names = [MATH_MODES[k] for k in keys]
-        it, ok = QInputDialog.getItem(self, "Matematyka i metody świata", "Ćwiczenie:", names, 0, False)
+        names = [tr(MATH_MODES[k]) for k in keys]
+        it, ok = QInputDialog.getItem(self, tr("Matematyka i metody świata"), tr("Ćwiczenie:"), names, 0, False)
         if ok and it in names:
             k = keys[names.index(it)]
-            self._append({"label": "matematyka", "emoji": _emoji_of(it), "action": {"type": "math", "mode": k}})
+            self._append({"label": tr("matematyka"), "emoji": _emoji_of(it), "action": {"type": "math", "mode": k}})
 
     def _add_tracing(self):
         keys = list(TRACING_MODES)
-        names = [TRACING_MODES[k] for k in keys]
-        it, ok = QInputDialog.getItem(self, "Pisanie po śladzie", "Ćwiczenie:", names, 0, False)
+        names = [tr(TRACING_MODES[k]) for k in keys]
+        it, ok = QInputDialog.getItem(self, tr("Pisanie po śladzie"), tr("Ćwiczenie:"), names, 0, False)
         if ok and it in names:
             k = keys[names.index(it)]
-            self._append({"label": "pisanie", "emoji": _emoji_of(it), "action": {"type": "tracing", "mode": k}})
+            self._append({"label": tr("pisanie"), "emoji": _emoji_of(it), "action": {"type": "tracing", "mode": k}})
 
     def _add_life(self):
         keys = list(LIFE_MODES)
-        names = [LIFE_MODES[k] for k in keys]
-        it, ok = QInputDialog.getItem(self, "Zegar i sklepik", "Ćwiczenie:", names, 0, False)
+        names = [tr(LIFE_MODES[k]) for k in keys]
+        it, ok = QInputDialog.getItem(self, tr("Zegar i sklepik"), tr("Ćwiczenie:"), names, 0, False)
         if ok and it in names:
             k = keys[names.index(it)]
-            self._append({"label": "zegar i sklepik", "emoji": _emoji_of(it), "action": {"type": "lifeskills", "mode": k}})
+            self._append({"label": tr("zegar i sklepik"), "emoji": _emoji_of(it), "action": {"type": "lifeskills", "mode": k}})
 
     def _add_logic(self):
         keys = list(LOGIC_MODES)
-        names = [LOGIC_MODES[k] for k in keys]
-        it, ok = QInputDialog.getItem(self, "Szeregi i logika", "Ćwiczenie:", names, 0, False)
+        names = [tr(LOGIC_MODES[k]) for k in keys]
+        it, ok = QInputDialog.getItem(self, tr("Szeregi i logika"), tr("Ćwiczenie:"), names, 0, False)
         if ok and it in names:
             k = keys[names.index(it)]
-            self._append({"label": "logika", "emoji": _emoji_of(it), "action": {"type": "logic", "mode": k}})
+            self._append({"label": tr("logika"), "emoji": _emoji_of(it), "action": {"type": "logic", "mode": k}})
 
     def _add_story(self):
         stories = self.db.list_stories()
@@ -285,19 +284,19 @@ class SchedulePanel(QWidget):
             return
         names = [f"P{s.get('level', 1)} · {s.get('emoji') or '📖'} {tr(s['title']) if s.get('builtin') else s['title']}"
                  for s in stories]
-        it, ok = QInputDialog.getItem(self, "Historyjka społeczna", "Historyjka:", names, 0, False)
+        it, ok = QInputDialog.getItem(self, tr("Historyjka społeczna"), tr("Historyjka:"), names, 0, False)
         if ok and it in names:
             s = stories[names.index(it)]
-            self._append({"label": "historyjka", "emoji": s.get("emoji") or "📖",
+            self._append({"label": tr("historyjka"), "emoji": s.get("emoji") or "📖",
                           "action": {"type": "story", "id": s["id"]}})
 
     def _add_aac(self):
-        self._append({"label": "rozmowa", "emoji": "💬", "action": {"type": "aac"}})
+        self._append({"label": tr("rozmowa"), "emoji": "💬", "action": {"type": "aac"}})
 
     def _add_custom(self):
-        label, ok = QInputDialog.getText(self, "Własny krok", "Nazwa kroku (np. „mycie zębów”):")
+        label, ok = QInputDialog.getText(self, tr("Własny krok"), tr("Nazwa kroku (np. „mycie zębów”):"))
         if ok and label.strip():
-            emoji, _ = QInputDialog.getText(self, "Własny krok", "Emoji (opcjonalnie):")
+            emoji, _ = QInputDialog.getText(self, tr("Własny krok"), tr("Emoji (opcjonalnie):"))
             self._append({"label": label.strip(), "emoji": emoji.strip() or "⭐"})
 
     def _move(self, d):
@@ -318,11 +317,10 @@ class SchedulePanel(QWidget):
         kind = self.e_kind.currentData()
         n = len(self.sch["steps"])
         if not name or n < (2 if kind == "first_then" else 1):
-            QMessageBox.information(self, "Plan", "Plan musi mieć nazwę i kroki "
-                                    "(„Najpierw – Potem”: dokładnie 2).")
+            QMessageBox.information(self, tr("Plan"), tr("Plan musi mieć nazwę i kroki („Najpierw – Potem”: dokładnie 2)."))
             return None
         if kind == "first_then" and n > 2:
-            QMessageBox.information(self, "Plan", "„Najpierw – Potem” ma 2 kroki. Zmień rodzaj na „Plan dnia”.")
+            QMessageBox.information(self, tr("Plan"), tr("„Najpierw – Potem” ma 2 kroki. Zmień rodzaj na „Plan dnia”."))
             return None
         self.sch.update(name=name, kind=kind, child_id=self.child_id)
         sid = self.db.save_schedule(self.sch)
@@ -331,7 +329,7 @@ class SchedulePanel(QWidget):
 
     def _delete(self):
         if self.sch and self.sch.get("id") and QMessageBox.question(
-                self, "Plan", f"Usunąć plan „{self.sch['name']}”?") == QMessageBox.Yes:
+                self, tr("Plan"), tr("Usunąć plan „{name}”?", name=self.sch['name'])) == QMessageBox.Yes:
             self.db.delete_schedule(self.sch["id"])
             self.reload()
 
