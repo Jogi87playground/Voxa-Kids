@@ -266,7 +266,7 @@ PACES = {
 }
 PACE_CHOICES = ["auto", "slow", "normal", "fast"]
 
-THERAPY_NOTE = ("Voxa Kids uzupełnia terapię, nie zastępuje jej. Najlepsze efekty daje praca w ciszy, "
+THERAPY_NOTE = ("AC Uklara Kids uzupełnia terapię, nie zastępuje jej. Najlepsze efekty daje praca w ciszy, "
                 "w jednym pokoju, z jedną osobą. Dużo szybkich bajek i gier na ekranie może osłabiać skupienie "
                 "i utrudniać ćwiczenia, dlatego warto ograniczyć je do krótkiej, spokojnej bajki dziennie "
                 "(na przykład Miś Uszatek, Reksio, Krecik). O tym, czy dziecko z padaczką może korzystać z gier "

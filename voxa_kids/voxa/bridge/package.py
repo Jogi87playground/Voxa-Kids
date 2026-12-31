@@ -179,9 +179,9 @@ def read_manifest(path):
         except (KeyError, ValueError) as e:
             raise PackageError(tr("W paczce brakuje poprawnego pliku manifest.json.")) from e
         if man.get("format") != FORMAT:
-            raise PackageError(tr("To nie jest paczka Voxa Kids."))
+            raise PackageError(tr("To nie jest paczka AC Uklara Kids."))
         if int(man.get("version", 0)) > VERSION:
-            raise PackageError(tr("Paczka pochodzi z nowszej wersji Voxa Kids. Zaktualizuj program."))
+            raise PackageError(tr("Paczka pochodzi z nowszej wersji AC Uklara Kids. Zaktualizuj program."))
         return zf, man
     except Exception:
         zf.close()

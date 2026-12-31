@@ -1,6 +1,6 @@
-; Skrypt Inno Setup 6 dla Aquarius Codex · Voxa Kids (alternatywna ścieżka kompilacji ISCC.exe)
+; Skrypt Inno Setup 6 dla Aquarius Codex · AC Uklara Kids (alternatywna ścieżka kompilacji ISCC.exe)
 #define MyAppBrand "Aquarius Codex"
-#define MyAppName "Voxa Kids"
+#define MyAppName "AC Uklara Kids"
 #define MyAppVersion "1.0.1"
 #define MyAppPublisher "Aquarius Codex"
 #define MyAppURL "https://aquariuscodex.com"
@@ -19,7 +19,7 @@ PrivilegesRequired=lowest
 PrivilegesRequiredOverridesAllowed=dialog
 LicenseFile=..\LICENCJA.txt
 OutputDir=..\..\installer
-OutputBaseFilename=Aquarius_Codex_Voxa_Kids_v.{#MyAppVersion}_Setup
+OutputBaseFilename=AC_Uklara_Kids_v.{#MyAppVersion}_Setup
 SetupIconFile=..\assets\voxa.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
 Compression=lzma2/fast

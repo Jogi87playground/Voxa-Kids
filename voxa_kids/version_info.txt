@@ -25,12 +25,12 @@ VSVersionInfo(
     StringFileInfo([
       StringTable('040904B0', [
         StringStruct('CompanyName', 'Aquarius Codex'),
-        StringStruct('FileDescription', 'Voxa Kids - wsparcie terapii mowy'),
+        StringStruct('FileDescription', 'AC Uklara Kids - wsparcie terapii mowy'),
         StringStruct('FileVersion', '1.0.1'),
         StringStruct('InternalName', 'VoxaKids'),
         StringStruct('LegalCopyright', 'Copyright (c) Aquarius Codex. All rights reserved.'),
         StringStruct('OriginalFilename', 'VoxaKids.exe'),
-        StringStruct('ProductName', 'Voxa Kids'),
+        StringStruct('ProductName', 'AC Uklara Kids'),
         StringStruct('ProductVersion', '1.0.1')
       ])
     ]),

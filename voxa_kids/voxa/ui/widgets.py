@@ -222,7 +222,7 @@ class PinDialog(QDialog):
         super().__init__(parent)
         from PySide6.QtCore import QTimer
         self.mode = mode
-        self.setWindowTitle(tr("Wyjście z Trybu Dziecka") if mode == "exit" else "Voxa Kids · " + tr("Panel Opiekuna"))
+        self.setWindowTitle(tr("Wyjście z Trybu Dziecka") if mode == "exit" else "AC Uklara Kids · " + tr("Panel Opiekuna"))
         self.check_fn = check_fn
         self.choice = 0
         lay = QVBoxLayout(self)
@@ -352,22 +352,22 @@ class PinDialog(QDialog):
             return
         p1, p2 = e_pin1.text().strip(), e_pin2.text().strip()
         if p1 != p2:
-            QMessageBox.warning(self, "Voxa Kids", tr("Wpisane PIN-y różnią się."))
+            QMessageBox.warning(self, "AC Uklara Kids", tr("Wpisane PIN-y różnią się."))
             return
         try:
             ok = db.reset_pin_with_recovery(e_code.text().strip(), p1)
         except ValueError as e:
-            QMessageBox.warning(self, "Voxa Kids", str(e))
+            QMessageBox.warning(self, "AC Uklara Kids", str(e))
             return
         if ok:
-            QMessageBox.information(self, "Voxa Kids", tr("PIN został zmieniony. Kod odzyskiwania został zużyty."))
+            QMessageBox.information(self, "AC Uklara Kids", tr("PIN został zmieniony. Kod odzyskiwania został zużyty."))
             self.choice = self.PANEL
             self.accept()
         else:
             locked = db.pin_locked_seconds() if hasattr(db, "pin_locked_seconds") else 0
             if locked:
                 self._start_lock(locked)
-            QMessageBox.warning(self, "Voxa Kids", tr("Nieprawidłowy kod odzyskiwania."))
+            QMessageBox.warning(self, "AC Uklara Kids", tr("Nieprawidłowy kod odzyskiwania."))
 
 
 def close_button(palette: dict = None):

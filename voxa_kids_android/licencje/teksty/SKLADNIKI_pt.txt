@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids (Android) — Licenças de componentes de outros autores
+Aquarius Codex | AC Uklara Kids (Android) — Licenças de componentes de outros autores
 ================================================================================
 
-O Voxa Kids utiliza os componentes indicados abaixo. Cada um mantém a sua própria licença.
+O AC Uklara Kids utiliza os componentes indicados abaixo. Cada um mantém a sua própria licença.
 Os textos completos estão em inglês, porque só os textos originais são vinculativos.
 
 1. Imagens emoji: Noto Color Emoji
@@ -12,10 +12,10 @@ Os textos completos estão em inglês, porque só os textos originais são vincu
    Texto completo: OFL.txt.
 
 2. Símbolos de CAA integrados e logótipo
-   Licença: a mesma do Voxa Kids (consulta a licença do programa). Obras originais de Aquarius Codex /
+   Licença: a mesma do AC Uklara Kids (consulta a licença do programa). Obras originais de Aquarius Codex /
    Michał Chałupczak (@jogin87). Sem coleções de símbolos com licença não comercial.
 
-O código da aplicação foi escrito para o Voxa Kids. Não usa bibliotecas de outros autores.
+O código da aplicação foi escrito para o AC Uklara Kids. Não usa bibliotecas de outros autores.
 
 O ecrã (Android System WebView) e a voz (Text-to-Speech) fazem parte do sistema Android do teu
-dispositivo. O Voxa Kids usa-os, mas não os distribui.
+dispositivo. O AC Uklara Kids usa-os, mas não os distribui.

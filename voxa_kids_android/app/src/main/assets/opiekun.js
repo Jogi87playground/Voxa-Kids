@@ -61,7 +61,7 @@ var Care = (function () {
       var s = el("div", "sec"), next = btn("prim", tl("Dalej ▶"), who);
       s.appendChild(el("h1", "", tl("Zanim utworzysz profil")));
       if (first && DB.wasBroken()) s.appendChild(p(tl("Nie udało się odczytać poprzednich danych, dlatego zaczynamy od nowa."), "bad"));
-      s.appendChild(point("🤝", tl("Uzupełnienie terapii"), tl("Voxa Kids pomaga dziecku ćwiczyć między spotkaniami z terapeutą: w domu, w podróży albo w poczekalni, także bez internetu.")));
+      s.appendChild(point("🤝", tl("Uzupełnienie terapii"), tl("AC Uklara Kids pomaga dziecku ćwiczyć między spotkaniami z terapeutą: w domu, w podróży albo w poczekalni, także bez internetu.")));
       s.appendChild(point("🩺", tl("Nie zastępuje specjalisty"), tl("Aplikacja nie stawia diagnozy i nie ocenia rozwoju dziecka. Zakres ćwiczeń i długość sesji ustal z logopedą lub innym terapeutą. Na spotkaniu możesz pokazać wyniki z panelu opiekuna.")));
       s.appendChild(point("👨‍👩‍👧", tl("Najlepiej razem"), tl("Krótkie, codzienne ćwiczenie obok dorosłego daje więcej niż długa praca z samym ekranem. Przerwijcie, gdy dziecko jest zmęczone lub niespokojne.")));
       s.appendChild(point("❤️", tl("Zdrowie"), tl("Jeśli dziecko ma padaczkę, miało napady albo choruje na astmę lub serce, zapytaj lekarza przed grami głosowymi i oddechowymi.")));
@@ -356,7 +356,7 @@ var Care = (function () {
     ]));
     sc.appendChild(s);
     s = sec(tl("O programie"));
-    s.appendChild(p(tl("Voxa Kids na Androida, wersja {0}. Aquarius Codex. Ćwiczenia pochodzą z programu Voxa Kids na Windows.", App.version)));
+    s.appendChild(p(tl("AC Uklara Kids na Androida, wersja {0}. Aquarius Codex. Ćwiczenia pochodzą z programu AC Uklara Kids na Windows.", App.version)));
     s.appendChild(p(C.note, "muted"));
     s.appendChild(p(tl("Obrazki emoji: Noto Color Emoji, Google, licencja SIL OFL 1.1."), "muted"));
     sc.appendChild(s);

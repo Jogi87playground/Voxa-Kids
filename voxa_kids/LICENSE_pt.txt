@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids — Licença Source Available (gratuita em casa)
+Aquarius Codex | AC Uklara Kids — Licença Source Available (gratuita em casa)
 Copyright (c) 2026 Michał Chałupczak (@jogin87). Todos os direitos reservados.
 
-O Voxa Kids destina-se aos pais e aos seus filhos. As famílias podem usá-lo em
+O AC Uklara Kids destina-se aos pais e aos seus filhos. As famílias podem usá-lo em
 casa, gratuitamente, para apoiar o desenvolvimento da fala e da comunicação da
 criança em paralelo com a terapia. O código-fonte pode ser consultado, mas o
 programa não é de código aberto: ficam reservados todos os direitos que esta
@@ -9,7 +9,7 @@ licença não concede expressamente. (Esta é uma tradução do ficheiro LICENSE
 Em caso de dúvida, prevalece o texto em inglês.)
 
 1. Definições
-- «Programa»: o Voxa Kids, o seu código-fonte, executáveis, gráficos, sons e
+- «Programa»: o AC Uklara Kids, o seu código-fonte, executáveis, gráficos, sons e
   documentação, tal como publicados pelo titular dos direitos.
 - «Uso doméstico»: o uso por um dos pais, representante legal ou membro da
   família, em casa, com o próprio filho ou com uma criança ao cuidado da
@@ -42,7 +42,7 @@ separada):
   cópias a famílias e a publicação em sítios Web, suportes de armazenamento ou
   lojas de aplicações;
 - o uso do Programa, do seu código ou de partes dele noutro produto ou serviço.
-Um terapeuta pode recomendar o Voxa Kids a uma família. Nesse caso, é a própria
+Um terapeuta pode recomendar o AC Uklara Kids a uma família. Nesse caso, é a própria
 família que descarrega a versão oficial e a usa nos termos do ponto 2.
 
 5. O que não é permitido
@@ -66,7 +66,7 @@ O titular dos direitos conserva todos os direitos de exploração comercial do
 Programa e de concessão de licenças separadas.
 
 7. Não é um dispositivo médico
-O Voxa Kids complementa a terapia; não substitui o diagnóstico, a terapia nem
+O AC Uklara Kids complementa a terapia; não substitui o diagnóstico, a terapia nem
 os cuidados médicos. As decisões sobre a terapia da criança, incluindo se uma
 criança com epilepsia pode fazer exercícios de voz ou de respiração
 (biofeedback) e durante quanto tempo, cabem ao médico e ao terapeuta da

@@ -1,11 +1,11 @@
-"""Buduje jednoplikowy graficzny instalator Windows: installer/Aquarius_Codex_Voxa_Kids_v.<VER>_Setup.exe (+ .sha256).
+"""Buduje jednoplikowy graficzny instalator Windows: installer/AC_Uklara_Kids_v.<VER>_Setup.exe (+ .sha256).
 
 Kroki:
 1. Sprawdza zbudowany katalog dist/VoxaKids (wraz z docks/*.html, lang/*.json i _internal/voices).
 2. Pakuje zawartość dist/VoxaKids do skompresowanego archiwum build/installer_stage/payload.zip.
 3. Kompiluje installer/setup_wizard.py przez PyInstaller (--onefile --windowed) z dołączonym
    payload.zip, ikoną assets/voxa.ico, licencjami i version_info.txt.
-4. Zapisuje gotowy instalator w <ROOT>/installer/Aquarius_Codex_Voxa_Kids_v.<VER>_Setup.exe oraz liczy sumę SHA-256.
+4. Zapisuje gotowy instalator w <ROOT>/installer/AC_Uklara_Kids_v.<VER>_Setup.exe oraz liczy sumę SHA-256.
 """
 import hashlib
 import os
@@ -72,11 +72,11 @@ def build_installer() -> str:
 
     out_dir = os.path.join(WORKSPACE, "installer")
     os.makedirs(out_dir, exist_ok=True)
-    setup_name = f"Aquarius_Codex_Voxa_Kids_v.{APP_VERSION}_Setup"
+    setup_name = f"AC_Uklara_Kids_v.{APP_VERSION}_Setup"
     target_exe = os.path.join(out_dir, f"{setup_name}.exe")
     if os.path.exists(target_exe):
         from datetime import datetime
-        setup_name = f"Aquarius_Codex_Voxa_Kids_v.{APP_VERSION}_Setup_{datetime.now():%Y%m%d_%H%M}"
+        setup_name = f"AC_Uklara_Kids_v.{APP_VERSION}_Setup_{datetime.now():%Y%m%d_%H%M}"
         target_exe = os.path.join(out_dir, f"{setup_name}.exe")
 
     wizard_py = os.path.join(ROOT, "installer", "setup_wizard.py")

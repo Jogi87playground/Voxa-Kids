@@ -38,7 +38,7 @@ var App = (function () {
   // ---------------------------------------------------------------- włączenie: logo, potem wybór dziecka
   function splash() {
     var r = el("div", "screen splash"), gone = false, go = function () { if (!gone) { gone = true; start(); } };
-    r.innerHTML = '<div class="firma">Aquarius Codex</div><img alt="" src="logo.png"><h1>Voxa Kids</h1><div class="cap2">' + tl("Ćwiczenia dla dziecka") + "</div>";
+    r.innerHTML = '<div class="firma">Aquarius Codex</div><img alt="" src="logo.png"><h1>AC Uklara Kids</h1><div class="cap2">' + tl("Ćwiczenia dla dziecka") + "</div>";
     r.addEventListener("click", go);
     show(r); setTimeout(go, 2200);
   }
@@ -56,7 +56,7 @@ var App = (function () {
   }
   // Każdy język jest podpisany po swojemu. Zmiana wczytuje stronę od nowa, już w wybranym języku.
   function language(back1) {
-    var P = page("Voxa Kids", back1 || null), g = el("div", "menu jezyki"), pick = LANG, h = el("h1"), next = btn("prim w", "", function () {
+    var P = page("AC Uklara Kids", back1 || null), g = el("div", "menu jezyki"), pick = LANG, h = el("h1"), next = btn("prim w", "", function () {
       var st = DB.get(); st.lang = pick; DB.save();
       if (pick === LANG) return start();
       location.hash = "dalej"; location.reload();
@@ -66,7 +66,7 @@ var App = (function () {
     P.sc.appendChild(h); P.sc.appendChild(g); P.foot.appendChild(next); draw(); show(P.root, { back: back1 || null });
   }
   function licence() {
-    var P = page("Voxa Kids"), s = el("div", "sec"), box = el("div", "licencja"), open = "", read = btn("", "", function () { open = open === LANG ? "" : LANG; draw(); }), orig = btn("", "License (English)", function () { open = open === "en" ? "" : "en"; draw(); });
+    var P = page("AC Uklara Kids"), s = el("div", "sec"), box = el("div", "licencja"), open = "", read = btn("", "", function () { open = open === LANG ? "" : LANG; draw(); }), orig = btn("", "License (English)", function () { open = open === "en" ? "" : "en"; draw(); });
     function draw() { box.innerHTML = open ? Licence.html(open) : ""; read.textContent = open === LANG ? tl("Zwiń licencję") : tl("📄 Przeczytaj licencję"); }
     s.appendChild(el("h1", "", tl("Licencja"))); s.appendChild(el("p", "", tl("Przeczytaj licencję i zaakceptuj ją, żeby zacząć. W domu, z własnym dzieckiem, korzystasz z aplikacji bezpłatnie.")));
     s.appendChild(el("p", "muted", tl("Tekst licencji znajdziesz też później w menu, w części „Wsparcie”.")));
@@ -100,7 +100,7 @@ var App = (function () {
   function chooser() {
     var st = DB.get(), r = el("div", "screen panel wybor"), sc = el("div", "scroll"), g = el("div", "menu"), pets = Object.keys(C.voice.pets);
     neutral(); fullscreen(true);
-    r.appendChild(head("Voxa Kids", close)).lastChild.before(btn("jez", emo("🌐") + " " + LANG.toUpperCase(), function () { language(chooser); }));
+    r.appendChild(head("AC Uklara Kids", close)).lastChild.before(btn("jez", emo("🌐") + " " + LANG.toUpperCase(), function () { language(chooser); }));
     sc.appendChild(el("h1", "", tl("Kto dziś ćwiczy?")));
     st.children.slice().sort(function (a, b) { return (b.id === st.cur) - (a.id === st.cur); }).forEach(function (c) {
       var last = c.id === st.cur, b = btn(last ? "last" : "", emo(C.voice.pets[pets[(c.id - 1) % pets.length]][0]) + '<span class="n">' + esc(c.name) + (last ? "<small>" + tl("Witaj ponownie!") + "</small>" : "") + "</span>", function () { st.cur = c.id; startChild(true); });

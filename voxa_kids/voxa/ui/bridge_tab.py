@@ -290,7 +290,7 @@ class BridgeTab(QWidget):
         path, _ = QFileDialog.getSaveFileName(
             self, tr("Zapisz paczkę z trudnych słów"),
             os.path.join(os.path.expanduser("~"), f"Trudne_slowa_{datetime.now():%Y-%m-%d}.voxa"),
-            tr("Paczka Voxa Kids (*.voxa)"),
+            tr("Paczka AC Uklara Kids (*.voxa)"),
         )
         if not path:
             return
@@ -317,7 +317,7 @@ class BridgeTab(QWidget):
             return
         name = safe_name(dlg.title.text()) or "zadanie"
         path, _ = QFileDialog.getSaveFileName(self, tr("Zapisz paczkę"), os.path.join(os.path.expanduser("~"),
-                                              f"{name}.voxa"), tr("Paczka Voxa Kids (*.voxa)"))
+                                              f"{name}.voxa"), tr("Paczka AC Uklara Kids (*.voxa)"))
         if not path:
             return
         if not path.lower().endswith(".voxa"):
@@ -337,7 +337,7 @@ class BridgeTab(QWidget):
     def _import(self):
         c = self._child()
         path, _ = QFileDialog.getOpenFileName(self, tr("Importuj zadanie domowe"), os.path.expanduser("~"),
-                                              tr("Paczka Voxa Kids (*.voxa *.zip)"))
+                                              tr("Paczka AC Uklara Kids (*.voxa *.zip)"))
         if not path:
             return
         try:

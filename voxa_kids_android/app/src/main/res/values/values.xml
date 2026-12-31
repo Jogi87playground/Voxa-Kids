@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Voxa Kids</string>
+    <string name="app_name">AC Uklara Kids</string>
     <color name="tlo">#FFF8EC</color>
     <style name="Voxa" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/tlo</item>

@@ -5,7 +5,7 @@ cd /d "%~dp0"
 set "SRC=%CD%"
 for %%I in ("%SRC%\..") do set "ROOT=%%~fI"
 echo ============================================
-echo   Voxa Kids - budowanie pliku .exe i instalatora
+echo   AC Uklara Kids - budowanie pliku .exe i instalatora
 echo   Kod zrodlowy: %SRC%
 echo   Program:      %ROOT%\VoxaKids.exe  (+ _internal\, lang\ i docks\)
 echo   Instalator:   %ROOT%\installer\
@@ -133,12 +133,12 @@ rem Suma SHA256 liczona strumieniowo (8 MB blokami) - paczka wazy ~170 MB i nie 
 python scripts\sha256sum.py "%ZIPBASE%.zip" || goto :error
 rmdir /s /q "%PST%"
 
-echo Buduje wersje instalacyjna Windows (Aquarius_Codex_Voxa_Kids_v.x.x.x_Setup.exe)...
+echo Buduje wersje instalacyjna Windows (AC_Uklara_Kids_v.x.x.x_Setup.exe)...
 python scripts\build_installer.py || goto :error
 
 if /i "%~1"=="/skrot" (
-  powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\Voxa Kids.lnk');$s.TargetPath='%ROOT%\VoxaKids.exe';$s.WorkingDirectory='%ROOT%';$s.IconLocation='%ROOT%\VoxaKids.exe,0';$s.Save()"
-  echo Utworzono skrot "Voxa Kids" na pulpicie.
+  powershell -NoProfile -Command "$s=(New-Object -ComObject WScript.Shell).CreateShortcut([Environment]::GetFolderPath('Desktop')+'\AC Uklara Kids.lnk');$s.TargetPath='%ROOT%\VoxaKids.exe';$s.WorkingDirectory='%ROOT%';$s.IconLocation='%ROOT%\VoxaKids.exe,0';$s.Save()"
+  echo Utworzono skrot "AC Uklara Kids" na pulpicie.
 )
 
 echo.

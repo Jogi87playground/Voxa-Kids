@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids (Windows) — 第三方组件许可
+Aquarius Codex | AC Uklara Kids (Windows) — 第三方组件许可
 ============================================================
 
-Voxa Kids 使用下列组件，每个组件均适用其自身的许可。
+AC Uklara Kids 使用下列组件，每个组件均适用其自身的许可。
 许可全文为英文，因为只有原文具有约束力。
 许可全文：程序旁边的“licenses”文件夹。
 
@@ -9,7 +9,7 @@ Voxa Kids 使用下列组件，每个组件均适用其自身的许可。
    许可: LGPL-3.0 (licenses/LGPL-3.0.txt, licenses/GPL-3.0.txt)
    来源: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
      https://download.qt.io/official_releases/qt/6.12/6.12.1/
-   Voxa Kids 未修改这些库，并以动态链接方式使用。您可以用自己的兼容版本替换
+   AC Uklara Kids 未修改这些库，并以动态链接方式使用。您可以用自己的兼容版本替换
    _internal\PySide6 和 _internal\shiboken6 中的文件。
    Qt 还包含其他开源代码（如 PDFium、FreeType、HarfBuzz）；列表：
    https://doc.qt.io/qt-6/licenses-used-in-qt.html
@@ -17,7 +17,7 @@ Voxa Kids 使用下列组件，每个组件均适用其自身的许可。
 2. Piper 1.9.0 (piper1-gpl), espeak-ng
    许可: GPL-3.0-or-later (licenses/GPL-3.0.txt)
    来源: https://github.com/OHF-Voice/piper1-gpl/tree/v1.9.0
-   朗读程序是“lektor”文件夹中的独立程序。Voxa Kids 启动它，并向其传递文本和文件名。整个“lektor”
+   朗读程序是“lektor”文件夹中的独立程序。AC Uklara Kids 启动它，并向其传递文本和文件名。整个“lektor”
    程序（包括其源文件）均采用 GPL 许可：您可以复制、修改和分享。它包含 espeak-ng 音素模块
    （GPL-3.0-or-later）。
 
@@ -69,5 +69,5 @@ Voxa Kids 使用下列组件，每个组件均适用其自身的许可。
    opengl32sw.dll（Mesa 3D，MIT）随 Qt 提供。
 
 13. 内置 AAC 图形符号和标志
-   许可: 与 Voxa Kids 相同（参见本程序的许可协议）。Aquarius Codex /
+   许可: 与 AC Uklara Kids 相同（参见本程序的许可协议）。Aquarius Codex /
    Michał Chałupczak (@jogin87) 的原创作品。不包含非商业许可的符号集。

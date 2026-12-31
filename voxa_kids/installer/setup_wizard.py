@@ -1,11 +1,11 @@
-"""Kreator instalatora Windows (Setup Wizard) dla Aquarius Codex · Voxa Kids.
+"""Kreator instalatora Windows (Setup Wizard) dla Aquarius Codex · AC Uklara Kids.
 
 Obsługuje:
   1. Graficzny, wielojęzyczny instalator krok po kroku (PL / EN / RU / ZH):
      - powitanie i akceptacja licencji (LICENCJA.txt / LICENSE),
      - wybór katalogu docelowego (domyślnie %LOCALAPPDATA%\\Programs\\Aquarius Codex\\Voxa Kids –
        działa bez uprawnień administratora; można wskazać dowolny folder),
-     - skrót na Pulpicie oraz folder w Menu Start (Voxa Kids, Tryb Demo, Poradnik HTML, Odinstaluj),
+     - skrót na Pulpicie oraz folder w Menu Start (AC Uklara Kids, Tryb Demo, Poradnik HTML, Odinstaluj),
      - rejestracja w systemie Windows („Zainstalowane aplikacje” / HKCU Uninstall),
      - wygenerowanie bezpiecznego deinstalatora Uninstall_VoxaKids.bat (usuwa pliki programu,
        NIGDY nie kasuje danych terapeutycznych dziecka w %LOCALAPPDATA%\\VoxaKids),
@@ -15,6 +15,7 @@ Obsługuje:
 """
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import threading
@@ -22,7 +23,7 @@ import webbrowser
 import zipfile
 
 APP_BRAND = "Aquarius Codex"
-APP_NAME = "Voxa Kids"
+APP_NAME = "AC Uklara Kids"
 APP_VERSION = "1.0.1"
 UNINSTALL_REG_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\AquariusCodex_VoxaKids"
 
@@ -42,14 +43,14 @@ UI_STRINGS = {
         "step2": "2. Miejsce instalacji i skróty",
         "dir_lbl": "Folder instalacyjny:",
         "browse": "Przeglądaj…",
-        "cb_desktop": "Utwórz skrót „Voxa Kids” na Pulpicie",
+        "cb_desktop": "Utwórz skrót „AC Uklara Kids” na Pulpicie",
         "cb_startmenu": "Utwórz skróty w Menu Start (Program, Tryb Demo, Poradnik HTML, Odinstaluj)",
         "data_note": "Dane dzieci (zdjęcia, nagrania, postępy) są trzymane osobno w %LOCALAPPDATA%\\VoxaKids – reinstalacja ani aktualizacja nigdy ich nie usuwa.",
         "install_btn": "Zainstaluj ▶",
         "cancel_btn": "Anuluj",
         "installing": "Instalowanie plików programu, głosu offline i poradników HTML…",
         "done_title": "Instalacja zakończona pomyślnie!",
-        "cb_launch": "Uruchom Voxa Kids po zamknięciu instalatora",
+        "cb_launch": "Uruchom AC Uklara Kids po zamknięciu instalatora",
         "cb_guide": "Otwórz ilustrowany Poradnik HTML (docks\\poradnik_pl.html)",
         "finish_btn": "Zakończ",
         "err_title": "Błąd instalacji",
@@ -62,14 +63,14 @@ UI_STRINGS = {
         "step2": "2. Destination Folder & Shortcuts",
         "dir_lbl": "Destination folder:",
         "browse": "Browse…",
-        "cb_desktop": "Create “Voxa Kids” shortcut on Desktop",
+        "cb_desktop": "Create “AC Uklara Kids” shortcut on Desktop",
         "cb_startmenu": "Create Start Menu shortcuts (App, Demo Mode, HTML Guide, Uninstall)",
         "data_note": "Child profiles, photos & recordings live separately in %LOCALAPPDATA%\\VoxaKids — upgrading or reinstalling never erases them.",
         "install_btn": "Install ▶",
         "cancel_btn": "Cancel",
         "installing": "Extracting program files, offline neural voice and HTML guides…",
         "done_title": "Installation completed successfully!",
-        "cb_launch": "Launch Voxa Kids when Setup finishes",
+        "cb_launch": "Launch AC Uklara Kids when Setup finishes",
         "cb_guide": "Open offline HTML User Guide (docks\\guide_en.html)",
         "finish_btn": "Finish",
         "err_title": "Installation Error",
@@ -82,14 +83,14 @@ UI_STRINGS = {
         "step2": "2. Папка установки и ярлыки",
         "dir_lbl": "Папка установки:",
         "browse": "Обзор…",
-        "cb_desktop": "Создать ярлык «Voxa Kids» на Рабочем столе",
+        "cb_desktop": "Создать ярлык «AC Uklara Kids» на Рабочем столе",
         "cb_startmenu": "Создать ярлыки в меню «Пуск» (Программа, Демо, HTML-руководство, Удаление)",
         "data_note": "Данные детей (фото, записи голоса, дневник) хранятся отдельно в %LOCALAPPDATA%\\VoxaKids — обновление их не удаляет.",
         "install_btn": "Установить ▶",
         "cancel_btn": "Отмена",
         "installing": "Распаковка файлов программы, голосового пакета и HTML-руководств…",
         "done_title": "Установка успешно завершена!",
-        "cb_launch": "Запустить Voxa Kids после закрытия установщика",
+        "cb_launch": "Запустить AC Uklara Kids после закрытия установщика",
         "cb_guide": "Открыть офлайн HTML-руководство (docks\\rukovodstvo_ru.html)",
         "finish_btn": "Готово",
         "err_title": "Ошибка установки",
@@ -102,14 +103,14 @@ UI_STRINGS = {
         "step2": "2. 安装路径与快捷方式",
         "dir_lbl": "目标安装文件夹：",
         "browse": "浏览…",
-        "cb_desktop": "在桌面上创建“Voxa Kids”快捷方式",
+        "cb_desktop": "在桌面上创建“AC Uklara Kids”快捷方式",
         "cb_startmenu": "在“开始”菜单创建快捷方式（主程序、演示模式、离线 HTML 指南、卸载程序）",
         "data_note": "孩子的照片、录音与训练记录独立保存在 %LOCALAPPDATA%\\VoxaKids 中，升级或重装不会丢失数据。",
         "install_btn": "立即安装 ▶",
         "cancel_btn": "取消",
         "installing": "正在安装程序文件、离线语音模型与多语言 HTML 使用指南…",
         "done_title": "安装已成功完成！",
-        "cb_launch": "关闭向导后立即启动 Voxa Kids",
+        "cb_launch": "关闭向导后立即启动 AC Uklara Kids",
         "cb_guide": "打开离线 HTML 使用指南 (docks\\zhinan_zh.html)",
         "finish_btn": "完成",
         "err_title": "安装错误",
@@ -187,7 +188,11 @@ echo   Katalog programu: "%~dp0"
 echo   (Dane dzieci w %%LOCALAPPDATA%%\\VoxaKids pozostaja bezpieczne)
 echo ========================================================
 reg delete "HKCU\\{UNINSTALL_REG_KEY}" /f >nul 2>nul
+if exist "%USERPROFILE%\\Desktop\\AC Uklara Kids.lnk" del /f /q "%USERPROFILE%\\Desktop\\AC Uklara Kids.lnk" >nul 2>nul
 if exist "%USERPROFILE%\\Desktop\\Voxa Kids.lnk" del /f /q "%USERPROFILE%\\Desktop\\Voxa Kids.lnk" >nul 2>nul
+if exist "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\AC Uklara Kids" (
+  rmdir /s /q "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\AC Uklara Kids" >nul 2>nul
+)
 if exist "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Aquarius Codex Voxa Kids" (
   rmdir /s /q "%APPDATA%\\Microsoft\\Windows\\Start Menu\\Programs\\Aquarius Codex Voxa Kids" >nul 2>nul
 )
@@ -267,16 +272,20 @@ def install_payload(payload_zip: str, target_dir: str, create_desktop: bool = Tr
 
     if create_desktop and os.name == "nt":
         desktop = os.path.join(os.environ.get("USERPROFILE") or os.path.expanduser("~"), "Desktop")
-        _create_shortcut(os.path.join(desktop, "Voxa Kids.lnk"), exe_path, target_dir, f"{exe_path},0")
+        old_lnk = os.path.join(desktop, "Voxa Kids.lnk")       # skrót sprzed zmiany nazwy programu
+        if os.path.isfile(old_lnk):
+            os.remove(old_lnk)
+        _create_shortcut(os.path.join(desktop, "AC Uklara Kids.lnk"), exe_path, target_dir, f"{exe_path},0")
 
     if create_startmenu and os.name == "nt":
         appdata = os.environ.get("APPDATA") or os.path.join(os.path.expanduser("~"), "AppData", "Roaming")
-        sm_dir = os.path.join(appdata, "Microsoft", "Windows", "Start Menu", "Programs", "Aquarius Codex Voxa Kids")
-        _create_shortcut(os.path.join(sm_dir, "Voxa Kids.lnk"), exe_path, target_dir, f"{exe_path},0")
-        _create_shortcut(os.path.join(sm_dir, "Voxa Kids (Demo).lnk"), exe_path, target_dir, f"{exe_path},0", "--demo")
+        sm_dir = os.path.join(appdata, "Microsoft", "Windows", "Start Menu", "Programs", "AC Uklara Kids")
+        shutil.rmtree(os.path.join(os.path.dirname(sm_dir), "Aquarius Codex Voxa Kids"), ignore_errors=True)  # stara nazwa
+        _create_shortcut(os.path.join(sm_dir, "AC Uklara Kids.lnk"), exe_path, target_dir, f"{exe_path},0")
+        _create_shortcut(os.path.join(sm_dir, "AC Uklara Kids (Demo).lnk"), exe_path, target_dir, f"{exe_path},0", "--demo")
         if os.path.isfile(guide_full):
             _create_shortcut(os.path.join(sm_dir, "Poradnik - User Guide (HTML).lnk"), guide_full, target_dir, f"{exe_path},0")
-        _create_shortcut(os.path.join(sm_dir, "Uninstall Voxa Kids.lnk"), uninst_path, target_dir, f"{exe_path},0")
+        _create_shortcut(os.path.join(sm_dir, "Uninstall AC Uklara Kids.lnk"), uninst_path, target_dir, f"{exe_path},0")
 
     return {
         "target_dir": target_dir,

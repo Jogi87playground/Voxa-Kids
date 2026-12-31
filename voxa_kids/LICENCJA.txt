@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids — Licencja Source Available (bezpłatnie w domu)
+Aquarius Codex | AC Uklara Kids — Licencja Source Available (bezpłatnie w domu)
 Copyright (c) 2026 Michał Chałupczak (@jogin87). Wszelkie prawa zastrzeżone.
 
-Voxa Kids jest przeznaczony dla rodziców i ich dzieci. Rodziny mogą korzystać
+AC Uklara Kids jest przeznaczony dla rodziców i ich dzieci. Rodziny mogą korzystać
 z programu w domu, bezpłatnie, aby wspierać rozwój mowy i komunikacji dziecka
 równolegle z terapią. Kod źródłowy jest dostępny do wglądu, ale program nie
 jest open source: wszelkie prawa, których ta licencja wyraźnie nie przyznaje,
@@ -9,7 +9,7 @@ są zastrzeżone. (To jest tłumaczenie pliku LICENSE. W razie wątpliwości
 rozstrzyga tekst angielski.)
 
 1. Definicje
-- „Program”: Voxa Kids, jego kod źródłowy, pliki wykonywalne, grafika,
+- „Program”: AC Uklara Kids, jego kod źródłowy, pliki wykonywalne, grafika,
   dźwięki i dokumentacja w wersji opublikowanej przez właściciela praw.
 - „Użytek domowy”: korzystanie przez rodzica, opiekuna prawnego lub członka
   rodziny, w domu, z własnym dzieckiem albo dzieckiem pod opieką rodziny,
@@ -40,7 +40,7 @@ Wcześniejszej pisemnej zgody właściciela praw (odrębnej licencji) wymaga:
 - rozpowszechnianie Programu w jakiejkolwiek formie, w tym przekazywanie
   kopii rodzinom, publikowanie na stronach, nośnikach i w sklepach z aplikacjami;
 - wykorzystanie Programu, jego kodu lub części w innym produkcie lub usłudze.
-Terapeuta może polecić Voxa Kids rodzinie. Rodzina sama pobiera wtedy
+Terapeuta może polecić AC Uklara Kids rodzinie. Rodzina sama pobiera wtedy
 oficjalną wersję i korzysta z niej na zasadach z punktu 2.
 
 5. Czego nie wolno
@@ -64,7 +64,7 @@ Właściciel praw zachowuje wszelkie prawa do komercyjnego wykorzystania
 Programu i do udzielania odrębnych licencji.
 
 7. To nie jest wyrób medyczny
-Voxa Kids uzupełnia terapię; nie zastępuje diagnozy, terapii ani opieki
+AC Uklara Kids uzupełnia terapię; nie zastępuje diagnozy, terapii ani opieki
 lekarskiej. O terapii dziecka, w tym o tym, czy dziecko z padaczką może
 wykonywać ćwiczenia głosowe lub oddechowe (biofeedback) i jak długo, decydują
 lekarz i terapeuta dziecka. Dziecko korzysta z Programu pod opieką dorosłego.

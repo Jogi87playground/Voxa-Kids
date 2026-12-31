@@ -1,4 +1,4 @@
-"""Startowy słownik Voxa Kids: ok. 220 słów w 5 poziomach.
+"""Startowy słownik AC Uklara Kids: ok. 220 słów w 5 poziomach.
 
 Kolejność poziomów idzie od słów rdzeniowych AAC i onomatopei (najłatwiejsze do
 wywołania) przez potrzeby codzienne i najbliższy świat dziecka do czynności,

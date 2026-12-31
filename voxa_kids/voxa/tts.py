@@ -101,7 +101,7 @@ class TTSEngine:
             self._stop_piper()
 
     def close(self):
-        """Kończy program lektora przy zamykaniu Voxa Kids. Nie czeka na trwającą syntezę."""
+        """Kończy program lektora przy zamykaniu AC Uklara Kids. Nie czeka na trwającą syntezę."""
         self._closed = True
         self._stop_piper()
 

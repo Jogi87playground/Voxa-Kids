@@ -6,7 +6,7 @@ set -eu
 cd "$(dirname "$0")"
 : "${ANDROID_JAR:?podaj ścieżkę do android.jar (API 34)}"
 SRC=app/src/main; B=$(mktemp -d); trap 'rm -rf "$B"' EXIT
-NAME=Aquarius_Codex_Voxa_Kids_v.$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' $SRC/AndroidManifest.xml).apk
+NAME=AC_Uklara_Kids_v.$(sed -n 's/.*versionName="\([^"]*\)".*/\1/p' $SRC/AndroidManifest.xml).apk
 mkdir -p "$B/cls" gotowe
 javac -nowarn --release 8 -encoding UTF-8 -cp "$ANDROID_JAR" -d "$B/cls" $SRC/java/pl/aquariuscodex/voxakids/*.java
 dalvik-exchange --dex --min-sdk-version=24 --output="$B/classes.dex" "$B/cls"

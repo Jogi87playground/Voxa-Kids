@@ -187,7 +187,7 @@ class ProfileTab(QWidget):
         self.p_id.setStyleSheet(f"color:{muted()};")
         self.p_id.setTextInteractionFlags(Qt.TextSelectableByMouse)
         b_lnk = QPushButton(tr("🖥 Skrót na pulpicie dla tego dziecka"))
-        b_lnk.setToolTip(tr("Tworzy skrót „Voxa Kids - Imię”, który od razu otwiera Tryb Dziecka tego profilu."))
+        b_lnk.setToolTip(tr("Tworzy skrót „AC Uklara Kids - Imię”, który od razu otwiera Tryb Dziecka tego profilu."))
         b_lnk.clicked.connect(self._make_shortcut)
         sc.addWidget(self.p_id, 1)
         sc.addWidget(b_lnk)

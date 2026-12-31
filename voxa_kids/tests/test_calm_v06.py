@@ -200,7 +200,7 @@ def test_calm_screen_has_sleep_button(win, db):
 def test_support_tab_and_brand(win):
     from voxa import APP_BRAND
     from voxa.ui.support_tab import LINKS, support_html
-    assert APP_BRAND == "Aquarius Codex" and win.windowTitle().startswith("Aquarius Codex · Voxa Kids")
+    assert APP_BRAND == "Aquarius Codex" and win.windowTitle().startswith("Aquarius Codex · AC Uklara Kids")
     tabs = win.caregiver.tabs
     assert tabs.tabText(tabs.count() - 1) == "Wsparcie"
     html = support_html()

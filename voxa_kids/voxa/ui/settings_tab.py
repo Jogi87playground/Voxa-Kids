@@ -75,7 +75,7 @@ class SettingsTab(QWidget):
         f2.addRow(tr("Model Piper:"), row2)
         f2.addRow("", QLabel(tr("Model pobierzesz poleceniem:  <code>python scripts\\download_voice.py</code>")))
         b_t = QPushButton(tr("▶ Test lektora"))
-        b_t.clicked.connect(lambda: self.speaker.speak_text(tr("Cześć! Jestem Voxa. Ja chcę się bawić."),
+        b_t.clicked.connect(lambda: self.speaker.speak_text(tr("Cześć! Jestem Uklara. Ja chcę się bawić."),
                                                             self._child_rate()))
         f2.addRow("", b_t)
         lay.addWidget(g2)
@@ -190,7 +190,7 @@ class SettingsTab(QWidget):
                                                   tr("Plik tekstowy (*.txt)"))
             if path:
                 with open(path, "w", encoding="utf-8") as f:
-                    f.write(tr("Voxa Kids – jednorazowy kod odzyskiwania PIN-u:\n{code}\n", code=code))
+                    f.write(tr("AC Uklara Kids – jednorazowy kod odzyskiwania PIN-u:\n{code}\n", code=code))
 
     def _assign_symbols(self):
         cards = [c for c in self.db.list_cards(include_inactive=True) if not c.get("image_path")]
@@ -252,7 +252,7 @@ class SettingsTab(QWidget):
             return
         self.db.log_audit("backup_created", tr("Kopia zapasowa ({x}): {x2}", x="AES-256" if pw else tr("bez hasła"), x2=os.path.basename(path)))
         size = os.path.getsize(path) / 1024 / 1024
-        extra = (tr("\n\nKopia jest zaszyfrowana (AES-256). Otworzysz ją w Voxa Kids albo w 7-Zip/WinRAR.")
+        extra = (tr("\n\nKopia jest zaszyfrowana (AES-256). Otworzysz ją w AC Uklara Kids albo w 7-Zip/WinRAR.")
                  if pw else tr("\n\nWskazówka: trzymaj kopię na pendrive lub dysku zewnętrznym."))
         QMessageBox.information(self, APP_NAME, tr("Zapisano kopię ({size} MB):\n{path}{extra}", size=f"{size:.1f}", path=path, extra=extra))
 

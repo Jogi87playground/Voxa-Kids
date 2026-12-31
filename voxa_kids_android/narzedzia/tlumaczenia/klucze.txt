@@ -246,7 +246,7 @@ Terapia i cele
 Zanim utworzysz profil
 Nie udało się odczytać poprzednich danych, dlatego zaczynamy od nowa.
 Uzupełnienie terapii
-Voxa Kids pomaga dziecku ćwiczyć między spotkaniami z terapeutą: w domu, w podróży albo w poczekalni, także bez internetu.
+AC Uklara Kids pomaga dziecku ćwiczyć między spotkaniami z terapeutą: w domu, w podróży albo w poczekalni, także bez internetu.
 Nie zastępuje specjalisty
 Aplikacja nie stawia diagnozy i nie ocenia rozwoju dziecka. Zakres ćwiczeń i długość sesji ustal z logopedą lub innym terapeutą. Na spotkaniu możesz pokazać wyniki z panelu opiekuna.
 Najlepiej razem
@@ -388,7 +388,7 @@ Usuń profil: {0}
 Dotknij jeszcze raz, aby usunąć na zawsze
 Usuń wszystkie dane
 O programie
-Voxa Kids na Androida, wersja {0}. Aquarius Codex. Ćwiczenia pochodzą z programu Voxa Kids na Windows.
+AC Uklara Kids na Androida, wersja {0}. Aquarius Codex. Ćwiczenia pochodzą z programu AC Uklara Kids na Windows.
 Obrazki emoji: Noto Color Emoji, Google, licencja SIL OFL 1.1.
 Dziecko łączy liczbę z ilością. To podstawa całej matematyki: „pięć” to nie tylko słowo, ale też pięć rzeczy.
 Przy małych liczbach niech dziecko dotyka i liczy na głos. Przy większych zachęć, żeby widziało grupy po pięć i po dziesięć.
@@ -777,7 +777,7 @@ Dla dziecka, u którego wywiad nie wskazuje trudności, a które chce ćwiczyć:
 wolne (dziecko łatwo się pobudza)
 zwykłe
 szybsze (dziecko bardzo spokojne, trzeba je ożywić)
-Voxa Kids uzupełnia terapię, nie zastępuje jej. Najlepsze efekty daje praca w ciszy, w jednym pokoju, z jedną osobą. Dużo szybkich bajek i gier na ekranie może osłabiać skupienie i utrudniać ćwiczenia, dlatego warto ograniczyć je do krótkiej, spokojnej bajki dziennie (na przykład Miś Uszatek, Reksio, Krecik). O tym, czy dziecko z padaczką może korzystać z gier głosowych i jak długo ćwiczyć, decyduje lekarz prowadzący i terapeuta.
+AC Uklara Kids uzupełnia terapię, nie zastępuje jej. Najlepsze efekty daje praca w ciszy, w jednym pokoju, z jedną osobą. Dużo szybkich bajek i gier na ekranie może osłabiać skupienie i utrudniać ćwiczenia, dlatego warto ograniczyć je do krótkiej, spokojnej bajki dziennie (na przykład Miś Uszatek, Reksio, Krecik). O tym, czy dziecko z padaczką może korzystać z gier głosowych i jak długo ćwiczyć, decyduje lekarz prowadzący i terapeuta.
 Poziom rośnie sam, gdy dziecko sobie radzi
 Program proponuje, a opiekun zatwierdza
 Stały poziom (bez zmian i propozycji)

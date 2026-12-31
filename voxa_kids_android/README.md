@@ -1,10 +1,10 @@
-# Voxa Kids na Androida
+# AC Uklara Kids na Androida
 
 Osobny projekt. Nie zmienia niczego w wersji na Windows (`voxa_kids`).
 
 ## Instalacja na telefonie albo tablecie
 
-1. Skopiuj plik `gotowe/Aquarius_Codex_Voxa_Kids_v.1.2.apk` na urządzenie (kabel USB albo pendrive).
+1. Skopiuj plik `gotowe/AC_Uklara_Kids_v.1.2.apk` na urządzenie (kabel USB albo pendrive).
 2. Otwórz go w aplikacji Pliki. Android zapyta o zgodę na instalowanie z tego źródła. Zgódź się tylko dla aplikacji Pliki.
 3. Jeśli masz już wersję 1.0 albo 1.1, nie odinstalowuj jej. Nowy plik ją zaktualizuje, a profile i wyniki zostaną.
 4. Przy pierwszym uruchomieniu wybierz język (aplikacja zaznacza język telefonu), przeczytaj albo od razu zaakceptuj licencję, a potem przeczytaj informację dla rodzica, wpisz imię, ustaw PIN opiekuna (na początku jest 1234) i odpowiedz na krótki wywiad.

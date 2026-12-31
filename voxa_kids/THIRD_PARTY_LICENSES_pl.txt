@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids (Windows) — Licencje składników innych autorów
+Aquarius Codex | AC Uklara Kids (Windows) — Licencje składników innych autorów
 =========================================================================
 
-Voxa Kids korzysta z wymienionych niżej składników. Każdy z nich ma własną licencję.
+AC Uklara Kids korzysta z wymienionych niżej składników. Każdy z nich ma własną licencję.
 Pełne teksty licencji są po angielsku, bo wiążą tylko teksty oryginalne.
 Pełne teksty: folder „licenses” obok programu.
 
@@ -9,7 +9,7 @@ Pełne teksty: folder „licenses” obok programu.
    Licencja: LGPL-3.0 (licenses/LGPL-3.0.txt, licenses/GPL-3.0.txt)
    Źródło: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
      https://download.qt.io/official_releases/qt/6.12/6.12.1/
-   Voxa Kids używa tych bibliotek bez zmian i łączy się z nimi dynamicznie. Pliki w folderach
+   AC Uklara Kids używa tych bibliotek bez zmian i łączy się z nimi dynamicznie. Pliki w folderach
    _internal\PySide6 i _internal\shiboken6 możesz zastąpić własną, zgodną wersją.
    Qt zawiera też inny kod open source (np. PDFium, FreeType, HarfBuzz); lista:
    https://doc.qt.io/qt-6/licenses-used-in-qt.html
@@ -17,7 +17,7 @@ Pełne teksty: folder „licenses” obok programu.
 2. Piper 1.9.0 (piper1-gpl), espeak-ng
    Licencja: GPL-3.0-or-later (licenses/GPL-3.0.txt)
    Źródło: https://github.com/OHF-Voice/piper1-gpl/tree/v1.9.0
-   Lektor to osobny program w folderze „lektor”. Voxa Kids uruchamia go i przekazuje mu tekst
+   Lektor to osobny program w folderze „lektor”. AC Uklara Kids uruchamia go i przekazuje mu tekst
    oraz nazwy plików. Cały program „lektor”, razem z plikiem źródłowym, jest na licencji GPL: możesz
    go kopiować, zmieniać i przekazywać. Zawiera moduł fonetyczny espeak-ng (GPL-3.0-or-later).
 
@@ -69,5 +69,5 @@ Pełne teksty: folder „licenses” obok programu.
    plików redystrybucyjnych. Plik opengl32sw.dll (Mesa 3D, MIT) pochodzi z Qt.
 
 13. Wbudowane symbole AAC i logo
-   Licencja: taka jak Voxa Kids (zob. licencję programu). Autorskie prace Aquarius Codex /
+   Licencja: taka jak AC Uklara Kids (zob. licencję programu). Autorskie prace Aquarius Codex /
    Michał Chałupczak (@jogin87). Program nie zawiera zbiorów symboli z licencją niekomercyjną.

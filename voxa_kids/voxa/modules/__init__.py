@@ -1,1 +1,1 @@
-"""Moduły terapeutyczne Voxa Kids."""
+"""Moduły terapeutyczne AC Uklara Kids."""

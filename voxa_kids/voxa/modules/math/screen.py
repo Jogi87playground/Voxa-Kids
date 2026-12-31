@@ -1,6 +1,6 @@
 """Ekran „Matematyka i metody świata” w Trybie Dziecka.
 
-Zasady spójne z całą aplikacją Voxa Kids:
+Zasady spójne z całą aplikacją AC Uklara Kids:
 - uczenie bezbłędne (zero dźwięków błędu, brak komunikatów o porażce),
 - po 1. pomyłce pojawia się i podświetla krok po kroku wyjaśnienie metody z danego kraju,
 - po 2. pomyłce właściwy kafelek zostaje łagodnie wyróżniony obwódką,

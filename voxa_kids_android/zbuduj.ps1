@@ -1,4 +1,4 @@
-# Buduje APK Voxa Kids na Windowsie (bez Gradle/Android Studio).
+# Buduje APK AC Uklara Kids na Windowsie (bez Gradle/Android Studio).
 # Wymaga: ANDROID_HOME (C:\Android), JDK (javac), build-tools 34.0.0, platforms\android-35\android.jar
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
@@ -16,7 +16,7 @@ foreach ($p in @($jar,$aapt,$d8,$zipalign,$apksigner)) { if (-not (Test-Path $p)
 $src = 'app\src\main'
 $manifest = Join-Path $src 'AndroidManifest.xml'
 $ver = (Select-String -Path $manifest -Pattern 'versionName="([^"]*)"' | Select-Object -First 1).Matches[0].Groups[1].Value
-$name = "Aquarius_Codex_Voxa_Kids_v.$ver.apk"
+$name = "AC_Uklara_Kids_v.$ver.apk"
 
 $B = Join-Path ([System.IO.Path]::GetTempPath()) ("voxa_build_" + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $B -Force | Out-Null

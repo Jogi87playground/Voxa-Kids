@@ -8,7 +8,7 @@ from .. import intake
 from .theme import muted
 from ..i18n import tr
 
-INTRO = ("Kilkanaście krótkich pytań. Na ich podstawie Voxa Kids dobierze ustawienia tak, żeby ćwiczenia "
+INTRO = ("Kilkanaście krótkich pytań. Na ich podstawie AC Uklara Kids dobierze ustawienia tak, żeby ćwiczenia "
          "były dla dziecka jak najmniej męczące. Wszystko można potem zmienić ręcznie. "
          "Odpowiedzi zostają tylko na tym komputerze.")
 
@@ -154,7 +154,7 @@ class IntakeDialog(QDialog):
             f"<h2>{tr('Propozycja ustawień')}</h2><p><b>{tr('Profil:')}</b> {tr(PROFILES[profile]['name'])}</p>"
             f"<ul>{items}</ul>{note}"
             f"<p style='color:{muted(True)}'>" + tr("Każde ustawienie można zmienić w zakładce „Dziecko i profil”. "
-                                                   "Voxa Kids uzupełnia terapię, nie zastępuje jej.") + "</p>")
+                                                   "AC Uklara Kids uzupełnia terapię, nie zastępuje jej.") + "</p>")
         self.stack.setCurrentIndex(1)
 
     def _apply(self):

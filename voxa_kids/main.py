@@ -1,4 +1,4 @@
-"""Voxa Kids – uruchomienie.
+"""AC Uklara Kids – uruchomienie.
 
     python main.py                      Panel Opiekuna (po wpisaniu PIN-u)
     python main.py --child              od razu Tryb Dziecka (pierwszy profil)

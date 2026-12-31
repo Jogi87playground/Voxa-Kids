@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids — Source-Available-Lizenz (kostenlos für zu Hause)
+Aquarius Codex | AC Uklara Kids — Source-Available-Lizenz (kostenlos für zu Hause)
 Copyright (c) 2026 Michał Chałupczak (@jogin87). Alle Rechte vorbehalten.
 
-Voxa Kids ist für Eltern und ihre Kinder gedacht. Familien dürfen das Programm
+AC Uklara Kids ist für Eltern und ihre Kinder gedacht. Familien dürfen das Programm
 zu Hause kostenlos nutzen, um die Sprach- und Kommunikationsentwicklung ihres
 Kindes begleitend zur Therapie zu unterstützen. Der Quellcode kann eingesehen
 werden, das Programm ist aber nicht Open Source: Alle Rechte, die diese Lizenz
@@ -9,7 +9,7 @@ nicht ausdrücklich gewährt, bleiben vorbehalten. (Dies ist eine Übersetzung
 der Datei LICENSE. Im Zweifel gilt der englische Text.)
 
 1. Begriffe
-- „Programm“: Voxa Kids, sein Quellcode, seine ausführbaren Dateien, Grafiken,
+- „Programm“: AC Uklara Kids, sein Quellcode, seine ausführbaren Dateien, Grafiken,
   Klänge und Dokumentation in der vom Rechteinhaber veröffentlichten Fassung.
 - „Private Nutzung“: Nutzung durch einen Elternteil, gesetzlichen Vertreter
   oder ein Familienmitglied, zu Hause, mit dem eigenen Kind oder einem Kind
@@ -44,7 +44,7 @@ Lizenz) bedürfen:
   App-Stores;
 - die Verwendung des Programms, seines Codes oder von Teilen davon in einem
   anderen Produkt oder Dienst.
-Therapeuten dürfen einer Familie Voxa Kids empfehlen. Die Familie lädt dann
+Therapeuten dürfen einer Familie AC Uklara Kids empfehlen. Die Familie lädt dann
 selbst die offizielle Version herunter und nutzt sie nach Abschnitt 2.
 
 5. Was nicht erlaubt ist
@@ -70,7 +70,7 @@ Der Rechteinhaber behält alle Rechte zur kommerziellen Nutzung des Programms
 und zur Vergabe gesonderter Lizenzen.
 
 7. Kein Medizinprodukt
-Voxa Kids ergänzt die Therapie; es ersetzt weder Diagnose noch Therapie noch
+AC Uklara Kids ergänzt die Therapie; es ersetzt weder Diagnose noch Therapie noch
 ärztliche Betreuung. Über die Therapie eines Kindes entscheiden der Arzt und
 der Therapeut des Kindes, auch darüber, ob und wie lange ein Kind mit
 Epilepsie Stimm- oder Atemübungen (Biofeedback) machen darf. Kinder nutzen

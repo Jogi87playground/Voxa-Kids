@@ -1,4 +1,4 @@
-# Aquarius Codex · Voxa Kids · v1.0.1
+# Aquarius Codex · AC Uklara Kids · v1.0.1
 
 Offline'owa tablica komunikacyjna AAC (wymiana obrazkowa) dla dzieci z ASD, afazją rozwojową,
 opóźnieniem środowiskowym i dla dzieci, którym szkodzi nadmiar bodźców.
@@ -32,16 +32,16 @@ python main.py --demo           # tryb pokazowy dla konsultantów (3 profile z h
 
 Te same parametry działają z `VoxaKids.exe`. **Domyślny PIN opiekuna: `1234`**, zmień go w zakładce *Ustawienia*.
 
-### Układ folderu „Aquarius Codex Voxa Kids” (od v1.0.0-rc2)
+### Układ folderu „AC Uklara Kids” (od v1.0.0-rc2)
 
 ```
-Aquarius Codex Voxa Kids\
+AC Uklara Kids\
   VoxaKids.exe           ← uruchamianie programu
   VoxaKids_Demo.bat      ← tryb pokazowy dla konsultantów
   _internal\             ← biblioteki runtime, zasoby i głos lektora (voices\)
   lang\                  ← wersje językowe (en, ru, zh) – można podmieniać bez przebudowy
   docks\                 ← ilustrowane poradniki HTML offline (PL, EN, RU, ZH + 8 scenariuszy)
-  installer\             ← kreator instalatora Windows (Aquarius_Codex_Voxa_Kids_v.<wersja>_Setup.exe)
+  installer\             ← kreator instalatora Windows (AC_Uklara_Kids_v.<wersja>_Setup.exe)
   portable\              ← spakowane wersje na pendrive (VoxaKids_<wersja>_portable.zip)
   bak\                   ← wszystkie kopie zapasowe (stare wersje programu, pliki .bak)
   voxa_kids\             ← kod źródłowy; build_exe.bat buduje program, paczkę portable i instalator
@@ -65,7 +65,7 @@ mówi skąd). Głos lektora i dołączone piktogramy program znajdzie w obu miej
 
 ### Skrót na pulpicie dla każdego dziecka
 
-*Dziecko i profil* → **🖥 Skrót na pulpicie dla tego dziecka** tworzy `Voxa Kids - Ola.lnk`
+*Dziecko i profil* → **🖥 Skrót na pulpicie dla tego dziecka** tworzy `AC Uklara Kids - Ola.lnk`
 uruchamiający `VoxaKids.exe --child=<ID>`. Rodzic z dwójką dzieci ma dwa skróty; każdy otwiera
 od razu Tryb Dziecka właściwego profilu (bez PIN-u na wejściu, wyjście jak zawsze PIN-em).
 
@@ -209,7 +209,7 @@ historii, raportu i można je dodać jako krok w „Planie dnia”.
 
 ## Nowe w v0.6.3: zakładka „Wsparcie” i nazwa Aquarius Codex
 
-* Nagłówek Panelu Opiekuna i tytuł okna: „Aquarius Codex” małą czcionką, obok „Voxa Kids” dużą.
+* Nagłówek Panelu Opiekuna i tytuł okna: „Aquarius Codex” małą czcionką, obok „AC Uklara Kids” dużą.
   Plik programu nadal nazywa się `VoxaKids.exe`.
 * Nowa zakładka **Wsparcie** (🌐 Community & Support):
   - 🌐 Website: https://aquariuscodex.com
@@ -315,7 +315,7 @@ S = syk, D = dmuchanie, ↑↓ = wyżej/niżej.
   Ustawienia → **🧹 Usuń nieużywane zdjęcia i nagrania** sprząta porzucone nagrania (starsze niż 10 min).
 - **💾 Kopia zapasowa 1-klik** (Ustawienia): `voxa.db` + zdjęcia, nagrania i piktogramy w jednym
   `VoxaKids_kopia_RRRR-MM-DD_GGMM.zip`, opcjonalnie z hasłem (AES-256, pakiet `pyzipper`; otworzysz ją
-  w Voxa Kids, 7-Zip albo WinRAR). **♻ Przywróć z kopii**: podmiana przy następnym starcie, poprzednie
+  w AC Uklara Kids, 7-Zip albo WinRAR). **♻ Przywróć z kopii**: podmiana przy następnym starcie, poprzednie
   dane trafiają do `_przed_przywroceniem_<data>`.
 
 ## Nowe w v0.4: moduły terapeutyczne
@@ -436,7 +436,7 @@ voxa_kids/
 │  ├─ security.py           # PIN: PBKDF2 + losowa sól, blokada czasowa
 │  ├─ fitzgerald.py         # Klucz Fitzgeralda: części mowy i kolory
 │  ├─ rewards.py            # ulubiona nagroda dziecka (v0.5)
-│  ├─ shortcuts.py          # skrót na pulpicie „Voxa Kids - Imię” (--child=ID)
+│  ├─ shortcuts.py          # skrót na pulpicie „AC Uklara Kids - Imię” (--child=ID)
 │  ├─ vocabulary.py         # słownik startowy: 5 poziomów, 14 kategorii
 │  ├─ tts.py                # Piper TTS + fallback SAPI + cache
 │  ├─ audio.py              # nagrywanie / odtwarzanie WAV
@@ -486,7 +486,7 @@ voxa_kids/
 
 ## Licencje i atrybucja
 
-**Licencja programu:** Aquarius Codex | Voxa Kids — Source Available License (Free Home Use),
+**Licencja programu:** Aquarius Codex | AC Uklara Kids — Source Available License (Free Home Use),
 pełny tekst w [LICENSE](LICENSE) (EN, wiążący) i [LICENCJA.txt](LICENCJA.txt) (PL).
 
 - **Bezpłatnie:** rodzice i opiekunowie, w domu, z własnym dzieckiem.

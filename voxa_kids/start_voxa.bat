@@ -1,5 +1,5 @@
 @echo off
-title Voxa Kids
+title AC Uklara Kids
 cd /d "%~dp0"
 if exist .venv\Lib\site-packages\PySide6 if exist .venv\Lib\site-packages\sounddevice.py goto :run
 

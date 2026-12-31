@@ -67,7 +67,7 @@ a = Analysis(
     noarchive=False,
     optimize=0,
 )
-# Biblioteki, których program nie używa, a których licencja nie pasuje do licencji Voxa Kids:
+# Biblioteki, których program nie używa, a których licencja nie pasuje do licencji AC Uklara Kids:
 #  - Qt Virtual Keyboard jest tylko na GPL-3.0 (reszta użytego Qt na LGPL-3.0); PyInstaller dokłada
 #    ją sam razem z Qt Quick i Qt Qml, które są potrzebne wyłącznie jej,
 #  - PortAudio z ASIO zawiera kod Steinberga; sounddevice i tak ładuje zwykłe libportaudio64bit.dll.

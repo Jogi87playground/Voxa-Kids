@@ -271,7 +271,7 @@ FOOTER_COMMUNITY = """
 # ==============================================================================
 BODY_PL = f"""
     <div class="hero">
-      <h1>Poradnik użytkownika, rodzica i terapeuty · Voxa Kids</h1>
+      <h1>Poradnik użytkownika, rodzica i terapeuty · AC Uklara Kids</h1>
       <p class="lead">Praktyczny przewodnik krok po kroku oraz 8 gotowych scenariuszy pracy z dzieckiem w domu, przedszkolu, szkole i gabinecie terapeutycznym.</p>
       <div class="badges">
         <span class="badge">100% Offline i prywatność RODO</span>
@@ -283,7 +283,7 @@ BODY_PL = f"""
     </div>
 
     <div class="callout warn">
-      <strong>Ważna informacja kliniczna:</strong> Voxa Kids uzupełnia terapię i codzienną komunikację między gabinetem a domem. Nie zastępuje diagnozy lekarskiej ani terapii logopedycznej, pedagogicznej czy neurologicznej.
+      <strong>Ważna informacja kliniczna:</strong> AC Uklara Kids uzupełnia terapię i codzienną komunikację między gabinetem a domem. Nie zastępuje diagnozy lekarskiej ani terapii logopedycznej, pedagogicznej czy neurologicznej.
     </div>
 
     <nav class="toc">
@@ -322,7 +322,7 @@ BODY_PL = f"""
         <tbody>
           <tr>
             <td><strong>Instalacja (domyślny)</strong></td>
-            <td>Instalator <code>Aquarius_Codex_Voxa_Kids_v.…_Setup.exe</code> lub zwykłe uruchomienie <code>VoxaKids.exe</code></td>
+            <td>Instalator <code>AC_Uklara_Kids_v.…_Setup.exe</code> lub zwykłe uruchomienie <code>VoxaKids.exe</code></td>
             <td><code>%LOCALAPPDATA%\\VoxaKids</code> (aktualizacja programu nigdy nie kasuje zdjęć, nagrań ani postępów)</td>
             <td>Rodzice w domu, stały komputer lub tablet z Windows</td>
           </tr>
@@ -521,7 +521,7 @@ BODY_PL = f"""
 # ==============================================================================
 BODY_EN = f"""
     <div class="hero">
-      <h1>User, Parent &amp; Therapist Guide · Voxa Kids</h1>
+      <h1>User, Parent &amp; Therapist Guide · AC Uklara Kids</h1>
       <p class="lead">Step-by-step handbook and 8 real-world therapy &amp; home learning scenarios — from first AAC symbols to world mathematics, social stories and Switch Access.</p>
       <div class="badges">
         <span class="badge">100% Offline &amp; GDPR Privacy</span>
@@ -533,7 +533,7 @@ BODY_EN = f"""
     </div>
 
     <div class="callout warn">
-      <strong>Clinical Disclaimer:</strong> Voxa Kids supports everyday communication and home practice between therapy sessions. It does not replace medical diagnosis or professional speech and language therapy.
+      <strong>Clinical Disclaimer:</strong> AC Uklara Kids supports everyday communication and home practice between therapy sessions. It does not replace medical diagnosis or professional speech and language therapy.
     </div>
 
     <nav class="toc">
@@ -559,7 +559,7 @@ BODY_EN = f"""
           </ul>
         </li>
         <li><strong>Default Caregiver PIN is <code>1234</code>:</strong> Protects the Caregiver Panel and prevents accidental exit from full-screen Child Mode. Go to <strong>Settings → Security</strong> to set your own PIN and generate a <strong>One-Time PIN Recovery Code</strong> (<code>VOXA-XXXX-XXXX</code>).</li>
-        <li><strong>Add a Child Profile:</strong> Click <strong>+ Add child</strong> and complete the 17-question <em>“Get to know the child”</em> intake interview. Voxa Kids recommends safe sensory settings, pacing and tile counts automatically, explaining every suggestion.</li>
+        <li><strong>Add a Child Profile:</strong> Click <strong>+ Add child</strong> and complete the 17-question <em>“Get to know the child”</em> intake interview. AC Uklara Kids recommends safe sensory settings, pacing and tile counts automatically, explaining every suggestion.</li>
       </ol>
     </section>
 
@@ -572,7 +572,7 @@ BODY_EN = f"""
         <tbody>
           <tr>
             <td><strong>Standard Installation</strong></td>
-            <td>Run <code>Aquarius_Codex_Voxa_Kids_v.…_Setup.exe</code> and launch from Desktop / Start Menu</td>
+            <td>Run <code>AC_Uklara_Kids_v.…_Setup.exe</code> and launch from Desktop / Start Menu</td>
             <td><code>%LOCALAPPDATA%\\VoxaKids</code> (updates &amp; reinstalls never erase photos, recordings or progress)</td>
             <td>Families at home on a laptop or Windows touch tablet</td>
           </tr>
@@ -662,7 +662,7 @@ BODY_EN = f"""
           <h3>Scenario 3: Epilepsy, Photosensitivity or Sensory Overload (“Calm / Neuro” Profile)</h3>
           <p><strong>Goal:</strong> Provide ultra-safe communication and regulation with zero visual or respiratory triggers.</p>
           <ol>
-            <li>Select <strong>Calm / Neuro</strong> (or answer <em>yes</em> to seizures/light sensitivity in the intake interview): Voxa Kids activates a <strong>greyscale palette</strong>, screen dimming (e.g. 70%), <strong>1 tile per screen</strong>, zero animations, and locks voice/hyperventilation games.</li>
+            <li>Select <strong>Calm / Neuro</strong> (or answer <em>yes</em> to seizures/light sensitivity in the intake interview): AC Uklara Kids activates a <strong>greyscale palette</strong>, screen dimming (e.g. 70%), <strong>1 tile per screen</strong>, zero animations, and locks voice/hyperventilation games.</li>
             <li>Turn on Windows <em>Focus / Do Not Disturb</em> before starting, and set a clinician-approved <strong>Session Time Limit</strong> (e.g. 5 minutes).</li>
             <li>When time expires or the parent taps <strong>■ STOP</strong>, the static <strong>“Quiet”</strong> screen appears with 4 crisis-need tiles (<em>Too loud, I need a break, It hurts, I want my caregiver</em>).</li>
             <li>Mic-free calming exercises remain safely available; only enable microphone breath detection if explicitly cleared by the child's neurologist.</li>
@@ -712,7 +712,7 @@ BODY_EN = f"""
 
         <div class="scenario">
           <h3>Scenario 8: Multilingual Families (PL / EN / RU / ZH), Offline Clinics &amp; Encrypted Backups</h3>
-          <p><strong>Goal:</strong> Run Voxa Kids in English, Russian or Chinese — even on air-gapped clinic PCs — and protect family media.</p>
+          <p><strong>Goal:</strong> Run AC Uklara Kids in English, Russian or Chinese — even on air-gapped clinic PCs — and protect family media.</p>
           <ol>
             <li>Switch languages anytime in <em>Settings → Language</em>; download the ~63 MB neural Piper voice online or install a pre-built <code>voxa_lang_en.zip</code> / <code>ru.zip</code> / <code>zh.zip</code> pack from a USB stick offline.</li>
             <li>Create monthly <strong>💾 Encrypted AES-256 ZIP Backups</strong> in <em>Settings</em> to safeguard custom family photos and voice recordings.</li>
@@ -756,7 +756,7 @@ BODY_EN = f"""
 # ==============================================================================
 BODY_RU = f"""
     <div class="hero">
-      <h1>Руководство для родителей, опекунов и специалистов · Voxa Kids</h1>
+      <h1>Руководство для родителей, опекунов и специалистов · AC Uklara Kids</h1>
       <p class="lead">Подробная инструкция по работе с программой и 8 практических сценариев занятий дома, в детском саду, школе и логопедическом кабинете.</p>
       <div class="badges">
         <span class="badge">100% Офлайн и защита данных</span>
@@ -768,7 +768,7 @@ BODY_RU = f"""
     </div>
 
     <div class="callout warn">
-      <strong>Важное клиническое примечание:</strong> Voxa Kids дополняет терапию и повседневное общение между кабинетом специалиста и домом. Программа не заменяет медицинскую диагностику и занятия с логопедом или неврологом.
+      <strong>Важное клиническое примечание:</strong> AC Uklara Kids дополняет терапию и повседневное общение между кабинетом специалиста и домом. Программа не заменяет медицинскую диагностику и занятия с логопедом или неврологом.
     </div>
 
     <nav class="toc">
@@ -807,7 +807,7 @@ BODY_RU = f"""
         <tbody>
           <tr>
             <td><strong>Установка (по умолчанию)</strong></td>
-            <td>Установщик <code>Aquarius_Codex_Voxa_Kids_v.…_Setup.exe</code> и ярлык на Рабочем столе / в меню «Пуск»</td>
+            <td>Установщик <code>AC_Uklara_Kids_v.…_Setup.exe</code> и ярлык на Рабочем столе / в меню «Пуск»</td>
             <td><code>%LOCALAPPDATA%\\VoxaKids</code> (обновление или переустановка не затрагивает фотографии, записи голоса и дневник)</td>
             <td>Домашний ноутбук или сенсорный планшет на Windows</td>
           </tr>
@@ -973,7 +973,7 @@ BODY_RU = f"""
 # ==============================================================================
 BODY_ZH = f"""
     <div class="hero">
-      <h1>家长、照护者与康复治疗师完整使用指南 · Voxa Kids</h1>
+      <h1>家长、照护者与康复治疗师完整使用指南 · AC Uklara Kids</h1>
       <p class="lead">从零开始的图文操作说明与 8 大真实家庭及康复课堂应用场景——涵盖 AAC 辅助沟通、世界多元数学计算法、描红书写、社交故事与单键扫描。</p>
       <div class="badges">
         <span class="badge">100% 离线运行与隐私保护</span>
@@ -985,7 +985,7 @@ BODY_ZH = f"""
     </div>
 
     <div class="callout warn">
-      <strong>临床说明：</strong> Voxa Kids 用于辅助家庭日常沟通与康复机构课后巩固练习，不能替代医学诊断或专业言语治疗师、神经科医生的临床诊疗。
+      <strong>临床说明：</strong> AC Uklara Kids 用于辅助家庭日常沟通与康复机构课后巩固练习，不能替代医学诊断或专业言语治疗师、神经科医生的临床诊疗。
     </div>
 
     <nav class="toc">
@@ -1024,7 +1024,7 @@ BODY_ZH = f"""
         <tbody>
           <tr>
             <td><strong>标准安装版（默认）</strong></td>
-            <td>运行 <code>Aquarius_Codex_Voxa_Kids_v.…_Setup.exe</code> 安装后从桌面或开始菜单启动</td>
+            <td>运行 <code>AC_Uklara_Kids_v.…_Setup.exe</code> 安装后从桌面或开始菜单启动</td>
             <td><code>%LOCALAPPDATA%\\VoxaKids</code>（升级或重装软件绝不会删除孩子的照片、录音与训练记录）</td>
             <td>家庭日常电脑或 Windows 触屏平板</td>
           </tr>

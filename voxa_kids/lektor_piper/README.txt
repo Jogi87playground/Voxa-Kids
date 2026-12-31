@@ -2,10 +2,10 @@ Voxa Lektor
 ===========
 
 PL: Osobny program na licencji GNU GPL 3.0 lub nowszej (plik COPYING). Zamienia tekst na mowę.
-Możesz go kopiować, zmieniać i przekazywać, także bez Voxa Kids.
+Możesz go kopiować, zmieniać i przekazywać, także bez AC Uklara Kids.
 
 EN: A separate program under the GNU GPL 3.0 or later (see COPYING). It turns text into speech.
-You may copy, change and share it, also without Voxa Kids.
+You may copy, change and share it, also without AC Uklara Kids.
 
 Kod źródłowy / Source code:
 - voxa_lektor.py, VoxaLektor.spec: w tym folderze / in this folder

@@ -43,14 +43,14 @@ def support_html() -> str:
     return (tr("<p style='margin:0'><span style='font-size:13px'>{app_brand}</span> <span "
         "style='font-size:26px; font-weight:bold'>{app_name}</span> <span "
         "style='font-size:13px'>v{app_version}</span></p><h2>🌐 Community &amp; Support</h2>{rows}<h3 "
-        "style='margin-top:18px'>📄 Licencja</h3><p>Voxa Kids jest przeznaczony dla <b>rodziców i "
+        "style='margin-top:18px'>📄 Licencja</h3><p>AC Uklara Kids jest przeznaczony dla <b>rodziców i "
         "dzieci w domu</b> i w tym zakresie jest <b>bezpłatny</b>. Kod źródłowy jest dostępny do "
         "wglądu (Source Available), ale nie jest open source.</p><p>Terapeuci, gabinety, placówki i "
         "każde użycie komercyjne wymagają <b>pisemnej zgody autora</b>: contact@aquariuscodex.com. "
         "Nie wolno sprzedawać ani rozpowszechniać programu.</p><p>Pełny tekst: pliki <b>LICENSE</b> "
         "(EN) i <b>LICENCJA.txt</b> (PL) obok programu. Licencje bibliotek: "
         "<b>THIRD_PARTY_LICENSES_pl.txt</b>.</p><p style='margin-top:18px'>Program działa w całości "
-        "na tym komputerze. Linki otwierają się w przeglądarce dopiero po kliknięciu; Voxa Kids "
+        "na tym komputerze. Linki otwierają się w przeglądarce dopiero po kliknięciu; AC Uklara Kids "
         "niczego sam nie wysyła do internetu.</p>", app_brand=APP_BRAND, app_name=APP_NAME, app_version=APP_VERSION, rows=rows))
 
 

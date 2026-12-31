@@ -16,7 +16,7 @@ from .. import intake
 from ..vocabulary import LEVELS
 from ..i18n import tr
 
-DISCLAIMER = ("Raport wygenerowany lokalnie przez Voxa Kids. Program uzupełnia terapię i komunikację między "
+DISCLAIMER = ("Raport wygenerowany lokalnie przez AC Uklara Kids. Program uzupełnia terapię i komunikację między "
               "gabinetem a domem; nie zastępuje diagnozy ani terapii logopedycznej. Dane liczbowe opisują "
               "korzystanie z programu, a nie ocenę wymowy.")
 MAX_SESSION_S = 2 * 3600

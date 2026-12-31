@@ -141,7 +141,7 @@ def stage_restore(path, data_dir, password: str = None):
             raise BackupError(tr("Kopia jest za duża po rozpakowaniu."))
         names = [i.filename for i in infos]
         if "voxa.db" not in names:
-            raise BackupError(tr("W pliku nie ma bazy voxa.db – to nie jest kopia Voxa Kids."))
+            raise BackupError(tr("W pliku nie ma bazy voxa.db – to nie jest kopia AC Uklara Kids."))
         shutil.rmtree(stage, ignore_errors=True)
         os.makedirs(stage)
         total = 0

@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids — Licencia Source Available (gratis en casa)
+Aquarius Codex | AC Uklara Kids — Licencia Source Available (gratis en casa)
 Copyright (c) 2026 Michał Chałupczak (@jogin87). Todos los derechos reservados.
 
-Voxa Kids está pensado para los padres y sus hijos. Las familias pueden usarlo
+AC Uklara Kids está pensado para los padres y sus hijos. Las familias pueden usarlo
 en casa, gratis, para apoyar el desarrollo del habla y la comunicación de su
 hijo como complemento de la terapia. El código fuente se puede consultar, pero
 el programa no es de código abierto: se reservan todos los derechos que esta
@@ -9,7 +9,7 @@ licencia no concede expresamente. (Esta es una traducción del archivo LICENSE.
 En caso de duda, prevalece el texto en inglés.)
 
 1. Definiciones
-- «Programa»: Voxa Kids, su código fuente, ejecutables, gráficos, sonidos y
+- «Programa»: AC Uklara Kids, su código fuente, ejecutables, gráficos, sonidos y
   documentación, tal como los publica el titular de los derechos.
 - «Uso doméstico»: el uso por parte de un padre, una madre, un tutor legal o
   un familiar, en casa, con su propio hijo o con un niño al cuidado de la
@@ -43,7 +43,7 @@ licencia aparte):
   o tiendas de aplicaciones;
 - el uso del Programa, de su código o de partes de él en otro producto o
   servicio.
-Un terapeuta puede recomendar Voxa Kids a una familia. En ese caso, la propia
+Un terapeuta puede recomendar AC Uklara Kids a una familia. En ese caso, la propia
 familia descarga la versión oficial y la usa según el apartado 2.
 
 5. Qué no está permitido
@@ -68,7 +68,7 @@ El titular de los derechos conserva todos los derechos de explotación comercial
 del Programa y de concesión de licencias aparte.
 
 7. No es un producto sanitario
-Voxa Kids complementa la terapia; no sustituye el diagnóstico, la terapia ni la
+AC Uklara Kids complementa la terapia; no sustituye el diagnóstico, la terapia ni la
 atención médica. Las decisiones sobre la terapia del niño, incluido si un niño
 con epilepsia puede hacer ejercicios de voz o de respiración (biofeedback) y
 durante cuánto tiempo, corresponden al médico y al terapeuta del niño. El niño

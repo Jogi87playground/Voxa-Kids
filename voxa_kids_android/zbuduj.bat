@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions EnableDelayedExpansion
 
-:: Buduje APK Voxa Kids na Windowsie (bez Gradle i Android Studio).
+:: Buduje APK AC Uklara Kids na Windowsie (bez Gradle i Android Studio).
 :: Wymaga: JDK (JAVA_HOME lub PATH: javac, jar, keytool) oraz Android SDK (ANDROID_HOME, ANDROID_SDK_ROOT lub C:\Android).
 
 cd /d "%~dp0"
@@ -94,7 +94,7 @@ if not defined VER (
 )
 if not defined MIN_SDK set "MIN_SDK=24"
 
-set "NAME=Aquarius_Codex_Voxa_Kids_v.%VER%.apk"
+set "NAME=AC_Uklara_Kids_v.%VER%.apk"
 echo Budowanie: %NAME% (minSdk %MIN_SDK%)
 
 :: --- 1. Kompilacja zrodel Java (javac) ---

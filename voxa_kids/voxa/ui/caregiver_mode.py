@@ -29,7 +29,7 @@ from .settings_tab import SettingsTab
 from .support_tab import SupportTab
 from .theme import muted
 
-DISCLAIMER = ("Voxa Kids uzupełnia terapię i komunikację między gabinetem a domem. "
+DISCLAIMER = ("AC Uklara Kids uzupełnia terapię i komunikację między gabinetem a domem. "
               "Nie zastępuje diagnozy ani terapii logopedycznej.")
 
 

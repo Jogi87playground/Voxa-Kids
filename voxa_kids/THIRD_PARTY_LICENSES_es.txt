@@ -1,7 +1,7 @@
-Aquarius Codex | Voxa Kids (Windows) — Licencias de componentes de otros autores
+Aquarius Codex | AC Uklara Kids (Windows) — Licencias de componentes de otros autores
 ================================================================================
 
-Voxa Kids utiliza los componentes que se indican a continuación. Cada uno conserva su licencia.
+AC Uklara Kids utiliza los componentes que se indican a continuación. Cada uno conserva su licencia.
 Los textos completos están en inglés, porque solo los textos originales son vinculantes.
 Textos completos: carpeta «licenses» junto al programa.
 
@@ -9,7 +9,7 @@ Textos completos: carpeta «licenses» junto al programa.
    Licencia: LGPL-3.0 (licenses/LGPL-3.0.txt, licenses/GPL-3.0.txt)
    Origen: https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
      https://download.qt.io/official_releases/qt/6.12/6.12.1/
-   Voxa Kids usa estas bibliotecas sin modificarlas y se enlaza con ellas dinámicamente. Puedes
+   AC Uklara Kids usa estas bibliotecas sin modificarlas y se enlaza con ellas dinámicamente. Puedes
    sustituir los archivos de _internal\PySide6 y _internal\shiboken6 por tu propia versión compatible.
    Qt contiene además otro código abierto (p. ej., PDFium, FreeType, HarfBuzz); lista:
    https://doc.qt.io/qt-6/licenses-used-in-qt.html
@@ -17,7 +17,7 @@ Textos completos: carpeta «licenses» junto al programa.
 2. Piper 1.9.0 (piper1-gpl), espeak-ng
    Licencia: GPL-3.0-or-later (licenses/GPL-3.0.txt)
    Origen: https://github.com/OHF-Voice/piper1-gpl/tree/v1.9.0
-   El narrador es un programa aparte en la carpeta «lektor». Voxa Kids lo inicia y le pasa texto y
+   El narrador es un programa aparte en la carpeta «lektor». AC Uklara Kids lo inicia y le pasa texto y
    nombres de archivo. Todo el programa «lektor», incluido su archivo fuente, tiene licencia GPL: puedes
    copiarlo, modificarlo y compartirlo. Contiene el módulo fonético espeak-ng (GPL-3.0-or-later).
 
@@ -69,5 +69,5 @@ Textos completos: carpeta «licenses» junto al programa.
    para archivos redistribuibles. opengl32sw.dll (Mesa 3D, MIT) procede de Qt.
 
 13. Símbolos de CAA integrados y logotipo
-   Licencia: la misma que Voxa Kids (consulta la licencia del programa). Obras originales de
+   Licencia: la misma que AC Uklara Kids (consulta la licencia del programa). Obras originales de
    Aquarius Codex / Michał Chałupczak (@jogin87). Sin colecciones de símbolos de licencia no comercial.
